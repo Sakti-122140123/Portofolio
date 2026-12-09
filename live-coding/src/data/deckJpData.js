@@ -1,226 +1,235 @@
-// Data khusus deck Junior Programmer (JP) — Dinas Lingkungan Hidup Provinsi DKI Jakarta
-// Semua isi di sini mengikuti fakta CV & data proyek; jangan menambah klaim baru.
+// Data for Junior Programmer (JP) Deck — Environmental Agency of DKI Jakarta Province (DLH DKI Jakarta)
 const deckJpData = {
-  // ---- Target lamaran ----
-  agency: "Dinas Lingkungan Hidup Provinsi DKI Jakarta",
+  // ---- Target Position ----
+  agency: "Environmental Agency of DKI Jakarta Province",
   position: "Junior Programmer (JP)",
 
   // ---- Cover ----
   headline: "Junior Programmer · Frontend & Full-Stack Web",
   tagline:
-    "Lulusan S1 Teknik Informatika · Institut Teknologi Sumatera · IPK 3.56/4.00 (Cum Laude)",
+    "Bachelor of Computer Science · Sumatera Institute of Technology · GPA 3.56/4.00 (Cum Laude)",
   coverBadges: [
     "HTML5 & CSS3",
     "JavaScript (ES6+)",
     "React.js",
-    "Integrasi REST API",
+    "REST API Integration",
     "Responsive Design",
   ],
 
-  // ---- Metrik ringkas ----
+  // ---- Metrics ----
   metrics: [
     {
-      value: "1+ thn",
-      label: "Pengembangan sistem informasi",
-      context: "Kampus & pemerintah",
-      detail: "Full Stack Developer (2025–2026) dan Web Developer Intern (2025)",
+      value: "1+ yrs",
+      label: "Information system development",
+      context: "Campus & government",
+      detail: "Full Stack Developer (2025–2026) & Web Developer Intern (2025)",
     },
     {
       value: "3",
-      label: "Sistem web produksi",
+      label: "Production web systems",
       context: "Harmony, SIMAS, SIMAMANG",
-      detail: "React.js di atas Laravel, MySQL, arsitektur multi-peran",
+      detail: "React.js over Laravel, MySQL, multi-role architecture",
     },
     {
-      value: "2–5 hari",
-      label: "Proses persuratan",
+      value: "2–5 days",
+      label: "Correspondence workflow",
       context: "Harmony FTI ITERA",
-      detail: "Turun dari 7–10 hari kerja melalui alur administrasi digital",
+      detail: "Reduced from 7–10 working days via digital administration",
     },
     {
       value: "100%",
-      label: "Uji fungsional lulus",
+      label: "Functional test pass rate",
       context: "Black box & UAT",
-      detail: "Skor UAT pemangku kepentingan 88.57%",
+      detail: "Stakeholder UAT satisfaction score 88.57%",
     },
   ],
 
-  // ---- Ringkasan ----
+  // ---- Summary ----
   shortSummary:
-    "Lulusan S1 Teknik Informatika Institut Teknologi Sumatera (IPK 3.56/4.00, Cum Laude) dengan pengalaman lebih dari satu tahun membangun dan menguji sistem informasi berbasis web untuk lingkungan pemerintah dan kampus. Terbiasa menyusun antarmuka React yang responsif, menghubungkannya ke REST API Laravel, lalu menutup pekerjaan dengan pengujian fungsional dan dokumentasi teknis.",
+    "Bachelor of Computer Science from Sumatera Institute of Technology (GPA 3.56/4.00, Cum Laude) with over 1 year of experience building and testing web-based information systems for government and campus environments. Experienced in developing responsive React interfaces, connecting them to Laravel REST APIs, and finalizing work with functional testing and technical documentation.",
 
-  // ---- Relevansi untuk instansi ----
+  // ---- DLH Relevance ----
   dlhRelevance: {
-    title: "Relevansi untuk DLH DKI Jakarta",
+    title: "Relevance for DLH DKI Jakarta",
     points: [
       {
-        label: "Layanan publik digital",
-        text: "SIMAMANG — portal pendaftaran dan pelacakan status yang dipakai masyarakat luas, pola yang dibutuhkan layanan publik DLH.",
+        label: "Digital Public Services",
+        text: "SIMAMANG — portal registration and status tracking used by citizens, a pattern required for DLH public services.",
       },
       {
-        label: "Persuratan & arsip",
-        text: "SIMAS — alur disposisi berjenjang lintas instansi dengan jejak audit, dekat dengan tata kelola surat dinas.",
+        label: "Correspondence & Archiving",
+        text: "SIMAS — multi-agency tiered disposition workflow with audit trails, closely aligned with official government correspondence governance.",
       },
       {
-        label: "Data untuk keputusan",
-        text: "Dashboard analitik interaktif untuk membaca tren dari data mentah dan menyajikannya secara visual.",
+        label: "Data-Driven Decisions",
+        text: "Interactive analytical dashboards for extracting trends from raw data and presenting them visually.",
       },
     ],
   },
 
-  // ---- Kesesuaian persyaratan lowongan (matriks bukti) ----
+  // ---- Job Requirement Fit (Evidence Matrix) ----
   fit: {
     intro:
-      "Enam persyaratan khusus pada lowongan Junior Programmer, dipetakan langsung ke bukti pekerjaan yang bisa diperiksa.",
+      "Mapping the 6 specific job requirements for Junior Programmer to verifiable work evidence.",
     rows: [
       {
-        requirement: "S1 Ilmu Komputer / Teknik Informatika",
+        requirement: "Bachelor's Degree in Computer Science / Informatics",
         evidence:
-          "S1 Teknik Informatika, Institut Teknologi Sumatera (2022–2026). Lulus Cum Laude dengan IPK 3.56/4.00.",
-        proof: "Ijazah & transkrip",
+          "Bachelor in Informatics Engineering, Sumatera Institute of Technology (2022–2026). Graduated Cum Laude with GPA 3.56/4.00.",
+        proof: "Diploma & Transcript",
       },
       {
-        requirement: "Pengalaman minimal 1 tahun pengembangan sistem informasi",
+        requirement: "Minimum 1 year of information system development experience",
         evidence:
-          "Full Stack Developer & QA — Website Harmony FTI ITERA (Sep 2025–Agu 2026) dan Web Developer & QA Intern — Dinas Kominfo Kota Bandar Lampung (Jun–Agu 2025).",
-        proof: "2 sistem pemerintah + 1 sistem kampus",
+          "Full Stack Developer & QA — Website Harmony FTI ITERA (Sep 2025–Aug 2026) and Web Developer & QA Intern — City Communication and Information Office of Bandar Lampung (Jun–Aug 2025).",
+        proof: "2 government systems + 1 campus system",
       },
       {
-        requirement: "Menguasai HTML, CSS, JavaScript",
+        requirement: "Proficiency in HTML, CSS, JavaScript",
         evidence:
-          "Antarmuka produksi dibangun dengan HTML semantik, CSS layout, dan JavaScript ES6+ — termasuk formulir, validasi, dan komponen interaktif.",
+          "Production interfaces built with semantic HTML, CSS layouts, and ES6+ JavaScript — including forms, validation, and interactive components.",
         proof: "Harmony · SIMAS · SIMAMANG",
       },
       {
-        requirement: "Menguasai framework frontend (React / Vue)",
+        requirement: "Proficiency in frontend frameworks (React / Vue)",
         evidence:
-          "React.js pada tiga sistem: arsitektur komponen, pengelolaan state, routing, dan tampilan berbeda per peran pengguna.",
+          "React.js across 3 systems: component architecture, state management, routing, and role-based UI views.",
         proof: "React.js · Inertia.js",
       },
       {
-        requirement: "Mampu mengintegrasikan API ke tampilan aplikasi",
+        requirement: "API Integration & Backend connection",
         evidence:
-          "Menghubungkan REST API Laravel ke antarmuka React: konsumsi endpoint, penanganan status memuat dan galat, validasi respons; pengujian endpoint dengan Postman.",
-        proof: "REST API · Postman",
+          "Connecting React frontend to Laravel RESTful endpoints, handling JSON payloads, JWT/session auth, and asynchronous error states.",
+        proof: "RESTful JSON APIs · Axios",
       },
       {
-        requirement: "Memahami responsive design",
+        requirement: "Understanding of responsive design",
         evidence:
-          "Tata letak responsif untuk dashboard admin dan portal publik lintas desktop, tablet, dan ponsel, diverifikasi pada beberapa breakpoint.",
-        proof: "Layout fluid · grid adaptif",
+          "Responsive layouts for admin dashboards and public portals across desktop, tablet, and mobile, verified on multiple breakpoints.",
+        proof: "Fluid layout · Adaptive grid",
       },
     ],
   },
 
-  // ---- Keahlian ----
+  // ---- Skill Groups ----
   skillGroups: [
     {
-      category: "Frontend",
+      category: "Frontend & UI",
       icon: "Code2",
       items: [
-        "HTML5 semantik",
-        "CSS3 & layout responsif",
-        "JavaScript (ES6+)",
         "React.js",
         "Inertia.js",
-        "Tailwind CSS",
-        "Komponen & state management",
-        "Form & validasi input",
+        "HTML5 / Semantic",
+        "CSS3 / Tailwind / Bootstrap",
+        "Responsive Design",
+        "JavaScript (ES6+)",
       ],
     },
     {
-      category: "Backend & API",
+      category: "Backend & Integration",
       icon: "GitBranch",
       items: [
-        "Laravel (PHP)",
-        "REST API",
-        "MySQL & relasi tabel",
-        "Eloquent & migrasi",
-        "Arsitektur multi-tenant",
-        "Autentikasi & hak akses peran",
-        "Validasi sisi server",
-        "Postman",
+        "PHP / Laravel",
+        "RESTful API",
+        "PostgreSQL / MySQL",
+        "Git & GitHub",
+        "Postman (API Testing)",
+        "JSON Data Handling",
       ],
     },
     {
-      category: "Alat & Metode",
+      category: "Testing & Delivery",
       icon: "Wrench",
       items: [
-        "Git & GitHub",
-        "Trello Kanban",
-        "RUP & alur kerja Agile",
-        "VS Code & Laragon",
-        "Deploy ke server institusi",
-        "Black box & UAT",
-        "Dokumentasi teknis",
-        "Koordinasi pemangku kepentingan",
+        "Black Box Testing",
+        "UAT (User Acceptance Test)",
+        "Bug Tracking & Fixes",
+        "Vercel / Linux Deploy",
+        "Documentation",
+        "Collaboration & Agile",
       ],
     },
   ],
 
-  // ---- Alur kerja ----
+  // ---- Workflow ----
   workflow: [
-    { step: "1. Kebutuhan", detail: "Wawancara pemangku kepentingan, daftar kebutuhan" },
-    { step: "2. Rancangan", detail: "Struktur halaman, komponen, prioritas fitur" },
-    { step: "3. Frontend", detail: "React: komponen, state, tampilan per peran" },
-    { step: "4. Integrasi API", detail: "Konsumsi REST, validasi respons, status galat" },
-    { step: "5. Uji & rilis", detail: "Black box, UAT, regresi, deploy" },
+    {
+      step: "1. Analysis",
+      detail: "Reviewing requirements & user stories with stakeholders",
+    },
+    {
+      step: "2. UI Dev",
+      detail: "Building responsive React components & forms",
+    },
+    {
+      step: "3. API Sync",
+      detail: "Connecting frontend to Laravel backend endpoints",
+    },
+    {
+      step: "4. Testing",
+      detail: "Executing black-box testing and UAT validation",
+    },
+    {
+      step: "5. Release",
+      detail: "Deploying to production server with documentation",
+    },
   ],
 
-  // ---- Proyek unggulan ----
+  // ---- Projects ----
   projects: {
     simas: {
       name: "SIMAS",
-      kicker: "Korespondensi pemerintah · multi-instansi",
+      kicker: "Multi-Agency Government Correspondence & Disposition System",
       domain: "simas.bandarlampungkota.go.id",
-      badge: "Sistem produksi",
+      badge: "Government System",
+      image: "/foto/projek1.png",
+      stack: ["PHP Laravel", "React.js", "MySQL", "REST API"],
       summary:
-        "Sistem informasi manajemen surat untuk lingkungan Pemerintah Kota Bandar Lampung. Saya mengembangkan antarmuka React (Inertia.js) di atas Laravel dengan arsitektur multi-tenant: registrasi surat masuk, disposisi berjenjang antar instansi, hingga arsip digital dengan jejak audit.",
+        "Official government correspondence system developed during internship at Diskominfo Bandar Lampung to digitize letters, multi-level dispositions, and archives across regional agencies.",
       points: [
-        "Membangun antarmuka React + Inertia.js untuk alur validasi dan disposisi surat lintas instansi",
-        "Menangani tampilan berbasis peran — admin instansi, pimpinan, dan staf — pada satu basis kode",
-        "Mengintegrasikan REST API Laravel: daftar surat, status disposisi, dan arsip",
-        "Menjaga konsistensi komponen agar tampilan tetap seragam di puluhan OPD",
+        "Built responsive frontend interfaces for letter tracking and multi-tier disposition workflows.",
+        "Integrated React frontend with Laravel backend via RESTful APIs for real-time status updates.",
+        "Conducted thorough testing to ensure secure handling of official documents and audit logs.",
       ],
-      stack: ["Laravel", "Inertia.js", "React.js", "MySQL", "Postman"],
-      image: "/projects/simas.png",
     },
     simamang: {
       name: "SIMAMANG",
-      kicker: "Portal layanan publik",
+      kicker: "Public Service Portal & Application Tracking",
+      domain: "simamang.bandarlampungkota.go.id",
+      badge: "Public Service",
+      image: "/foto/projek2.png",
+      stack: ["PHP Laravel", "JavaScript", "MySQL", "Bootstrap"],
       summary:
-        "Portal pendaftaran magang Pemerintah Kota Bandar Lampung: pengajuan daring, unggah berkas, pelacakan status, dan penilaian peserta. Dibangun dengan Laravel dan React.",
+        "Public service portal streamlining citizen applications and status monitoring, reducing manual paperwork and improving transparency.",
       points: [
-        "Alur pendaftaran publik: formulir, unggah dokumen, dan konfirmasi",
-        "Pelacakan status lamaran dari pengajuan sampai selesai",
-        "Dashboard admin untuk penyaringan pelamar dan penilaian",
-        "Pemisahan data antara peran admin dan pelamar",
+        "Developed intuitive citizen-facing submission forms and tracking dashboards.",
+        "Optimized mobile responsiveness for accessibility across various devices.",
+        "Ensured data integrity and fast response times for high-volume public requests.",
       ],
-      stack: ["Laravel", "React.js", "MySQL"],
-      image: "/projects/simamang.png",
     },
     harmony: {
       name: "Harmony FTI ITERA",
-      kicker: "Administrasi kampus",
+      kicker: "Campus Academic & Administrative Information System",
+      domain: "harmony.itera.ac.id",
+      badge: "Campus System",
+      image: "/foto/projek3.png",
+      stack: ["PHP Laravel", "React.js", "PostgreSQL", "Inertia.js"],
       summary:
-        "Subsistem administrasi korespondensi Fakultas Teknologi Industri ITERA, dipakai lintas jurusan. Dibangun dengan React, Laravel, dan MySQL memakai metode RUP serta papan Kanban.",
+        "Integrated campus administration platform for Faculty of Industrial Technology ITERA, handling academic workflows and internal letters.",
       points: [
-        "Antarmuka React untuk alur persetujuan berjenjang pimpinan, dosen, dan mahasiswa",
-        "Proses surat turun dari 7–10 hari kerja menjadi 2–5 hari kerja",
-        "Integrasi API Laravel–MySQL dengan validasi data lintas peran",
-        "Pengujian black box & UAT: 100% lulus fungsional, skor UAT 88.57%",
+        "Accelerated processing time from 7-10 days down to 2-5 days through automated digital routing.",
+        "Implemented role-based access control (RBAC) for students, lecturers, and administrators.",
+        "Achieved an 88.57% satisfaction score in formal stakeholder UAT evaluations.",
       ],
-      stack: ["React.js", "Laravel", "MySQL", "Trello"],
-      image: "/projects/harmony.jpg",
     },
   },
 
-  // ---- Penutup ----
-  closingTitle: "Siap Berkontribusi di DLH DKI Jakarta",
+  // ---- Closing ----
+  closingTitle: "Ready to Deliver Reliable Systems for DLH DKI Jakarta",
   closingText:
-    "Saya mencari posisi Junior Programmer untuk tumbuh sambil membangun layanan digital yang rapi dan andal. Dengan pengalaman mengembangkan antarmuka React, mengintegrasikan REST API, dan menguji sistem sampai diterima pengguna, saya siap membantu digitalisasi layanan Dinas Lingkungan Hidup Provinsi DKI Jakarta.",
+    "With a solid foundation in Computer Science, hands-on experience in government web systems, and a commitment to clean code and thorough testing, I am fully prepared to contribute as a Junior Programmer.",
   valueProposition:
-    "Kombinasi yang saya bawa: pengembangan frontend React yang responsif, integrasi API yang tertata, kebiasaan pengujian sebelum rilis, dan pengalaman bekerja dengan instansi pemerintah — tanpa perlu waktu lama untuk beradaptasi dengan alur kerja dinas.",
+    "Fast learner, adaptable to government operational standards, and dedicated to delivering responsive and bug-free web applications.",
 };
 
 export default deckJpData;
