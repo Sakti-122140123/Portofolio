@@ -91,25 +91,10 @@ function toViewLink(path) {
   return path;
 }
 
-// Frame tangkapan layar bergaya jendela peramban
-function BrowserFrame({ src, alt, domain, badge, ratio = "aspect-[16/9]" }) {
+// Frame tangkapan layar proyek tanpa header browser
+function BrowserFrame({ src, alt, ratio = "aspect-[16/9]" }) {
   return (
     <div className="rounded-xl overflow-hidden border border-border shadow-xs bg-bg">
-      <div className="px-3 py-1.5 bg-surface border-b border-border flex items-center justify-between text-xs text-text-muted">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block shrink-0" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shrink-0" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shrink-0" />
-          <span className="ml-2 text-[11px] text-text-secondary truncate print:text-[9px]">
-            {domain}
-          </span>
-        </div>
-        {badge && (
-          <span className="px-2 py-0.5 rounded text-[10px] bg-accent-lighter text-accent font-semibold shrink-0 print:text-[8px]">
-            {badge}
-          </span>
-        )}
-      </div>
       <div className={`w-full ${ratio} overflow-hidden bg-slate-900`}>
         <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
       </div>

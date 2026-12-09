@@ -182,7 +182,7 @@ const deckJpData = {
       kicker: "Multi-Agency Government Correspondence & Disposition System",
       domain: "simas.bandarlampungkota.go.id",
       badge: "Government System",
-      image: "/foto/projek1.png",
+      image: "/projects/simas.png",
       stack: ["PHP Laravel", "React.js", "MySQL", "REST API"],
       summary:
         "Official government correspondence system developed during internship at Diskominfo Bandar Lampung to digitize letters, multi-level dispositions, and archives across regional agencies.",
@@ -197,7 +197,7 @@ const deckJpData = {
       kicker: "Public Service Portal & Application Tracking",
       domain: "simamang.bandarlampungkota.go.id",
       badge: "Public Service",
-      image: "/foto/projek2.png",
+      image: "/projects/simamang.png",
       stack: ["PHP Laravel", "JavaScript", "MySQL", "Bootstrap"],
       summary:
         "Public service portal streamlining citizen applications and status monitoring, reducing manual paperwork and improving transparency.",
@@ -212,7 +212,7 @@ const deckJpData = {
       kicker: "Campus Academic & Administrative Information System",
       domain: "harmony.itera.ac.id",
       badge: "Campus System",
-      image: "/foto/projek3.png",
+      image: "/projects/harmony.jpg",
       stack: ["PHP Laravel", "React.js", "PostgreSQL", "Inertia.js"],
       summary:
         "Integrated campus administration platform for Faculty of Industrial Technology ITERA, handling academic workflows and internal letters.",
