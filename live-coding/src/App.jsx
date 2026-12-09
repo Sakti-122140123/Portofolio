@@ -15,6 +15,7 @@ import Certificates from "./components/sections/Certificates";
 import Contact from "./components/sections/Contact";
 import DeckWebdev from "./components/deck/DeckWebdev";
 import DeckQa from "./components/deck/DeckQa";
+import DeckJp from "./components/deck/DeckJp";
 
 // halaman utama — semua section berurutan dari atas ke bawah
 function MainSite() {
@@ -62,6 +63,9 @@ function App() {
     }
     if (route === "/deck-qa") {
       return <DeckQa />;
+    }
+    if (route === "/deck-jp") {
+      return <DeckJp />;
     }
 
     // selain itu, tampilkan halaman utama
