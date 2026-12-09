@@ -59,7 +59,7 @@ function SlideFooter({ slideNumber }) {
   return (
     <div className="mt-auto pt-2.5 sm:pt-3 print:pt-2 border-t border-border flex items-center justify-between text-[10px] sm:text-[11px] text-text-muted print:text-[8.5px] shrink-0">
       <span className="font-medium text-text-secondary">
-        {profile.name} — Portofolio Junior Programmer · {deckData.agency}
+        {profile.name} - Portofolio Junior Programmer
       </span>
       <span className="font-semibold text-accent">
         {slideNumber} / {TOTAL_SLIDES}
@@ -132,7 +132,7 @@ export default function DeckJp() {
             <a
               href="/"
               className="text-base sm:text-lg font-black text-text tracking-tight hover:text-accent transition-colors shrink-0"
-              title="Kembali ke halaman utama"
+              title="Return to Main Site"
             >
               SMI<span className="text-accent">.</span>
             </a>
@@ -151,7 +151,7 @@ export default function DeckJp() {
             <a
               href="/"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-text-secondary hover:text-accent hover:bg-bg rounded-lg border border-border transition-colors font-medium shrink-0"
-              title="Kembali ke halaman utama"
+              title="Back to Home"
             >
               <ArrowLeft size={13} />
               <span className="hidden sm:inline">Home</span>
@@ -160,7 +160,7 @@ export default function DeckJp() {
             <a
               href="/deck-webdev"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-text-secondary hover:text-accent hover:bg-bg rounded-lg border border-border transition-colors font-medium shrink-0"
-              title="Buka Web Dev Deck"
+              title="Switch to Web Dev Deck"
             >
               <span className="hidden sm:inline">Web Dev Deck</span>
               <span className="sm:hidden">Web Dev</span>
@@ -170,7 +170,7 @@ export default function DeckJp() {
             <a
               href="/deck-qa"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-text-secondary hover:text-accent hover:bg-bg rounded-lg border border-border transition-colors font-medium shrink-0"
-              title="Buka QA Deck"
+              title="Switch to QA Deck"
             >
               <span className="hidden sm:inline">QA Deck</span>
               <span className="sm:hidden">QA</span>
@@ -180,7 +180,7 @@ export default function DeckJp() {
             <button
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg hover:bg-accent-hover transition-colors cursor-pointer shadow-xs active:scale-95 shrink-0"
-              title="Ekspor sebagai PDF A4 landscape"
+              title="Export as Landscape A4 PDF"
             >
               <FileDown size={14} />
               <span className="hidden sm:inline">Export PDF</span>
@@ -212,20 +212,20 @@ export default function DeckJp() {
                 </div>
                 <div className="mt-3 px-3 py-1.5 rounded-lg bg-bg border border-border text-center print:text-left w-44 sm:w-52 print:w-44">
                   <p className="text-[10.5px] font-semibold text-accent print:text-[9.5px]">
-                    Terbuka untuk posisi penuh waktu
+                    Open for Full-Time Position
                   </p>
                   <p className="text-[9.5px] text-text-muted print:text-[8.5px]">
-                    Jakarta, Indonesia · Kontrak 1 tahun
+                    Jakarta, Indonesia · 1-Year Contract
                   </p>
                 </div>
               </div>
 
-              {/* Kredensial */}
+              {/* Credentials */}
               <div className="lg:col-span-9 print:col-span-9 text-center lg:text-left print:text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-lighter border border-accent/20 mb-3 print:mb-2">
                   <span className="w-2 h-2 rounded-full bg-accent animate-pulse print:animate-none" />
                   <span className="text-accent text-[11px] font-bold uppercase tracking-wider print:text-[10px]">
-                    Portofolio Junior Programmer · 2026
+                    Junior Programmer Portfolio · 2026
                   </span>
                 </div>
 
@@ -238,14 +238,14 @@ export default function DeckJp() {
                 </p>
 
                 <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-3 print:text-[11.5px] print:mb-2.5 max-w-2xl text-justify">
-                  {deckData.tagline}. Terbiasa membangun antarmuka web yang responsif, menghubungkannya
-                  ke REST API, dan menguji hasilnya sampai diterima pengguna.
+                  {deckData.tagline}. Experienced in building responsive web interfaces, integrating
+                  them with REST APIs, and testing until user acceptance.
                 </p>
 
-                {/* Target lamaran */}
+                {/* Target application */}
                 <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-lg bg-bg border border-border mb-4 print:mb-3 max-w-xl text-left">
                   <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider print:text-[8.5px]">
-                    Dilamar untuk
+                    Applying for
                   </span>
                   <span className="text-[11px] font-semibold text-text print:text-[10px]">
                     {deckData.position}
@@ -255,7 +255,7 @@ export default function DeckJp() {
                   </span>
                 </div>
 
-                {/* Badge keahlian */}
+                {/* Skill badges */}
                 <div className="flex flex-wrap justify-center lg:justify-start print:justify-start gap-1.5 sm:gap-2 mb-4 print:mb-3">
                   {deckData.coverBadges.map((badge) => (
                     <span
@@ -267,27 +267,27 @@ export default function DeckJp() {
                   ))}
                 </div>
 
-                {/* Fakta singkat */}
+                {/* Quick facts */}
                 <div className="grid grid-cols-3 gap-2.5 sm:gap-3 mb-4 print:mb-3 max-w-xl text-left">
                   <div className="p-2.5 bg-bg rounded-xl border border-border print:p-2">
                     <p className="text-[10px] text-text-muted font-medium uppercase print:text-[8.5px]">
-                      Pendidikan
+                      Education
                     </p>
                     <p className="text-xs font-bold text-text mt-0.5 print:text-[10.5px]">
-                      S1 Teknik Informatika
+                      B.Sc. Computer Science
                     </p>
-                    <p className="text-[10px] text-accent print:text-[9px]">ITERA · IPK 3.56</p>
+                    <p className="text-[10px] text-accent print:text-[9px]">ITERA · GPA 3.56</p>
                   </div>
                   <div className="p-2.5 bg-bg rounded-xl border border-border print:p-2">
                     <p className="text-[10px] text-text-muted font-medium uppercase print:text-[8.5px]">
-                      Pengalaman
+                      Experience
                     </p>
-                    <p className="text-xs font-bold text-text mt-0.5 print:text-[10.5px]">1+ tahun</p>
-                    <p className="text-[10px] text-accent print:text-[9px]">3 sistem web</p>
+                    <p className="text-xs font-bold text-text mt-0.5 print:text-[10.5px]">1+ years</p>
+                    <p className="text-[10px] text-accent print:text-[9px]">3 web systems</p>
                   </div>
                   <div className="p-2.5 bg-bg rounded-xl border border-border print:p-2">
                     <p className="text-[10px] text-text-muted font-medium uppercase print:text-[8.5px]">
-                      Keahlian inti
+                      Core Skills
                     </p>
                     <p className="text-xs font-bold text-text mt-0.5 print:text-[10.5px]">React.js</p>
                     <p className="text-[10px] text-accent print:text-[9px]">REST API · Responsive</p>
@@ -312,12 +312,12 @@ export default function DeckJp() {
           <SlideFooter slideNumber={1} />
         </Slide>
 
-        {/* ==================== SLIDE 2 — SEKILAS ==================== */}
+        {/* ==================== SLIDE 2 — OVERVIEW ==================== */}
         <Slide>
           <SlideHeader
-            label="Sekilas"
-            title="Rekam Jejak dalam Angka"
-            subtitle="Hasil kerja pada sistem informasi yang sudah dipakai pengguna nyata — kampus dan pemerintah daerah."
+            label="Overview"
+            title="Track Record in Numbers"
+            subtitle="Deliverables across production information systems serving real users in campus and local government."
           />
 
           <div className="flex-1 flex flex-col justify-center gap-3 print:gap-2 my-auto">
@@ -350,21 +350,21 @@ export default function DeckJp() {
               {/* Ringkasan */}
               <div className="lg:col-span-7 print:col-span-7 p-4 bg-bg rounded-xl border border-border flex flex-col justify-between print:p-2.5">
                 <p className="text-xs font-bold text-text uppercase tracking-wider mb-1.5 print:text-[10px] flex items-center gap-1.5">
-                  <FileText size={14} className="text-accent" /> Ringkasan Profil
+                  <FileText size={14} className="text-accent" /> Profile Summary
                 </p>
                 <p className="text-xs sm:text-sm text-text-secondary leading-relaxed text-justify print:text-[10px] print:leading-normal mb-2.5">
                   {deckData.shortSummary}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted print:gap-1.5 print:text-[9px] pt-2 border-t border-border-light">
-                  <span className="font-semibold text-text">Fokus:</span>
+                  <span className="font-semibold text-text">Focus:</span>
                   <span className="px-2 py-0.5 bg-surface rounded border border-border">
                     Frontend React
                   </span>
                   <span className="px-2 py-0.5 bg-surface rounded border border-border">
-                    Integrasi API
+                    API Integration
                   </span>
                   <span className="px-2 py-0.5 bg-surface rounded border border-border">
-                    Sistem informasi pemerintahan
+                    Government Information Systems
                   </span>
                 </div>
               </div>
@@ -396,9 +396,9 @@ export default function DeckJp() {
               </div>
               <div className="flex items-center gap-3">
                 <span className="px-2.5 py-0.5 bg-accent-lighter text-accent font-bold rounded-md">
-                  IPK 3.56 / 4.00
+                  GPA 3.56 / 4.00
                 </span>
-                <span>Lulus dengan predikat Cum Laude</span>
+                <span>Graduated Cum Laude</span>
               </div>
             </div>
           </div>
@@ -406,19 +406,19 @@ export default function DeckJp() {
           <SlideFooter slideNumber={2} />
         </Slide>
 
-        {/* ==================== SLIDE 3 — KESESUAIAN PERSYARATAN ==================== */}
+        {/* ==================== SLIDE 3 — REQUIREMENTS FIT ==================== */}
         <Slide>
           <SlideHeader
-            label="Kesesuaian Persyaratan"
-            title="Persyaratan Lowongan & Bukti Kerja"
+            label="Requirements Fit"
+            title="Job Requirements & Work Evidence"
             subtitle={deckData.fit.intro}
           />
 
           <div className="flex-1 flex flex-col justify-center my-auto">
             <div className="rounded-xl border border-border overflow-hidden">
               <div className="grid grid-cols-12 bg-bg border-b border-border px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-text-muted print:text-[8.5px]">
-                <span className="col-span-4">Persyaratan khusus</span>
-                <span className="col-span-8">Bukti & pengalaman</span>
+                <span className="col-span-4">Specific Requirement</span>
+                <span className="col-span-8">Evidence & Experience</span>
               </div>
               {deckData.fit.rows.map((row, i) => (
                 <div
@@ -449,12 +449,12 @@ export default function DeckJp() {
           <SlideFooter slideNumber={3} />
         </Slide>
 
-        {/* ==================== SLIDE 4 — KEAHLIAN & ALUR KERJA ==================== */}
+        {/* ==================== SLIDE 4 — SKILLS & WORKFLOW ==================== */}
         <Slide>
           <SlideHeader
-            label="Keahlian"
-            title="Perangkat Kerja & Alur Pengembangan"
-            subtitle="Tumpukan teknologi yang dipakai sehari-hari, dari menyusun tampilan sampai merilis ke server."
+            label="Skills"
+            title="Tech Stack & Development Workflow"
+            subtitle="Daily technology stack used from building user interfaces to production server deployment."
           />
 
           <div className="flex-1 flex flex-col justify-center gap-3.5 sm:gap-4 print:gap-2.5 my-auto">
@@ -492,7 +492,7 @@ export default function DeckJp() {
             {/* Alur kerja */}
             <div className="p-3 sm:p-3.5 bg-bg rounded-xl border border-border print:p-2.5">
               <p className="text-[10.5px] font-bold text-text uppercase tracking-wider mb-2 print:text-[9.5px] flex items-center gap-1.5">
-                <Layers size={13} className="text-accent" /> Alur Kerja yang Saya Terapkan
+                <Layers size={13} className="text-accent" /> Development Workflow
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-5 print:grid-cols-5 gap-2 text-center text-xs print:text-[9px]">
                 {deckData.workflow.map((w) => (
@@ -513,11 +513,11 @@ export default function DeckJp() {
           <SlideFooter slideNumber={4} />
         </Slide>
 
-        {/* ==================== SLIDE 5 — PROYEK UTAMA: SIMAS ==================== */}
+        {/* ==================== SLIDE 5 — FEATURED PROJECT: SIMAS ==================== */}
         <Slide>
           <SlideHeader
-            label="Proyek Utama"
-            title={`${simas.name} — Korespondensi Pemerintah Multi-Instansi`}
+            label="Featured Project"
+            title={`${simas.name} — Multi-Agency Government Correspondence`}
             subtitle={simas.kicker}
           />
 
@@ -525,13 +525,13 @@ export default function DeckJp() {
             <div className="lg:col-span-7 print:col-span-7 flex flex-col gap-2.5">
               <BrowserFrame
                 src={simas.image}
-                alt={`Tampilan ${simas.name}`}
+                alt={`${simas.name} screenshot`}
                 domain={simas.domain}
                 badge={simas.badge}
               />
               <div className="p-2.5 sm:p-3 bg-bg rounded-xl border border-border flex items-center justify-between gap-2">
                 <span className="text-[10.5px] font-bold text-text-muted uppercase print:text-[8.5px]">
-                  Teknologi:
+                  Tech Stack:
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {simas.stack.map((t) => (
@@ -549,7 +549,7 @@ export default function DeckJp() {
             <div className="lg:col-span-5 print:col-span-5 flex flex-col gap-2.5">
               <div className="p-3.5 bg-bg rounded-xl border border-border print:p-3">
                 <p className="text-[11px] font-bold text-text uppercase tracking-wider mb-1.5 print:text-[9.5px]">
-                  Ringkasan Peran
+                  Role Summary
                 </p>
                 <p className="text-xs text-text-secondary leading-relaxed text-justify print:text-[10px] print:leading-relaxed">
                   {simas.summary}
@@ -558,7 +558,7 @@ export default function DeckJp() {
 
               <div className="p-3.5 bg-bg rounded-xl border border-border print:p-3">
                 <p className="text-[11px] font-bold text-text uppercase tracking-wider mb-2 print:text-[9.5px]">
-                  Kontribusi Teknis
+                  Technical Contributions
                 </p>
                 <ul className="space-y-1.5 print:space-y-1">
                   {simas.points.map((pt) => (
@@ -578,12 +578,12 @@ export default function DeckJp() {
           <SlideFooter slideNumber={5} />
         </Slide>
 
-        {/* ==================== SLIDE 6 — DUA PROYEK LAIN ==================== */}
+        {/* ==================== SLIDE 6 — OTHER PROJECTS ==================== */}
         <Slide>
           <SlideHeader
-            label="Proyek Lain"
-            title="Portal Layanan Publik & Sistem Kampus"
-            subtitle="Dua sistem lain yang saya kembangkan dari sisi antarmuka dan integrasi data."
+            label="Other Projects"
+            title="Public Service Portal & Campus System"
+            subtitle="Two additional systems developed across frontend interfaces and data integration."
           />
 
           <div className="flex-1 flex flex-col justify-center my-auto">
@@ -596,7 +596,7 @@ export default function DeckJp() {
                   <div>
                     <BrowserFrame
                       src={project.image}
-                      alt={`Tampilan ${project.name}`}
+                      alt={`${project.name} screenshot`}
                       domain={project.kicker}
                       ratio="aspect-[16/5.5]"
                     />
@@ -624,7 +624,7 @@ export default function DeckJp() {
 
                   <div className="pt-2.5 mt-2.5 border-t border-border-light flex flex-wrap items-center justify-between gap-1">
                     <span className="text-[10px] text-text-muted uppercase font-semibold print:text-[8px]">
-                      Teknologi:
+                      Tech Stack:
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {project.stack.map((t) => (
@@ -645,19 +645,19 @@ export default function DeckJp() {
           <SlideFooter slideNumber={6} />
         </Slide>
 
-        {/* ==================== SLIDE 7 — PENGALAMAN & SERTIFIKASI ==================== */}
+        {/* ==================== SLIDE 7 — EXPERIENCE & CERTIFICATIONS ==================== */}
         <Slide>
           <SlideHeader
-            label="Latar Belakang"
-            title="Pengalaman Kerja & Sertifikasi"
-            subtitle="Pengalaman pengembangan sistem nyata, dilengkapi kredensial rekayasa perangkat lunak."
+            label="Background"
+            title="Work Experience & Certifications"
+            subtitle="Hands-on system development experience backed by software engineering credentials."
           />
 
           <div className="flex-1 flex flex-col justify-center my-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-3 sm:gap-4 print:gap-2.5">
               <div>
                 <h3 className="text-xs font-bold text-text uppercase tracking-wider mb-2.5 print:mb-1.5 print:text-[10px] flex items-center gap-1.5">
-                  <Award size={14} className="text-accent" /> Peran Pengembangan
+                  <Award size={14} className="text-accent" /> Development Roles
                 </h3>
                 <div className="space-y-2.5 print:space-y-1.5">
                   {jpExperience.map((exp) => (
@@ -683,7 +683,7 @@ export default function DeckJp() {
 
               <div>
                 <h3 className="text-xs font-bold text-text uppercase tracking-wider mb-2.5 print:mb-1.5 print:text-[10px] flex items-center gap-1.5">
-                  <ClipboardCheck size={14} className="text-accent" /> Kredensial Rekayasa Perangkat Lunak
+                  <ClipboardCheck size={14} className="text-accent" /> Software Engineering Credentials
                 </h3>
                 <div className="space-y-2 print:space-y-1.5">
                   {jpCerts.map((cert, i) => (
@@ -700,7 +700,7 @@ export default function DeckJp() {
                             {cert.name}
                           </p>
                           <p className="text-[10px] text-accent font-medium mt-0.5 print:text-[8.5px]">
-                            {cert.category} · Kredensial terverifikasi
+                            {cert.category} · Verified credential
                           </p>
                         </div>
                         <ExternalLink
@@ -718,12 +718,12 @@ export default function DeckJp() {
           <SlideFooter slideNumber={7} />
         </Slide>
 
-        {/* ==================== SLIDE 8 — PENUTUP ==================== */}
+        {/* ==================== SLIDE 8 — CLOSING ==================== */}
         <Slide>
           <div className="flex-1 flex flex-col justify-center my-auto max-w-4xl mx-auto w-full text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-lighter border border-accent/20 mb-3 mx-auto">
               <span className="text-accent text-[11px] font-bold uppercase tracking-wider print:text-[9.5px]">
-                Siap Berkontribusi
+                Ready to Contribute
               </span>
             </div>
 
@@ -782,13 +782,13 @@ export default function DeckJp() {
                 <div className="w-7 h-7 rounded-lg bg-accent-lighter flex items-center justify-center mb-1.5">
                   <ExternalLink size={14} className="text-accent" />
                 </div>
-                <p className="text-[10px] text-text-muted uppercase font-medium">Portofolio</p>
+                <p className="text-[10px] text-text-muted uppercase font-medium">Portfolio</p>
                 <p className="text-xs font-bold text-text truncate mt-0.5">sakti-mujahid.vercel.app</p>
               </a>
             </div>
 
             <div className="p-3 bg-bg rounded-xl border border-border text-xs text-text-secondary max-w-2xl mx-auto print:p-2.5 print:text-[10px] leading-relaxed">
-              <strong className="text-text">Nilai yang saya bawa:</strong>{" "}
+              <strong className="text-text">Value proposition:</strong>{" "}
               {deckData.valueProposition}
             </div>
           </div>
