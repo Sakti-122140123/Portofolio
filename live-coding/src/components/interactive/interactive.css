@@ -126,6 +126,8 @@
   .phone-section { overflow: hidden; background: var(--theme-cover); }
   .phone-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(2rem, 4vw, 4rem); }
   .phone-copy p { max-width: 32rem; margin-block: 1.25rem 1.75rem; }
+  .phone-copy .phone-credit { margin-block: 2rem 0; color: var(--theme-muted); font-size: 0.875rem; }
+  .phone-credit a { text-decoration: underline; }
   .phone-stage { position: relative; height: clamp(32rem, 56vw, 46rem); cursor: grab; touch-action: pan-y; user-select: none; }
   .phone-stage:focus-visible { outline-offset: -4px; }
   .phone-stage:active { cursor: grabbing; }

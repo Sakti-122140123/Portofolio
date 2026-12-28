@@ -1,9 +1,13 @@
-// HP 3D (three.js) berisi situs yang saya kerjakan. Diam: mengayun pelan dan berputar
+// HP 3D (three.js) yang menggulir situs-situs yang saya kerjakan. Diam: mengayun pelan dan berputar
 // penuh tiap 5 detik. Bisa diputar sendiri dengan seretan atau tombol panah.
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useLanguage } from "./language";
+import { createPhoneScreen } from "./phoneScreen";
+import projects from "../../data/projects";
 
+// tangkapan panjangnya ada di public/projects/phone/<id>.webp
+const ON_SCREEN = ["hi-institute", "aqiqah-berbagi", "human-initiative", "harmony", "simamang", "simas", "casheye"];
 const START = { x: 6, y: -24 };
 const TILT = 14;
 const EVERY = 5000;
@@ -17,6 +21,8 @@ export default function PhoneModel() {
   const held = useRef(false);
   const lastTouch = useRef(0);
   const [ready, setReady] = useState(false);
+  const [shownId, setShownId] = useState(ON_SCREEN[0]);
+  const shown = projects.find((project) => project.id === shownId);
   const rotateX = useMotionValue(START.x);
   const rotateY = useMotionValue(START.y);
 
@@ -37,7 +43,7 @@ export default function PhoneModel() {
         animate(rotateX, START.x, { duration: 1.3 });
       }
       const sway = still ? 0 : Math.sin(now / 1100);
-      view.render(rotateX.get() + sway * 2, rotateY.get() + sway * 7, TILT + sway * 1.5);
+      view.render(now, rotateX.get() + sway * 2, rotateY.get() + sway * 7, TILT + sway * 1.5);
       frame = requestAnimationFrame(tick);
     };
     const run = () => {
@@ -49,8 +55,8 @@ export default function PhoneModel() {
       visible = entries.at(-1).isIntersecting;
       if (visible && view === undefined) {
         view = null;
-        import("./phoneScene")
-          .then(({ createPhoneScene }) => createPhoneScene(canvasRef.current, "/projects/phone-screen.webp"))
+        Promise.all([import("./phoneScene"), createPhoneScreen(ON_SCREEN, { still, onChange: setShownId })])
+          .then(([{ createPhoneScene }, screen]) => createPhoneScene(canvasRef.current, screen))
           .then((scene) => {
             if (cancelled) return scene.dispose();
             view = scene;
@@ -126,11 +132,14 @@ export default function PhoneModel() {
     <section className="phone-section">
       <div className="wrap phone-layout">
         <div className="phone-copy">
-          <h2>{t("Fast, secure, and ready for every phone")}</h2>
+          <h2>{t("Shipped, online, and built for phones")}</h2>
           <p className="cover-lead">
-            {t("For Aqiqah Berbagi I worked on payment, order tracking, and security, then cut its landing page photos from 12 MB to 1.9 MB.")}
+            {t("Learning platforms, online payment, government correspondence, and public websites. These are real products I helped build, running in production.")}
           </p>
-          <a className="button" href="/projects/aqiqah-berbagi">{t("View project")}</a>
+          <a className="button" href={`/projects/${shown.id}`}>{t("View")} {shown.name}</a>
+          <p className="phone-credit">
+            {t("3D model")}: <a href="https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03" target="_blank" rel="noopener noreferrer">iPhone 18 Pro Max</a>, <a href="https://sketchfab.com/Ranguel" target="_blank" rel="noopener noreferrer">Ranguel</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> ({t("screen replaced")})
+          </p>
         </div>
         <motion.div
           ref={phoneRef}

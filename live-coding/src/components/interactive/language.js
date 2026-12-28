@@ -38,9 +38,12 @@ const indonesian = {
   "Documentation": "Dokumentasi",
   "photo": "foto",
   "screenshot": "tangkapan layar",
-  "Fast, secure, and ready for every phone": "Cepat, aman, dan siap di setiap HP",
-  "For Aqiqah Berbagi I worked on payment, order tracking, and security, then cut its landing page photos from 12 MB to 1.9 MB.":
-    "Di Aqiqah Berbagi saya mengerjakan pembayaran, pelacakan pesanan, dan keamanan, lalu memangkas foto halaman utamanya dari 12 MB menjadi 1,9 MB.",
+  "Shipped, online, and built for phones": "Sudah rilis, online, dan nyaman di HP",
+  "Learning platforms, online payment, government correspondence, and public websites. These are real products I helped build, running in production.":
+    "Platform belajar, pembayaran online, persuratan pemerintah, dan website publik. Semua produk nyata yang ikut saya bangun dan berjalan di produksi.",
+  "View": "Lihat",
+  "3D model": "Model 3D",
+  "screen replaced": "layar diganti",
   "Certified across web, cloud, and AI": "Tersertifikasi di web, cloud, dan AI",
   "Turn the phone": "Putar HP",
   "Open certificate": "Buka sertifikat",
