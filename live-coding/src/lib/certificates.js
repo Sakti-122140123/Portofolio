@@ -5,3 +5,9 @@ export function toViewLink(path) {
   // file lokal: encode supaya nama dengan spasi tetap bisa diakses
   return path.split("/").map(encodeURIComponent).join("/");
 }
+
+// foto sertifikat: public/sertifikat/foto/<nama sertifikat, huruf kecil dan tanda hubung>.webp
+export function toPhoto(name) {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `/sertifikat/foto/${slug}.webp`;
+}

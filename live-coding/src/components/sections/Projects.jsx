@@ -82,7 +82,11 @@ function ProjectCard({ project, index }) {
         </div>
 
         {/* Visual Frame Container (16:9) */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-bg">
+        <a
+          href={`/projects/${project.id}`}
+          className="block relative aspect-[16/9] w-full overflow-hidden bg-bg"
+          aria-label={`${project.name} project details`}
+        >
           {project.image ? (
             <img
               src={project.image}
@@ -93,7 +97,7 @@ function ProjectCard({ project, index }) {
           ) : (
             <ProjectArchitectureCard project={project} />
           )}
-        </div>
+        </a>
       </div>
 
       {/* Card Information Content */}
@@ -103,7 +107,9 @@ function ProjectCard({ project, index }) {
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
               <h3 className="text-lg font-bold text-text group-hover:text-accent transition-colors">
-                {project.name}
+                <a href={`/projects/${project.id}`} className="hover:underline underline-offset-4">
+                  {project.name}
+                </a>
               </h3>
               <p className="text-xs font-medium text-accent mt-0.5">
                 {project.role}
@@ -216,25 +222,27 @@ function ProjectCard({ project, index }) {
               </div>
 
               {/* Key Contributions / Actions */}
-              <div>
-                <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
-                  Key Actions & Deliverables
-                </h4>
-                <ul className="space-y-1.5">
-                  {project.keyContribution.map((item, i) => (
-                    <li
-                      key={i}
-                      className="text-xs text-text-secondary flex items-start gap-2 text-justify"
-                    >
-                      <CheckCircle2
-                        size={13}
-                        className="text-accent mt-0.5 shrink-0"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {project.keyContribution.length > 0 && (
+                <div>
+                  <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
+                    Key Actions & Deliverables
+                  </h4>
+                  <ul className="space-y-1.5">
+                    {project.keyContribution.map((item, i) => (
+                      <li
+                        key={i}
+                        className="text-xs text-text-secondary flex items-start gap-2 text-justify"
+                      >
+                        <CheckCircle2
+                          size={13}
+                          className="text-accent mt-0.5 shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Technical Architecture & System Verification */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -246,14 +254,16 @@ function ProjectCard({ project, index }) {
                     {project.devRelevance}
                   </p>
                 </div>
-                <div className="p-3 rounded-lg bg-surface border border-border">
-                  <p className="text-[11px] font-bold text-accent mb-1">
-                    Verification, Quality & Impact
-                  </p>
-                  <p className="text-xs text-text-secondary leading-relaxed text-justify">
-                    {project.qaRelevance}
-                  </p>
-                </div>
+                {project.qaRelevance && (
+                  <div className="p-3 rounded-lg bg-surface border border-border">
+                    <p className="text-[11px] font-bold text-accent mb-1">
+                      Verification, Quality & Impact
+                    </p>
+                    <p className="text-xs text-text-secondary leading-relaxed text-justify">
+                      {project.qaRelevance}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
@@ -267,7 +277,7 @@ export default function Projects() {
   const [filter, setFilter] = useState("all");
 
   const filterGroups = {
-    web: ["harmony", "simamang", "simas", "casheye"],
+    web: ["hi-institute", "aqiqah-berbagi", "human-initiative", "harmony", "simamang", "simas", "casheye"],
     ai: ["afenter-pcd", "kyuubi-mml"],
     data: ["bike-sharing-dashboard", "kyuubi-mml"],
   };

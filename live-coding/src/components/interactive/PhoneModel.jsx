@@ -1,25 +1,83 @@
-// HP 3D dari CSS: seret untuk memutar, atau pakai tombol panah.
-import { useRef } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+// HP 3D (three.js) berisi situs yang saya kerjakan. Diam: mengayun pelan dan berputar
+// penuh tiap 5 detik. Bisa diputar sendiri dengan seretan atau tombol panah.
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useLanguage } from "./language";
 
-// lapisan bertumpuk di antara muka depan dan belakang membentuk tebal bodi
-const LAYERS = [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10];
-const START = { x: 8, y: -28 };
+const START = { x: 6, y: -24 };
+const TILT = 14;
+const EVERY = 5000;
 const clampTilt = (value) => Math.min(Math.max(value, -50), 50);
 
 export default function PhoneModel() {
   const { t } = useLanguage();
   const still = useReducedMotion();
-  const sectionRef = useRef(null);
   const phoneRef = useRef(null);
+  const canvasRef = useRef(null);
+  const held = useRef(false);
+  const lastTouch = useRef(0);
+  const [ready, setReady] = useState(false);
   const rotateX = useMotionValue(START.x);
   const rotateY = useMotionValue(START.y);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  // gambar layar lebih tinggi dari layarnya; ikut bergeser saat halaman digulir
-  const screenY = useTransform(scrollYProgress, [0.5, 0.95], ["0%", "-50%"]);
+
+  useEffect(() => {
+    const stage = phoneRef.current;
+    let view;
+    let cancelled = false;
+    let frame = 0;
+    let visible = false;
+    let lastSpin = performance.now();
+
+    const tick = (now) => {
+      if (!still && !held.current && now - Math.max(lastSpin, lastTouch.current) > EVERY) {
+        lastSpin = now;
+        // putaran penuh berikutnya yang berakhir di posisi awal
+        const target = START.y + 360 * (Math.round((rotateY.get() - START.y) / 360) + 1);
+        animate(rotateY, target, { duration: 1.3, ease: [0.65, 0, 0.35, 1] });
+        animate(rotateX, START.x, { duration: 1.3 });
+      }
+      const sway = still ? 0 : Math.sin(now / 1100);
+      view.render(rotateX.get() + sway * 2, rotateY.get() + sway * 7, TILT + sway * 1.5);
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (view && visible) frame = requestAnimationFrame(tick);
+    };
+    // three.js baru dimuat saat bagian ini hampir terlihat, dan berhenti saat tidak terlihat
+    const visibility = new IntersectionObserver((entries) => {
+      visible = entries.at(-1).isIntersecting;
+      if (visible && view === undefined) {
+        view = null;
+        import("./phoneScene")
+          .then(({ createPhoneScene }) => createPhoneScene(canvasRef.current, "/projects/phone-screen.webp"))
+          .then((scene) => {
+            if (cancelled) return scene.dispose();
+            view = scene;
+            view.resize(stage.clientWidth, stage.clientHeight);
+            lastSpin = performance.now();
+            setReady(true);
+            run();
+          })
+          .catch(() => {}); // tanpa WebGL: gambar diam tetap tampil
+      }
+      run();
+    }, { rootMargin: "300px" });
+    visibility.observe(stage);
+    const size = new ResizeObserver(() => view?.resize(stage.clientWidth, stage.clientHeight));
+    size.observe(stage);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      visibility.disconnect();
+      size.disconnect();
+      view?.dispose();
+    };
+  }, [still, rotateX, rotateY]);
 
   const announce = (angle) => {
+    lastTouch.current = performance.now();
     const turned = ((((angle + 180) % 360) + 360) % 360) - 180;
     phoneRef.current?.setAttribute("aria-valuenow", Math.round(turned));
   };
@@ -30,13 +88,23 @@ export default function PhoneModel() {
     announce(y);
   };
 
-  const onPanStart = () => {
+  // begitu disentuh, HP berhenti berputar sendiri; jeda 5 detik dihitung sejak dilepas
+  const onPointerDown = () => {
+    held.current = true;
     rotateX.stop();
     rotateY.stop();
+    const release = () => {
+      held.current = false;
+      lastTouch.current = performance.now();
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
   };
   const onPan = (_, info) => {
     rotateY.set(rotateY.get() + info.delta.x * 0.5);
-    rotateX.set(clampTilt(rotateX.get() - info.delta.y * 0.4));
+    rotateX.set(clampTilt(rotateX.get() + info.delta.y * 0.4));
   };
   const onPanEnd = (_, info) => {
     announce(rotateY.get());
@@ -47,7 +115,7 @@ export default function PhoneModel() {
     });
   };
   const onKeyDown = (event) => {
-    const step = { ArrowLeft: [0, -30], ArrowRight: [0, 30], ArrowUp: [10, 0], ArrowDown: [-10, 0] }[event.key];
+    const step = { ArrowLeft: [0, -30], ArrowRight: [0, 30], ArrowUp: [-10, 0], ArrowDown: [10, 0] }[event.key];
     if (event.key === "Home") turnTo(START.x, START.y);
     else if (step) turnTo(rotateX.get() + step[0], rotateY.get() + step[1]);
     else return;
@@ -55,12 +123,14 @@ export default function PhoneModel() {
   };
 
   return (
-    <section className="phone-section" ref={sectionRef}>
+    <section className="phone-section">
       <div className="wrap phone-layout">
         <div className="phone-copy">
-          <h2>{t("This site, in your hand")}</h2>
-          <p className="cover-lead">{t("Drag the phone to turn it around. The page on its screen follows your scroll.")}</p>
-          <button type="button" className="button" onClick={() => turnTo(START.x, START.y)}>{t("Face the front")}</button>
+          <h2>{t("Fast, secure, and ready for every phone")}</h2>
+          <p className="cover-lead">
+            {t("For Aqiqah Berbagi I worked on payment, order tracking, and security, then cut its landing page photos from 12 MB to 1.9 MB.")}
+          </p>
+          <a className="button" href="/projects/aqiqah-berbagi">{t("View project")}</a>
         </div>
         <motion.div
           ref={phoneRef}
@@ -71,24 +141,14 @@ export default function PhoneModel() {
           aria-valuemin={-180}
           aria-valuemax={180}
           aria-valuenow={START.y}
-          onPanStart={onPanStart}
+          data-ready={ready}
+          onPointerDown={onPointerDown}
           onPan={onPan}
           onPanEnd={onPanEnd}
           onKeyDown={onKeyDown}
         >
-          <motion.div className="phone" style={{ rotateX, rotateY }}>
-            {LAYERS.map((z) => <span key={z} className="phone-layer" style={{ transform: `translateZ(${z}px)` }} />)}
-            <div className="phone-face phone-front">
-              <motion.div className="phone-screen" style={still ? undefined : { y: screenY }}>
-                <img className="phone-light" src="/projects/site-phone-light.webp" alt="" draggable={false} />
-                <img className="phone-dark" src="/projects/site-phone-dark.webp" alt="" draggable={false} />
-              </motion.div>
-            </div>
-            <div className="phone-face phone-back">
-              <span className="phone-camera" />
-              <span className="phone-mark">SMI</span>
-            </div>
-          </motion.div>
+          <canvas ref={canvasRef} aria-hidden="true" />
+          <img src="/projects/phone.webp" alt="" draggable={false} loading="lazy" />
         </motion.div>
       </div>
     </section>

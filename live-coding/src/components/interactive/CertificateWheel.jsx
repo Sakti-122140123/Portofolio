@@ -4,11 +4,18 @@ import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion,
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "./language";
 import { certificates } from "../../data/skills";
-import { toViewLink } from "../../lib/certificates";
+import { toPhoto, toViewLink } from "../../lib/certificates";
 
 const categories = [...new Set(certificates.map((c) => c.category))];
 const STEP = 8.4; // derajat antarkartu; jari-jari roda diatur di CSS
 const NEARBY = 4; // hanya kartu di sekitar posisi aktif yang digambar
+
+// sertifikat baru yang belum punya foto tampil dengan namanya
+function CertificatePhoto({ name }) {
+  const [missing, setMissing] = useState(false);
+  if (missing) return <strong>{name}</strong>;
+  return <img src={toPhoto(name)} alt="" draggable={false} onError={() => setMissing(true)} />;
+}
 
 function Wheel({ items }) {
   const { t } = useLanguage();
@@ -87,11 +94,11 @@ function Wheel({ items }) {
                   draggable={false}
                   tabIndex={i === active ? 0 : -1}
                   aria-hidden={i !== active}
+                  aria-label={`${t("Open certificate")}: ${cert.name}`}
                   onClick={(event) => onCardClick(event, i)}
                   style={still ? undefined : { skewX }}
                 >
-                  <strong>{cert.name}</strong>
-                  <span>{t("Open certificate")}</span>
+                  <CertificatePhoto name={cert.name} />
                 </motion.a>
               </li>
             )
@@ -103,7 +110,7 @@ function Wheel({ items }) {
           <ArrowLeft size={22} aria-hidden="true" />
         </button>
         <p aria-live="polite">
-          <span className="sr-only">{items[active].name}, </span>{active + 1} / {items.length}
+          <strong>{items[active].name}</strong> {active + 1} / {items.length}
         </p>
         <button type="button" className="icon-button" onClick={() => goTo(active + 1)} disabled={active === last} aria-label={t("Next certificate")}>
           <ArrowRight size={22} aria-hidden="true" />
@@ -119,7 +126,7 @@ export default function CertificateWheel() {
   return (
     <section className="section cert-section" id="certificates">
       <div className="wrap">
-        <h2>{t("Certificates")}</h2>
+        <h2>{t("Certified across web, cloud, and AI")}</h2>
         <div className="filters" role="group" aria-label={t("Filter certificates by category")}>
           {categories.map((name) => (
             <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>

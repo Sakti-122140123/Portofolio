@@ -1,6 +1,21 @@
 // daftar pengalaman — diurutkan dari tahun terbaru
 const experience = [
   {
+    id: "maganghub-human-initiative",
+    title: "Web Developer",
+    organization: "Human Initiative (MagangHub)",
+    location: "Indonesia",
+    period: "Sep 2026 – Present",
+    type: "Internship",
+    description:
+      "Building and maintaining Human Initiative's web platforms with the in-house team: the HI Institute learning platform, the Aqiqah Berbagi ordering site, and the organization's main website.",
+    highlights: [
+      "Develop class, scoring, and certificate features for HI Institute with Yii2 and PostgreSQL",
+      "Work on payment, order tracking, and security for Aqiqah Berbagi with React, Express, and MySQL",
+      "Set up automated deployment to staging and production with GitHub Actions",
+    ],
+  },
+  {
     id: "website-fakultas",
     title: "Quality Assurance & Developer",
     organization: "Faculty of Industrial Technology Website, ITERA",

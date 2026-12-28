@@ -62,8 +62,8 @@
   .deck-toolbar .button { min-height: 2.75rem; padding-inline: 1rem; font-size: 1rem; }
   .notes-stage { position: relative; overflow: hidden; min-height: min(calc(100svh - 4rem), 52rem); background: var(--theme-cover); }
   .notes-intro { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
-  .notes-intro h1 { max-width: 11ch; font-size: clamp(3rem, 8.5vw, 8rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
-  .notes-intro p { max-width: 32rem; margin-block: 1.25rem 1.5rem; }
+  .notes-intro h1 { max-width: 15ch; font-size: clamp(2.75rem, 7vw, 6.5rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
+  .notes-intro p { max-width: 40rem; margin-block: 1.25rem 1.5rem; }
   .notes { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0 var(--gutter) 2.5rem; }
   .note {
     display: flex; align-items: flex-end; width: clamp(7.5rem, 11.5vw, 10rem); aspect-ratio: 1; padding: 0.8rem;
@@ -77,71 +77,83 @@
   .is-live .note.is-held { cursor: grabbing; z-index: 1; }
   .is-live .notes { padding: 0; }
 
-  .showcase-list { display: grid; gap: clamp(4rem, 9vw, 8rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .showcase { position: relative; }
-  .showcase-card { position: relative; width: 80%; }
+  .showcase-list { display: grid; gap: clamp(4rem, 8vw, 7rem); margin-top: clamp(3rem, 6vw, 5rem); }
+  .showcase-card { position: relative; display: block; width: 84%; height: clamp(19rem, 38vw, 32rem); color: #FFFFFF; }
   .showcase:nth-child(even) .showcase-card { margin-left: auto; }
-  .showcase-shot { overflow: hidden; aspect-ratio: 21 / 10; border: 1px solid var(--theme-line); }
-  .showcase-shot img { width: 100%; height: 112%; margin-top: -3%; object-fit: cover; object-position: left top; }
-  .showcase-text { position: relative; width: min(34rem, 72%); margin: clamp(-6rem, -7vw, -3rem) 0 0 clamp(1.25rem, 4vw, 3.5rem); padding: clamp(1.25rem, 2.5vw, 2.25rem); background: var(--theme-button); color: var(--theme-on-button); }
-  .showcase:nth-child(even) .showcase-text { margin-left: auto; margin-right: clamp(1.25rem, 4vw, 3.5rem); }
-  .showcase h3 { color: inherit; font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; }
-  .showcase-text p { margin-top: 0.5rem; }
-  .showcase-links { display: flex; gap: 1.5rem; font-weight: 700; }
-  .showcase-links a { padding-block: 0.6rem; text-decoration: underline; }
-  .showcase-links a:hover { text-decoration-thickness: 3px; }
-  .showcase-links a:focus-visible { outline-color: var(--theme-on-button); }
-  .showcase-number { position: absolute; top: 8%; right: 0; color: var(--theme-accent); font-size: clamp(6rem, 19vw, 17rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.05em; pointer-events: none; }
-  .showcase:nth-child(even) .showcase-number { right: auto; left: 0; }
+  .showcase-shot { position: absolute; inset: 0; overflow: hidden; background: #0B0F19; }
+  .showcase-shot img { width: 100%; height: 112%; margin-top: -3%; object-fit: cover; object-position: left top; scale: 1.001; transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .showcase-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 15 25 / 0.95) 10%, rgb(11 15 25 / 0.8) 55%, rgb(11 15 25 / 0.05)); transition: opacity 0.4s; }
+  .showcase-card:hover .showcase-shot img { scale: 1.04; }
+  .showcase-card:hover .showcase-shot::after { opacity: 0.88; }
+  .showcase-text { position: absolute; left: clamp(1.5rem, 6vw, 5.5rem); bottom: clamp(1.75rem, 5vw, 4.5rem); right: 1.5rem; display: grid; gap: 0.35rem; }
+  .showcase:nth-child(even) .showcase-text { left: 1.5rem; right: clamp(1.5rem, 6vw, 5.5rem); justify-items: end; text-align: right; }
+  .showcase h3 { max-width: 16ch; margin-bottom: 0.35rem; color: inherit; font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+  .showcase-more { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-weight: 700; text-decoration: underline; }
+  .showcase-more svg { transition: translate 0.3s; }
+  .showcase-card:hover .showcase-more { text-decoration-thickness: 3px; }
+  .showcase-card:hover .showcase-more svg { translate: 0.4rem 0; }
+  .showcase-number { position: absolute; top: clamp(-3rem, -4vw, -1.5rem); right: clamp(-3.5rem, -4vw, -0.75rem); color: var(--theme-accent); font-size: clamp(4.5rem, 12vw, 11rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.05em; pointer-events: none; }
+  .showcase:nth-child(even) .showcase-number { right: auto; left: clamp(-3.5rem, -4vw, -0.75rem); }
 
-  .phone-section { background: var(--theme-cover); }
+  .project-hero { position: relative; display: grid; align-items: end; min-height: min(78svh, 46rem); overflow: hidden; background: #0B0F19; color: #FFFFFF; }
+  .project-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0.35; filter: blur(14px); scale: 1.08; }
+  .project-hero .wrap { position: relative; padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 4vw, 3.5rem); }
+  .project-hero h1, .project-missing { color: inherit; font-size: clamp(2.75rem, 8vw, 7rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; overflow-wrap: anywhere; text-wrap: balance; }
+  .project-hero .cover-lead { max-width: 44rem; margin-top: 1.5rem; }
+  .project-missing { font-size: clamp(2.25rem, 5vw, 4rem); }
+  .project-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.3); }
+  .project-facts dt { color: #B6C2D4; }
+  .project-facts dd { font-weight: 700; }
+  .project-body { display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+  .project-body > section > p:first-of-type { max-width: 68ch; margin-top: 1.5rem; font-size: 1.125rem; }
+  .project-shot { width: 100%; margin-top: 2.5rem; border: 1px solid var(--theme-line); }
+  .project-metrics { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: 2.5rem; }
+  .project-metrics div { display: flex; flex-direction: column-reverse; }
+  .project-metrics dt { color: var(--theme-muted); }
+  .project-metrics dd { font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+  .project-work { max-width: 62rem; margin-top: 1.5rem; }
+  .project-work li { padding-block: 1.1rem; border-bottom: 1px solid var(--theme-line); font-size: 1.125rem; }
+  .project-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+  .project-photos a { display: block; }
+  .project-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .project-next { display: block; padding-block: clamp(2.5rem, 5vw, 4rem); background: var(--theme-cover); }
+  .project-next .wrap { display: block; }
+  .project-next .wrap > span { color: var(--theme-muted); }
+  .project-next strong { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+  .project-next svg { flex: none; transition: translate 0.3s; }
+  .project-next:hover svg { translate: 0.6rem 0; }
+
+  .phone-section { overflow: hidden; background: var(--theme-cover); }
   .phone-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(2rem, 4vw, 4rem); }
-  .phone-copy p { max-width: 30rem; margin-block: 1.25rem 1.75rem; }
-  .phone-stage { display: grid; place-items: center; padding-block: clamp(3rem, 6vw, 5.5rem); perspective: 1300px; cursor: grab; touch-action: pan-y; user-select: none; }
+  .phone-copy p { max-width: 32rem; margin-block: 1.25rem 1.75rem; }
+  .phone-stage { position: relative; height: clamp(32rem, 56vw, 46rem); cursor: grab; touch-action: pan-y; user-select: none; }
+  .phone-stage:focus-visible { outline-offset: -4px; }
   .phone-stage:active { cursor: grabbing; }
-  .phone { position: relative; width: 17.5rem; aspect-ratio: 390 / 820; transform-style: preserve-3d; }
-  .phone-layer, .phone-face { position: absolute; inset: 0; border-radius: 2.75rem; }
-  .phone-layer { background: #2B3446; }
-  .phone-face { overflow: hidden; border: 0.6rem solid #0B0F19; background: #0B0F19; backface-visibility: hidden; }
-  .phone-front { transform: translateZ(11px); }
-  .phone-back { transform: rotateY(180deg) translateZ(11px); border-color: #1D4ED8; background: #1D4ED8; }
-  .phone-screen img { display: block; width: 100%; height: auto; }
-  .phone-front { clip-path: inset(0 round 2.75rem); }
-  .phone-dark, .dark & .phone-light { display: none !important; }
-  .dark & .phone-dark { display: block !important; }
-  .phone-camera { position: absolute; top: 1rem; left: 1rem; width: 4.5rem; height: 4.5rem; border-radius: 1.4rem; background: radial-gradient(circle at 32% 32%, #0B0F19 0.8rem, transparent 0.85rem), radial-gradient(circle at 68% 68%, #0B0F19 0.8rem, transparent 0.85rem), #2563EB; }
-  .phone-mark { position: absolute; inset: 0; display: grid; place-items: center; color: #FFFFFF; font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em; }
+  .phone-stage canvas, .phone-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .phone-stage canvas, .phone-stage[data-ready="true"] img { visibility: hidden; }
+  .phone-stage[data-ready="true"] canvas { visibility: visible; }
 
   .cert-section { overflow: hidden; }
-  .cert-stage { --card: clamp(15rem, 25vw, 21rem); --radius: calc(var(--card) * 8); position: relative; height: calc(var(--card) * 1.12 + 5rem); margin-top: 1.5rem; cursor: grab; touch-action: pan-y; user-select: none; }
+  .cert-stage { --card: clamp(17.5rem, 36vw, 32rem); --radius: calc(var(--card) * 8); position: relative; height: calc(var(--card) * 0.72 + 5rem); margin-top: 1.5rem; cursor: grab; touch-action: pan-y; user-select: none; }
   .cert-stage:active { cursor: grabbing; }
   .cert-wheel, .cert-wheel li { position: absolute; top: 1.5rem; left: 50%; width: var(--card); margin-left: calc(var(--card) / -2); transform-origin: 50% var(--radius) !important; }
   .cert-wheel li { top: 0; left: 0; margin: 0; }
-  .cert-card {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; aspect-ratio: 1 / 1.02; padding: 1.5rem;
-    background: var(--theme-cover); color: var(--theme-text); outline-offset: -8px;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  .cert-card strong { font-size: clamp(1.125rem, 1.75vw, 1.5rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.015em; overflow-wrap: anywhere; }
-  .cert-card span { font-weight: 500; visibility: hidden; }
-  .cert-card[data-active="true"] { background: var(--theme-button); color: var(--theme-on-button); }
-  .cert-card[data-active="true"] span { visibility: visible; text-decoration: underline; }
-  .cert-card:focus-visible { outline-color: var(--theme-on-button); }
+  .cert-card { display: grid; place-items: center; aspect-ratio: 1000 / 707; background: var(--theme-cover); opacity: 0.55; outline-offset: 4px; transition: opacity 0.3s; }
+  .cert-card[data-active="true"] { opacity: 1; }
+  .cert-card img { width: 100%; height: 100%; object-fit: contain; }
+  .cert-card strong { padding: 1.5rem; font-size: 1.25rem; font-weight: 900; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
   .cert-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .cert-controls p { min-width: 5rem; text-align: center; }
+  .cert-controls p { flex: 0 1 34rem; min-height: 3.5rem; color: var(--theme-muted); text-align: center; }
+  .cert-controls strong { display: block; color: var(--theme-text); }
   .cert-controls button:disabled { opacity: 0.35; cursor: default; }
 
   @media (max-width: 47.99rem) {
     /* ruang ekstra supaya tumpukan catatan tidak menutupi judul */
     .notes-stage { min-height: 58rem; }
     .note { width: 6.5rem; padding: 0.7rem; font-size: 0.8125rem; }
-    .showcase-card { width: 94%; }
-    .showcase-shot { aspect-ratio: 4 / 3; }
-    .showcase-text { width: 88%; }
-    .showcase-number { top: -2rem; }
+    .showcase-card { width: 96%; height: 24rem; }
     .phone-layout { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; }
-    .phone-stage { padding-block: 1.5rem 4rem; }
-    .phone { width: 15rem; }
+    .phone-stage { height: 34rem; }
   }
 
   @media (max-width: 47.99rem) {

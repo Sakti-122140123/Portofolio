@@ -1,6 +1,65 @@
 // daftar proyek — mau nambah/kurang proyek, edit di sini
 const projects = [
   {
+    id: "hi-institute",
+    name: "HI Institute",
+    category: "E-Learning Platform",
+    image: "/projects/hi-institute.webp",
+    shortDescription:
+      "Online class platform for HI Institute, covering enrollment, learning progress, scoring, and certificates, with an admin back office to run the programs.",
+    role: "Developer, team project",
+    techStack: ["Yii2", "PHP", "PostgreSQL", "GitHub Actions"],
+    description:
+      "HI Institute offers online classes and consulting for organizations. The platform combines a public website, learning pages for participants, and an admin back office. I work on it with the web team at Human Initiative, mostly on the learning modules: classes and competencies, scoring, and certificates.",
+    keyContribution: [
+      "Extended certificate scoring, including the grade table on the back of each certificate",
+      "Restructured classes and competencies in the admin area, with database migrations for the new structure",
+      "Fixed public account registration and the login process",
+      "Improved the dashboard with dark mode, a mobile layout, and lists sorted by latest change",
+      "Set up automated deployment to staging and production with GitHub Actions",
+    ],
+    devRelevance:
+      "Full-stack work in Yii2 and PostgreSQL, from database migrations to the admin and participant pages.",
+    link: "https://hiinstitute.or.id/",
+  },
+  {
+    id: "aqiqah-berbagi",
+    name: "Aqiqah Berbagi",
+    category: "Online Ordering Platform",
+    image: "/projects/aqiqah-berbagi.webp",
+    shortDescription:
+      "Aqiqah ordering platform by Human Initiative. Families place an order, pay online, and follow it from their phone.",
+    role: "Developer, team project",
+    techStack: ["React", "Express", "TypeScript", "MySQL", "Xendit"],
+    description:
+      "Aqiqah Berbagi is Human Initiative's service for ordering aqiqah and sharing it with communities in need. The platform has a public React site, an admin area, and an Express API connected to the Xendit payment gateway. I work on it with the web team, on payment, order tracking, security, and page speed.",
+    keyContribution: [
+      "Made every unpaid order payable from its status page, reusing or renewing the Xendit invoice as needed",
+      "Made orders easy to find again with a copyable order number, WhatsApp sharing, and orders remembered on the device",
+      "Hardened the production app with security headers, strict CORS, and upload validation",
+      "Cut landing page photos from 12 MB to 1.9 MB and added compression and caching",
+    ],
+    devRelevance:
+      "Full-stack TypeScript work across a React front end, an Express API, and a payment gateway integration.",
+    link: "https://aqiqahberbagi.com/",
+  },
+  {
+    id: "human-initiative",
+    name: "Human Initiative",
+    category: "Organization Website",
+    image: "/projects/human-initiative.webp",
+    shortDescription:
+      "Main website of Human Initiative, a humanitarian organization founded in 1999, with news, campaigns, events, and publications in three languages.",
+    role: "Developer, team project",
+    techStack: ["WordPress", "PHP"],
+    description:
+      "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. I work on it as part of the web team.",
+    // isi kontribusi Anda di sini; bagian ini tersembunyi selama kosong
+    keyContribution: [],
+    devRelevance: "Development on a multilingual WordPress site with a custom PHP theme.",
+    link: "https://human-initiative.org/",
+  },
+  {
     id: "harmony",
     name: "Harmony FTI ITERA",
     category: "Academic Information System",

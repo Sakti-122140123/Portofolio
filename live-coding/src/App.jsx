@@ -17,8 +17,9 @@ import DeckWebdev from "./components/deck/DeckWebdev";
 import DeckQa from "./components/deck/DeckQa";
 import DeckJp from "./components/deck/DeckJp";
 
-// dimuat hanya saat /interactive dibuka
+// dimuat hanya saat /interactive atau /projects/<id> dibuka
 const Interactive = lazy(() => import("./components/interactive/Interactive"));
+const ProjectDetail = lazy(() => import("./components/interactive/ProjectDetail"));
 
 // halaman utama — semua section berurutan dari atas ke bawah
 function MainSite() {
@@ -72,6 +73,11 @@ function App() {
     }
     if (route === "/interactive") {
       return <Suspense fallback={null}><Interactive /></Suspense>;
+    }
+
+    const projectId = route.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+    if (projectId) {
+      return <Suspense fallback={null}><ProjectDetail id={projectId} /></Suspense>;
     }
 
     // selain itu, tampilkan halaman utama
