@@ -1,5 +1,5 @@
 // file UTAMA — mengatur halaman mana yang tampil
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 
 // import semua bagian halaman
 import Navbar from "./components/layout/Navbar";
@@ -16,6 +16,9 @@ import Contact from "./components/sections/Contact";
 import DeckWebdev from "./components/deck/DeckWebdev";
 import DeckQa from "./components/deck/DeckQa";
 import DeckJp from "./components/deck/DeckJp";
+
+// dimuat hanya saat /interactive dibuka
+const Interactive = lazy(() => import("./components/interactive/Interactive"));
 
 // halaman utama — semua section berurutan dari atas ke bawah
 function MainSite() {
@@ -66,6 +69,9 @@ function App() {
     }
     if (route === "/deck-jp") {
       return <DeckJp />;
+    }
+    if (route === "/interactive") {
+      return <Suspense fallback={null}><Interactive /></Suspense>;
     }
 
     // selain itu, tampilkan halaman utama
