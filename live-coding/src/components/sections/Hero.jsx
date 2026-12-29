@@ -37,7 +37,6 @@ export default function Hero() {
               transition={{ duration: 0.4 }}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-text-secondary mb-5"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               <span>{t("Jakarta, Indonesia · Open to Opportunities")}</span>
             </motion.div>
 
@@ -89,19 +88,16 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 px-4 rounded-xl bg-surface border border-border mb-8 max-w-xl"
             >
               <div className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-accent" />
                 <span className="text-xs font-semibold text-text">{t("11,000+ Users")}</span>
                 <span className="text-[11px] text-text-muted font-mono">ITERA</span>
               </div>
               <div className="hidden sm:block h-3.5 w-px bg-border" />
               <div className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-accent" />
                 <span className="text-xs font-semibold text-text">{t("2 Government Systems")}</span>
                 <span className="text-[11px] text-text-muted font-mono">Diskominfo</span>
               </div>
               <div className="hidden sm:block h-3.5 w-px bg-border" />
               <div className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-accent" />
                 <span className="text-xs font-semibold text-text">Full-Stack & QA</span>
               </div>
             </motion.div>
@@ -236,7 +232,6 @@ export default function Hero() {
 
               {/* Floating Badge — monospace subtle */}
               <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-surface border border-border shadow-xs flex items-center gap-1.5 text-[11px] font-mono text-text-secondary whitespace-nowrap pointer-events-none">
-                <span className="w-1 h-1 rounded-full bg-accent" />
                 <span>Jakarta, Indonesia</span>
               </div>
             </button>

@@ -9,8 +9,8 @@ test("cerita STAR lengkap dan terukur", () => {
     assert.ok(projectStories[id]?.length >= 3, id);
     for (const { en, id: indonesian } of projectStories[id]) {
       for (const story of [en, indonesian]) {
-        assert.equal(story.filter(Boolean).length, 6, `${id}: ${story[1]}`);
-        assert.match(story[0] + story[5], /\d/, `${id}: ${story[1]}`);
+        assert.equal(story.filter(Boolean).length, 4, `${id}: ${story[1]}`);
+        assert.match(story[0] + story[3], /\d/, `${id}: ${story[1]}`);
       }
     }
   }

@@ -1,4 +1,4 @@
-// bagian yang dipakai bersama oleh DeckQa, DeckWebdev, dan DeckJp
+// bagian yang dipakai bersama oleh DeckSlides (QA, Web Developer) dan DeckJp
 import { useEffect } from "react";
 import { ArrowLeft, ExternalLink, FileDown, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
@@ -81,7 +81,7 @@ export function SlideFooter({ title, slideNumber, totalSlides }) {
   return (
     <div className="mt-auto pt-2.5 sm:pt-3 print:pt-2 border-t border-border flex items-center justify-between text-[10px] sm:text-[11px] text-text-muted print:text-[8.5px] shrink-0">
       <span className="font-medium text-text-secondary">
-        {profile.name} — {title}
+        {profile.name}, {title}
       </span>
       <span className="font-semibold text-accent">
         {slideNumber} / {totalSlides}
@@ -108,15 +108,9 @@ export function ContactLinks() {
   );
 }
 
-export function SlideHeader({ label, title, subtitle }) {
+export function SlideHeader({ title, subtitle }) {
   return (
     <div className="mb-2 sm:mb-3 print:mb-2 shrink-0">
-      <div className="flex items-center gap-2 mb-1 print:mb-0.5">
-        <span className="h-2 w-2 rounded-full bg-accent inline-block" />
-        <p className="text-accent text-[11px] sm:text-xs font-bold uppercase tracking-widest print:text-[9.5px]">
-          {label}
-        </p>
-      </div>
       <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-text leading-tight print:text-[21px]">
         {title}
       </h2>

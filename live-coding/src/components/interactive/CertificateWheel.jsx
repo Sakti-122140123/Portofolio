@@ -1,7 +1,7 @@
 // Sertifikat tersusun melengkung di roda besar: seret, tekan panah, atau klik kartu di sampingnya.
 // Rodanya tidak berujung: setelah sertifikat terakhir kembali ke yang pertama.
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, useVelocity } from "framer-motion";
+import { animate, AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, useVelocity } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "../../lib/language";
 import { certificates } from "../../data/certificates";
@@ -18,7 +18,16 @@ function CertificatePhoto({ name }) {
   return <img src={toPhoto(name)} alt="" draggable={false} onError={() => setMissing(true)} />;
 }
 
-function Wheel({ items }) {
+// kategori baru berputar masuk dari arah pilihannya, yang lama berputar keluar ke sisi lain
+const TURN = 26; // derajat
+const swap = {
+  enter: (side) => ({ rotate: side * TURN, opacity: side ? 0 : 1 }),
+  rest: { rotate: 0, opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+  leave: (side) => ({ rotate: side * -TURN, opacity: 0, transition: { duration: 0.28, ease: [0.5, 0, 0.75, 0] } }),
+};
+const fade = { enter: { opacity: 0 }, rest: { opacity: 1, transition: { duration: 0.4 } }, leave: { opacity: 0, transition: { duration: 0.15 } } };
+
+function Wheel({ items, side }) {
   const { t } = useLanguage();
   const still = useReducedMotion();
   // posisi boleh negatif atau melewati jumlah sertifikat; `wrap` mengubahnya jadi nomor sertifikat
@@ -65,7 +74,7 @@ function Wheel({ items }) {
   };
 
   return (
-    <div onKeyDown={onKeyDown}>
+    <motion.div initial="enter" animate="rest" exit="leave" onKeyDown={onKeyDown}>
       <motion.div
         ref={stageRef}
         className="cert-stage"
@@ -78,30 +87,32 @@ function Wheel({ items }) {
           setTimeout(() => { dragged.current = false; }, 50);
         }}
       >
-        <motion.ul className="cert-wheel" style={{ rotate }}>
-          {Array.from({ length: NEARBY * 2 + 1 }, (_, n) => active - NEARBY + n).map((i) => {
-            const cert = items[wrap(i)];
-            return (
-              <li key={i} style={{ transform: `rotate(${i * STEP}deg)` }}>
-                <motion.a
-                  className="cert-card"
-                  data-active={i === active}
-                  href={toViewLink(cert.path)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  draggable={false}
-                  tabIndex={i === active ? 0 : -1}
-                  aria-hidden={i !== active}
-                  aria-label={`${t("Open certificate")}: ${cert.name}`}
-                  onClick={(event) => onCardClick(event, i)}
-                  style={still ? undefined : { skewX }}
-                >
-                  <CertificatePhoto name={cert.name} />
-                </motion.a>
-              </li>
-            );
-          })}
-        </motion.ul>
+        <motion.div className="cert-turn" custom={side} variants={swap}>
+          <motion.ul className="cert-wheel" style={{ rotate }}>
+            {Array.from({ length: NEARBY * 2 + 1 }, (_, n) => active - NEARBY + n).map((i) => {
+              const cert = items[wrap(i)];
+              return (
+                <li key={i} style={{ transform: `rotate(${i * STEP}deg)` }}>
+                  <motion.a
+                    className="cert-card"
+                    data-active={i === active}
+                    href={toViewLink(cert.path)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    draggable={false}
+                    tabIndex={i === active ? 0 : -1}
+                    aria-hidden={i !== active}
+                    aria-label={`${t("Open certificate")}: ${cert.name}`}
+                    onClick={(event) => onCardClick(event, i)}
+                    style={still ? undefined : { skewX }}
+                  >
+                    <CertificatePhoto name={cert.name} />
+                  </motion.a>
+                </li>
+              );
+            })}
+          </motion.ul>
+        </motion.div>
       </motion.div>
       <div className="wrap cert-controls">
         <button type="button" className="icon-button" onClick={() => goTo(active - 1)} aria-label={t("Previous certificate")}>
@@ -110,34 +121,42 @@ function Wheel({ items }) {
         <div className="cert-caption">
           {/* semua nama ditumpuk tak terlihat, jadi tingginya selalu setinggi nama terpanjang dan halaman tidak bergeser */}
           {certificates.map(({ name }) => <p key={name} className="cert-spacer" aria-hidden="true"><strong>{name}</strong> 0 / 0</p>)}
-          <p aria-live="polite">
+          <motion.p aria-live="polite" variants={fade}>
             <strong>{items[shown].name}</strong> {shown + 1} / {items.length}
-          </p>
+          </motion.p>
         </div>
         <button type="button" className="icon-button" onClick={() => goTo(active + 1)} aria-label={t("Next certificate")}>
           <ArrowRight size={22} aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export default function CertificateWheel() {
   const { t } = useLanguage();
-  const [category, setCategory] = useState(categories[0]);
+  const still = useReducedMotion();
+  const [{ category, side }, setChoice] = useState({ category: categories[0], side: 0 });
+  // kategori di kanan masuk dari kanan, yang di kiri dari kiri
+  const choose = (name) =>
+    name !== category && setChoice({ category: name, side: still ? 0 : Math.sign(categories.indexOf(name) - categories.indexOf(category)) });
   return (
     <section className="section cert-section" id="certificates">
       <div className="wrap">
         <h2>{t("Certified across web, cloud, and AI")}</h2>
         <div className="filters" role="group" aria-label={t("Filter certificates by category")}>
           {categories.map((name) => (
-            <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>
-              {t(name)} <span>{certificates.filter((c) => c.category === name).length}</span>
+            <button key={name} type="button" aria-pressed={category === name} onClick={() => choose(name)}>
+              {t(name)}
             </button>
           ))}
         </div>
       </div>
-      <Wheel key={category} items={certificates.filter((c) => c.category === category)} />
+      <div className="cert-swap">
+        <AnimatePresence initial={false} custom={side}>
+          <Wheel key={category} side={side} items={certificates.filter((c) => c.category === category)} />
+        </AnimatePresence>
+      </div>
     </section>
   );
 }

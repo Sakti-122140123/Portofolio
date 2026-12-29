@@ -7,7 +7,7 @@ const projectsIndonesian = {
     shortDescription:
       "Platform kelas online HI Institute: pendaftaran, progres belajar, penilaian, dan sertifikat, lengkap dengan area admin untuk menjalankan programnya.",
     description:
-      "HI Institute menyediakan kelas online dan konsultasi untuk organisasi. Platformnya terdiri dari website publik, halaman belajar peserta, dan area admin. Saya mengerjakannya bersama tim web Human Initiative, terutama modul pembelajaran: kelas dan kompetensi, penilaian, serta sertifikat.",
+      "HI Institute menyediakan kelas online dan konsultasi untuk organisasi. Platformnya terdiri dari website publik, halaman belajar peserta, dan area admin. Setiap kelas dibagi menjadi bab yang berisi pre-test, materi, dan post-test, lalu ditutup dengan sertifikat yang memuat nilai.",
     keyContribution: [
       "Mengembangkan penilaian sertifikat, termasuk tabel nilai di bagian belakang sertifikat",
       "Menata ulang struktur kelas dan kompetensi di area admin beserta migrasi basis datanya",
@@ -22,7 +22,7 @@ const projectsIndonesian = {
     shortDescription:
       "Platform pemesanan aqiqah milik Human Initiative. Keluarga memesan, membayar online, dan memantau pesanan dari HP.",
     description:
-      "Aqiqah Berbagi adalah layanan Human Initiative untuk menunaikan aqiqah dan membagikannya ke wilayah yang membutuhkan. Platformnya terdiri dari situs publik React, area admin, dan API Express yang terhubung ke payment gateway Xendit. Saya mengerjakannya bersama tim web, pada bagian pembayaran, pelacakan pesanan, keamanan, dan kecepatan halaman.",
+      "Aqiqah Berbagi adalah layanan Human Initiative untuk menunaikan aqiqah dan membagikannya ke wilayah yang membutuhkan. Platformnya terdiri dari situs publik React, area admin, dan API Express yang terhubung ke payment gateway Xendit. Setiap pesanan punya nomor dan halaman status sendiri, jadi keluarga bisa memantaunya dari pembayaran sampai penyaluran.",
     keyContribution: [
       "Membangun cara membayar setiap pesanan yang belum lunas dari halaman statusnya, dengan tagihan Xendit yang dipakai ulang atau diperbarui",
       "Membangun cara mudah menemukan pesanan lagi: nomor yang bisa disalin, kirim ke WhatsApp, dan pesanan yang tersimpan di perangkat",
@@ -36,7 +36,7 @@ const projectsIndonesian = {
     shortDescription:
       "Website utama Human Initiative, organisasi kemanusiaan yang berdiri sejak 1999, berisi berita, kampanye, acara, dan publikasi dalam tiga bahasa.",
     description:
-      "Lewat website ini Human Initiative menerbitkan program, kampanye, laporan publik, dan berita dalam bahasa Indonesia, Inggris, dan Arab. Saya menjadi web developer di sana: membuat microsite serta merawat dan memperbarui situs WordPress-nya.",
+      "Lewat website ini Human Initiative menerbitkan program, kampanye, laporan publik, dan berita dalam bahasa Indonesia, Inggris, dan Arab. Situsnya berjalan di WordPress dengan tema PHP khusus, sedangkan kampanye dan acara punya microsite sendiri.",
     keyContribution: [
       "Membuat microsite: Hari Ibu 2026, recap donasi 2026, dan seminar nasional HFI",
       "Merawat website WordPress supaya tetap berjalan baik",
@@ -61,7 +61,7 @@ const projectsIndonesian = {
         value: "4 Tingkat Pengguna"
       }
     ],
-    description: "Subsistem persuratan Harmony mengelola alur dokumen resmi (surat masuk, persetujuan surat keluar, rantai disposisi) di seluruh Fakultas Teknologi Industri. Tantangan utamanya adalah memastikan rantai persetujuan berjenjang antara Dekan, Ketua Program Studi, Dosen, dan Mahasiswa berjalan benar tanpa kebocoran data antarperan. Saya merancang skenario uji dengan Equivalence Partitioning dan Boundary Value Analysis, membandingkan hasil yang diharapkan dengan hasil aktual di semua tingkat izin, dan menjalankan regression testing setelah setiap siklus perbaikan bug untuk memastikan tidak ada efek samping pada alur yang sudah ada.",
+    description: "Subsistem persuratan Harmony mengelola alur dokumen resmi (surat masuk, persetujuan surat keluar, rantai disposisi) di seluruh Fakultas Teknologi Industri. Surat diajukan secara online, disetujui bertahap oleh dosen, ketua program studi, dan dekan, lalu bisa dipantau oleh mahasiswa yang mengajukannya. Setiap peran hanya melihat bagiannya sendiri.",
     keyContribution: [
       "Memvalidasi rantai persetujuan dokumen berjenjang pada 4 peran pengguna (Admin, Fakultas, Dosen, Mahasiswa)",
       "Merancang 120+ test case dengan EP dan BVA untuk mencakup batas input ekstrem dan alur multi-langkah",
@@ -86,7 +86,7 @@ const projectsIndonesian = {
         value: "Pendaftaran hingga Evaluasi"
       }
     ],
-    description: "SIMAMANG mendigitalkan seluruh proses magang di Dinas Kominfo — dari pendaftaran peserta dan unggah dokumen, peninjauan dan penempatan oleh admin, hingga penilaian berkala dan laporan akhir. Tantangan pengujian utamanya adalah memvalidasi batas unggah file (ukuran dan format), memastikan nilai peserta hanya terlihat oleh admin, dan memastikan perubahan status (Menunggu → Diterima → Aktif → Selesai) tidak dapat dilewati atau dibalik. Saya menguji alur pendaftaran publik dan dasbor pengelolaan admin secara terpisah.",
+    description: "SIMAMANG memindahkan proses magang di Dinas Kominfo ke sistem online, dari pendaftaran peserta dan unggah dokumen, peninjauan dan penempatan oleh admin, hingga penilaian berkala dan laporan akhir. Sistemnya punya dua sisi: halaman publik tempat pendaftar mendaftar dan memantau status, serta dasbor admin untuk dokumen, penempatan, dan nilai. Setiap pendaftaran melewati empat tahap: menunggu, diterima, aktif, dan selesai.",
     keyContribution: [
       "Memvalidasi alur pendaftaran dari awal hingga akhir: pengisian formulir, batasan unggah file, dan email konfirmasi",
       "Menguji dasbor admin: penyaringan pendaftar, pengisian nilai, dan perubahan status",
@@ -111,7 +111,7 @@ const projectsIndonesian = {
         value: "Matriks Izin Peran"
       }
     ],
-    description: "SIMAS menangani persuratan resmi pemerintah di 30+ OPD (Organisasi Perangkat Daerah) di Bandar Lampung — pencatatan surat masuk, penerusan disposisi bertingkat antar kepala instansi, dan pengarsipan digital dengan jejak audit. Tantangan pengujian utamanya adalah memastikan rantai disposisi diteruskan dengan benar melalui hierarki organisasi yang kompleks dan arsip dokumen tetap terjaga integritasnya. Saya merancang matriks izin peran untuk Admin, Kepala Instansi, dan Staf di berbagai OPD, lalu memvalidasi perubahan status dokumen dan ketepatan log audit.",
+    description: "SIMAS menangani persuratan resmi pemerintah di 30+ OPD (Organisasi Perangkat Daerah) di Bandar Lampung: pencatatan surat masuk, penerusan disposisi bertingkat antar kepala instansi, dan pengarsipan digital dengan jejak audit. Surat bergerak dari pencatatan ke kepala instansi, lalu ke staf, lalu ke arsip. Admin, kepala instansi, dan staf punya haknya masing-masing, dan setiap perubahan status tercatat.",
     keyContribution: [
       "Merancang dan menjalankan matriks izin peran untuk Admin, Kepala Instansi, dan Staf di 30+ OPD",
       "Memvalidasi penerusan disposisi bertingkat: surat masuk → peninjauan kepala instansi → tindak lanjut staf → arsip",
@@ -130,7 +130,7 @@ const projectsIndonesian = {
       { label: "Model Deteksi" },
     ],
     description:
-      "CashEye adalah proyek capstone tim beranggotakan enam orang di Coding Camp 2025. Tunanetra dan orang dengan gangguan penglihatan sering bergantung pada orang lain untuk membedakan uang, sehingga berisiko salah nominal dan tertipu. CashEye membaca gambar kamera di browser, mendeteksi uang dengan model YOLOv5s yang dijalankan lewat FastAPI, lalu menyebutkan nominalnya dalam bahasa Indonesia. Saya berada di bagian machine learning.",
+      "CashEye adalah proyek capstone tim beranggotakan enam orang di Coding Camp 2025. Tunanetra dan orang dengan gangguan penglihatan sering bergantung pada orang lain untuk membedakan uang, sehingga berisiko salah nominal dan tertipu. CashEye membaca gambar kamera di browser, mendeteksi uang dengan model YOLOv5s yang dijalankan lewat FastAPI, lalu menyebutkan nominalnya dalam bahasa Indonesia.",
     keyContribution: [
       "Mengerjakan bagian machine learning: model YOLOv5s yang mendeteksi tujuh nominal Rupiah, dari 1.000 sampai 100.000",
       "Model dilatih dengan PyTorch memakai 1.200 foto milik tim, dilabeli di Label Studio dan dibagi 80/20 untuk pelatihan dan validasi",
@@ -162,7 +162,7 @@ const projectsIndonesian = {
         value: "6 Lokasi ITERA"
       }
     ],
-    description: "AFEnter adalah proyek pengolahan citra digital dan computer vision yang dikembangkan untuk mendukung inisiatif smart campus di Institut Teknologi Sumatera. Sistem ini otomatis mendeteksi slot parkir motor yang kosong dan terisi di fasilitas utama kampus (GK-1, GK-2, Labtek 1 & 3, Gedung C & E) tanpa sensor IoT fisik. Sebagai Manajer Proyek, saya memimpin siklus proyek, koordinasi sprint, dan dokumentasi teknis, sekaligus ikut mengembangkan pipeline pengolahan citra 11 tahap (konversi grayscale, adaptive thresholding, penyaringan morfologi, dan deteksi kontur) yang dirilis ke dasbor Streamlit interaktif.",
+    description: "AFEnter adalah proyek pengolahan citra digital dan computer vision yang dikembangkan untuk mendukung inisiatif smart campus di Institut Teknologi Sumatera. Sistem ini otomatis mendeteksi slot parkir motor yang kosong dan terisi di fasilitas utama kampus (GK-1, GK-2, Labtek 1 & 3, Gedung C & E) tanpa sensor IoT fisik. Pipeline pengolahan citra 11 tahap, dengan konversi grayscale, adaptive thresholding, penyaringan morfologi, dan deteksi kontur, membaca foto biasa dan menampilkan hasilnya di aplikasi Streamlit.",
     keyContribution: [
       "Memimpin proyek sebagai Manajer Proyek: mengoordinasikan rencana pencapaian, pembagian tugas, dan dokumentasi tim",
       "Ikut mengembangkan pipeline pengolahan citra 11 tahap dengan OpenCV dan Python untuk segmentasi dan deteksi keterisian slot parkir",
@@ -210,7 +210,7 @@ const projectsIndonesian = {
       },
       {}
     ],
-    description: "Kyuubi meneliti apakah penggabungan beberapa modalitas data meningkatkan akurasi klasifikasi emosi dibandingkan pendekatan satu modalitas. Tim mengelompokkan 903 lagu dari dataset MIREX ke dalam lima kelompok emosi. Audio dibaca dari log-mel spectrogram oleh model terlatih PANN (Cnn14), lirik oleh DeBERTa-v3, dan nada MIDI oleh BiGRU yang fiturnya diteruskan ke SVM. Setiap model memberi prediksinya sendiri, lalu late fusion menggabungkannya. Versi awalnya, yaitu CRNN, BERT, dan BiGRU dengan attention, menjadi pembanding. Saya berfokus pada dokumentasi eksperimen, visualisasi performa, dan koordinasi jalur riset paralel antaranggota tim.",
+    description: "Kyuubi meneliti apakah penggabungan beberapa modalitas data meningkatkan akurasi klasifikasi emosi dibandingkan pendekatan satu modalitas. Tim mengelompokkan 903 lagu dari dataset MIREX ke dalam lima kelompok emosi. Audio dibaca dari log-mel spectrogram oleh model terlatih PANN (Cnn14), lirik oleh DeBERTa-v3, dan nada MIDI oleh BiGRU yang fiturnya diteruskan ke SVM. Setiap model memberi prediksinya sendiri, lalu late fusion menggabungkannya. Versi awalnya, yaitu CRNN, BERT, dan BiGRU dengan attention, menjadi pembanding.",
     keyContribution: [
       "Mendokumentasikan prosedur eksperimen, konfigurasi hyperparameter, dan metrik akurasi tiap modalitas",
       "Membuat visualisasi perbandingan performa antara model satu modalitas dan model gabungan",

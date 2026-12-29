@@ -285,6 +285,108 @@ p {
 }
 
 /* ============================================
+   Deck QA & Web Developer (DeckSlides.jsx)
+   ============================================ */
+
+/* semua ukuran mengikuti lebar slide, jadi layar dan PDF berbanding sama */
+.deck-slide.ds {
+  --ds-tint: #EFF6FF;
+  container-type: inline-size;
+  padding: 1.75rem 1.5rem;
+}
+.dark .deck-slide.ds { --ds-tint: #172136; }
+.ds > * { font-size: 1rem; }
+.ds > :last-child span { font-size: 0.85em; white-space: nowrap; }
+.ds :is(p, dd, td, li) { line-height: 1.5; text-wrap: pretty; }
+.ds a { color: var(--color-accent-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ds a:hover { text-decoration-thickness: 2px; }
+.ds-head { margin-bottom: 1.5em; }
+.ds-head h2 { font-size: 2em; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.ds-head p { max-width: 80ch; margin-top: 0.5em; color: var(--color-text-secondary); }
+.ds-body { flex: 1; min-height: 0; margin-bottom: 1.25rem; color: var(--color-text-secondary); }
+.ds-body h3 { font-size: 1.25em; font-weight: 800; letter-spacing: -0.015em; }
+.ds-body strong { color: var(--color-text); }
+.ds-note { margin-top: 0.7em; font-size: 0.9em; }
+.ds-shot { display: block; width: 100%; aspect-ratio: 16 / 8.4; object-fit: cover; object-position: left top; border: 1px solid var(--color-border); }
+
+.ds-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ds-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ds-table tr { display: block; padding-block: 0.8em; border-top: 1px solid var(--color-border); }
+.ds-table :is(th, td) { display: block; }
+.ds-table tbody th { color: var(--color-text); font-weight: 700; }
+.ds-table td:last-child { color: var(--color-text); }
+
+.ds-points > div { padding-block: 0.8em; border-top: 1px solid var(--color-border); }
+.ds-points dt { color: var(--color-text); font-weight: 700; }
+.ds-columns, .ds-list, .ds-background { display: grid; gap: 1.75em; }
+.ds-project .ds-points { margin-top: 1em; }
+.ds-columns h3 { margin-top: 0.75em; }
+.ds-columns .ds-note { margin-block: 0.2em 0.8em; }
+.ds-list article { display: grid; align-content: start; gap: 1em; }
+.ds-list .ds-note { margin-top: 0.3em; }
+.ds-bars { display: grid; align-content: space-evenly; aspect-ratio: 16 / 8.4; padding: 0.75em 1em; border: 1px solid var(--color-border); font-size: 0.85em; }
+.ds-bars dd { display: flex; align-items: center; gap: 0.6em; color: var(--color-text); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ds-bars dt { line-height: 1.3; }
+.ds-bars span { height: 0.6em; background: var(--color-text-secondary); }
+.ds-bars div:last-child span { background: var(--color-accent); }
+.ds-background .ds-points, .ds-certificates { margin-top: 0.75em; }
+.ds-period { white-space: nowrap; }
+.ds-certificates li { padding-block: 0.7em; border-top: 1px solid var(--color-border); }
+
+.ds:is([data-layout="cover"], [data-layout="closing"]) { background-color: var(--ds-tint); }
+.ds-person { display: grid; gap: 2em; margin-bottom: 0; }
+.ds-person > img { width: min(100%, 22em); margin-inline: auto; align-self: end; }
+.ds-person h1 { font-size: 3.4em; font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
+.ds-person h2 { font-size: 2.4em; font-weight: 900; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.ds-role { margin-top: 0.7em; color: var(--color-text); font-size: 1.5em; font-weight: 700; line-height: 1.2; }
+.ds-lead { max-width: 42ch; margin-top: 0.8em; font-size: 1.1em; }
+.ds-contacts { display: grid; gap: 0.35em; margin-top: 1.75em; }
+.ds-contacts div { display: grid; grid-template-columns: 6em minmax(0, 1fr); }
+.ds-contacts dd { overflow-wrap: anywhere; }
+
+@media (min-width: 1024px), print {
+  .deck-slide.ds { padding: 2.75rem 3rem 1.5rem; }
+  .ds > * { font-size: 1.32cqi; }
+  .ds-head { margin-bottom: 1.4em; }
+  .ds-head h2 { font-size: 2.6em; }
+  .ds-table { height: 100%; }
+  .ds-table thead { position: static; width: auto; height: auto; clip-path: none; }
+  .ds-table tr { display: table-row; border: 0; }
+  .ds-table :is(th, td) { display: table-cell; padding: 0.42em 1.5em 0.42em 0; border-top: 1px solid var(--color-border); vertical-align: middle; line-height: 1.35; }
+  .ds-table thead th { padding-top: 0; border: 0; color: var(--color-text-secondary); font-weight: 500; }
+  .ds-body:has(.ds-note) > .ds-table { height: calc(100% - 2.5em); }
+  /* tangkapan layar mengisi sisa tinggi slide */
+  .ds-project { display: flex; flex-direction: column; }
+  .ds-project .ds-shot { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .ds-project .ds-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em; }
+  .ds-project .ds-points > div { padding-bottom: 0; }
+  .ds-columns { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 2.25em; }
+  .ds-columns { grid-template-rows: minmax(0, max-content) repeat(3, auto); row-gap: 0; }
+  .ds-columns article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .ds-columns .ds-shot { max-height: 100%; }
+  .ds-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em 2.5em; align-content: space-evenly; }
+  .ds-list article { grid-template-columns: 15em minmax(0, 1fr); gap: 1.4em; }
+  .ds-background { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5em; }
+  .ds-person { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .ds-person > div { align-self: center; }
+  .ds-person > img { width: auto; height: 34em; }
+  .ds-person h1 { font-size: 6em; }
+  .ds-person h2 { font-size: 3.6em; }
+}
+
+@media print {
+  .deck-slide.ds {
+    --ds-tint: #EFF6FF;
+    --color-text: #1A1A2E;
+    --color-text-secondary: #3F4A5A;
+    --color-accent: #2563EB;
+    --color-accent-hover: #1D4ED8;
+  }
+  .deck-slide.ds > * { zoom: 1; font-size: 1.52cqi; }
+  .deck-slide.ds:is([data-layout="cover"], [data-layout="closing"]) { background: var(--ds-tint) !important; }
+}
+
+/* ============================================
    Deck — Additional Styles
    ============================================ */
 

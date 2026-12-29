@@ -73,7 +73,7 @@ function Hero({ project, lead, children }) {
 
 function Story({ story }) {
   const { t, lang } = useLanguage();
-  const [figure, title, ...parts] = story[lang] ?? story.en;
+  const [figure, title, text, result] = story[lang] ?? story.en;
   return (
     <li>
       <div className="story-head">
@@ -81,11 +81,10 @@ function Story({ story }) {
         <strong>{figure}</strong>
         {story.link && <a className="link" href={story.link} target="_blank" rel="noopener noreferrer">{t("Visit site")}</a>}
       </div>
-      <dl className="story-parts">
-        {["Situation", "Task", "Action", "Result"].map((label, i) => (
-          <div key={label}><dt>{t(label)}</dt><dd>{parts[i]}</dd></div>
-        ))}
-      </dl>
+      <div className="story-text">
+        <p>{text}</p>
+        <p><strong>{result}</strong></p>
+      </div>
     </li>
   );
 }

@@ -49,9 +49,9 @@ export default function Experience() {
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     className="relative flex gap-4 sm:gap-6"
                   >
-                    {/* Timeline Dot */}
+                    {/* Penanda di garis waktu */}
                     <div className="hidden sm:flex shrink-0 w-[31px] items-start justify-center pt-2 relative z-10">
-                      <div className="w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-bg" />
+                      <div className="w-4 h-0.5 bg-text-muted" />
                     </div>
 
                     {/* Card */}
@@ -83,14 +83,13 @@ export default function Experience() {
                       </p>
 
                       {/* Highlights */}
-                      <ul className="space-y-1.5 pt-2 border-t border-border/50">
+                      <ul className="space-y-1.5 pt-2 pl-4 list-[square] border-t border-border/50">
                         {item.highlights.map((h, j) => (
                           <li
                             key={j}
-                            className="text-xs text-text-muted flex items-start gap-2 text-justify"
+                            className="text-xs text-text-muted text-justify"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                            <span>{t(h)}</span>
+                            {t(h)}
                           </li>
                         ))}
                       </ul>

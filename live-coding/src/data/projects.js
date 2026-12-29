@@ -11,7 +11,7 @@ const projects = [
     role: "Developer, team project",
     techStack: ["Yii2", "PHP", "PostgreSQL", "GitHub Actions"],
     description:
-      "HI Institute offers online classes and consulting for organizations. The platform combines a public website, learning pages for participants, and an admin back office. I work on it with the web team at Human Initiative, mostly on the learning modules: classes and competencies, scoring, and certificates.",
+      "HI Institute offers online classes and consulting for organizations. The platform combines a public website, learning pages for participants, and an admin back office. Each class is split into chapters with a pre-test, the material, and a post-test, and ends with a scored certificate.",
     keyContribution: [
       "Extended certificate scoring, including the grade table on the back of each certificate",
       "Restructured classes and competencies in the admin area, with database migrations for the new structure",
@@ -33,7 +33,7 @@ const projects = [
     role: "Developer, team project",
     techStack: ["React", "Express", "TypeScript", "MySQL", "Xendit"],
     description:
-      "Aqiqah Berbagi is Human Initiative's service for ordering aqiqah and sharing it with communities in need. The platform has a public React site, an admin area, and an Express API connected to the Xendit payment gateway. I work on it with the web team, on payment, order tracking, security, and page speed.",
+      "Aqiqah Berbagi is Human Initiative's service for ordering aqiqah and sharing it with communities in need. The platform has a public React site, an admin area, and an Express API connected to the Xendit payment gateway. Every order has its own number and status page, so a family can follow it from payment to delivery.",
     keyContribution: [
       "Built a way to pay every unpaid order from its status page, reusing or renewing the Xendit invoice as needed",
       "Built easy ways to find an order again with a copyable order number, WhatsApp sharing, and orders remembered on the device",
@@ -54,7 +54,7 @@ const projects = [
     role: "Web Developer, team project",
     techStack: ["WordPress", "PHP"],
     description:
-      "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. I am a web developer there, building microsites and maintaining and updating the WordPress site.",
+      "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. It runs on WordPress with a custom PHP theme, and campaigns and events get their own microsites.",
     keyContribution: [
       "Build microsites: Mother's Day 2026, the 2026 donor recap, and the HFI national seminar",
       "Maintain the WordPress website and keep it running",
@@ -78,7 +78,7 @@ const projects = [
       { label: "Access Roles Verified", value: "4 User Tiers" },
     ],
     description:
-      "The correspondence subsystem of Harmony manages official document flows (incoming letters, outgoing approvals, disposition chains) across the entire Faculty of Industrial Technology. The core challenge was ensuring that hierarchical approval chains between Dean, Department Heads, Lecturers, and Students work correctly without data leakage across role boundaries. I designed test scenarios using Equivalence Partitioning and Boundary Value Analysis, validated expected vs actual results across all permission tiers, and executed regression testing after each bug-fix cycle to verify zero side effects on existing workflows.",
+      "The correspondence subsystem of Harmony manages official document flows (incoming letters, outgoing approvals, disposition chains) across the entire Faculty of Industrial Technology. A letter is submitted online, approved step by step by the lecturers, department heads, and the Dean, and can be followed by the student who asked for it. Each role sees only its own part of the process.",
     keyContribution: [
       "Validated hierarchical document approval chains across 4 user roles (Admin, Faculty, Lecturer, Student)",
       "Designed 120+ test cases using EP and BVA to cover edge-case input boundaries and multi-step workflows",
@@ -108,7 +108,7 @@ const projects = [
       { label: "Workflow Scope", value: "Registration to Evaluation" },
     ],
     description:
-      "SIMAMANG digitized the entire internship pipeline at Dinas Kominfo — from public applicant registration and document uploads, through admin review and placement, to periodic evaluation scoring and final reporting. The main testing challenge was validating file upload boundaries (size limits, format restrictions), ensuring admin-only visibility of applicant scores, and verifying that status transitions (Pending → Accepted → Active → Completed) couldn't be bypassed or reversed. I tested both the public-facing registration flow and admin management dashboard independently.",
+      "SIMAMANG moved the internship process at Dinas Kominfo online, from public applicant registration and document uploads, through admin review and placement, to periodic evaluation scoring and final reporting. It has two sides: a public page where applicants register and follow their status, and an admin dashboard for documents, placement, and scores. Every application moves through four stages: pending, accepted, active, and completed.",
     keyContribution: [
       "Validated end-to-end registration flow: form submission, file upload constraints, and confirmation emails",
       "Tested admin dashboard: applicant filtering, score entry, and status lifecycle transitions",
@@ -138,7 +138,7 @@ const projects = [
       { label: "Verification", value: "Role Permission Matrix" },
     ],
     description:
-      "SIMAS handles formal government correspondence across 30+ OPD (Organisasi Perangkat Daerah) in Bandar Lampung — incoming mail registration, multi-level disposition routing between agency heads, and digital archival with audit trails. The key testing challenge was verifying that disposition chains route correctly through complex organizational hierarchies and that archived documents maintain data integrity. I designed a role-permission matrix covering Admin, Agency Heads, and Staff across multiple OPDs, then validated document status transitions and audit log accuracy.",
+      "SIMAS handles formal government correspondence across 30+ OPD (Organisasi Perangkat Daerah) in Bandar Lampung: incoming mail registration, multi-level disposition routing between agency heads, and digital archival with audit trails. A letter goes from registration to the agency head, then to staff, then to the archive. Admins, agency heads, and staff each have their own rights, and every change of status is recorded.",
     keyContribution: [
       "Designed and executed a role-permission matrix covering Admin, Agency Heads, and Staff across 30+ OPDs",
       "Validated multi-tier disposition routing: incoming mail → agency head review → staff action → archive",
@@ -168,7 +168,7 @@ const projects = [
       { label: "Detection Model", value: "YOLOv5s" },
     ],
     description:
-      "CashEye is a capstone project by a six-person team at Coding Camp 2025. People who are blind or have low vision often depend on others to tell banknotes apart, which risks wrong amounts and fraud. CashEye reads the camera image in the browser, detects the banknote with a YOLOv5s model served through FastAPI, and speaks the value in Indonesian. I was on the machine learning side of the team.",
+      "CashEye is a capstone project by a six-person team at Coding Camp 2025. People who are blind or have low vision often depend on others to tell banknotes apart, which risks wrong amounts and fraud. CashEye reads the camera image in the browser, detects the banknote with a YOLOv5s model served through FastAPI, and speaks the value in Indonesian.",
     keyContribution: [
       "Worked on the machine learning side: a YOLOv5s model that detects seven Rupiah denominations, from 1,000 to 100,000",
       "The model was trained in PyTorch on 1,200 of the team's own photos, labeled in Label Studio and split 80/20 for training and validation",
@@ -193,7 +193,7 @@ const projects = [
       { label: "Campus Coverage", value: "6 ITERA Locations" },
     ],
     description:
-      "AFEnter is a digital image processing and computer vision project developed to support the smart campus initiative at Institut Teknologi Sumatera. The system automatically detects empty and occupied motorcycle parking slots across key campus facilities (GK-1, GK-2, Labtek 1 & 3, Building C & E) without requiring physical IoT sensors. As Project Manager, I led the project lifecycle, sprint coordination, and technical documentation, while co-developing the 11-stage image processing pipeline (grayscale conversion, adaptive thresholding, morphological filtering, and contour detection) deployed to an interactive Streamlit dashboard.",
+      "AFEnter is a digital image processing and computer vision project developed to support the smart campus initiative at Institut Teknologi Sumatera. The system automatically detects empty and occupied motorcycle parking slots across key campus facilities (GK-1, GK-2, Labtek 1 & 3, Building C & E) without requiring physical IoT sensors. An 11-stage image processing pipeline, with grayscale conversion, adaptive thresholding, morphological filtering, and contour detection, reads an ordinary photo and shows the result in a Streamlit app.",
     keyContribution: [
       "Led the project as Project Manager, coordinating milestone planning, task distribution, and documentation across the team",
       "Co-developed the 11-stage image processing pipeline using OpenCV and Python to segment and detect parking slot occupancy",
@@ -255,7 +255,7 @@ const projects = [
       { label: "Pipeline", value: "PyTorch & Transformers" },
     ],
     description:
-      "Kyuubi explores whether combining multiple data modalities improves emotion classification accuracy over single-modality approaches. The team sorted 903 songs from the MIREX dataset into five emotion groups. Audio is read from log-mel spectrograms by a pretrained PANN (Cnn14) model, lyrics by DeBERTa-v3, and MIDI notes by a BiGRU whose features go to an SVM. Each model gives its own prediction, and late fusion combines them. The first versions, CRNN, BERT, and BiGRU with attention, served as the baseline. I focused on experiment documentation, performance visualization, and coordinating parallel research tracks among team members.",
+      "Kyuubi explores whether combining multiple data modalities improves emotion classification accuracy over single-modality approaches. The team sorted 903 songs from the MIREX dataset into five emotion groups. Audio is read from log-mel spectrograms by a pretrained PANN (Cnn14) model, lyrics by DeBERTa-v3, and MIDI notes by a BiGRU whose features go to an SVM. Each model gives its own prediction, and late fusion combines them. The first versions, CRNN, BERT, and BiGRU with attention, served as the baseline.",
     keyContribution: [
       "Documented experiment procedures, hyperparameter configurations, and per-modality accuracy metrics",
       "Created performance comparison visualizations across single-modality vs fused model results",

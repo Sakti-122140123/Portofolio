@@ -196,7 +196,7 @@ export default function Pantau() {
           </section>
         ))}
         {data.visits.length < data.total && <button type="button" className={button} disabled={busy} onClick={() => refresh(data.visits.length)}>Muat lebih banyak</button>}
-        <p className="mt-10 max-w-[70ch] text-sm text-text-secondary">Lokasi diperkirakan dari IP dan bisa meleset ke kota lain. Tambahkan <code>?ref=nama</code> pada tautan yang Anda bagikan untuk tahu siapa yang membukanya.</p>
+        <p className="mt-10 max-w-[70ch] text-sm text-text-secondary">Lokasi diperkirakan dari IP dan bisa meleset ke kota lain. Untuk tahu siapa yang membuka tautan Anda, beri tanda berbeda untuk tiap penerima. Contoh: kirim <code>sakti-mujahid.vercel.app/?ref=PT-Contoh</code>, lalu kunjungannya muncul di sini dengan tanda PT-Contoh.</p>
       </>
     );
   } else if (error) {

@@ -83,13 +83,6 @@ export default function DeckJp() {
 
               {/* Credentials */}
               <div className="lg:col-span-9 print:col-span-9 text-center lg:text-left print:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-lighter border border-accent/20 mb-3 print:mb-2">
-                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse print:animate-none" />
-                  <span className="text-accent text-[11px] font-bold uppercase tracking-wider print:text-[10px]">
-                    Junior Programmer Portfolio · 2026
-                  </span>
-                </div>
-
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-text tracking-tight mb-2 print:text-[34px] print:leading-tight">
                   {profile.name}
                 </h1>
@@ -166,7 +159,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 2 — OVERVIEW ==================== */}
         <Slide>
           <SlideHeader
-            label="Overview"
             title="Track Record in Numbers"
             subtitle="Deliverables across production information systems serving real users in campus and local government."
           />
@@ -260,7 +252,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 3 — REQUIREMENTS FIT ==================== */}
         <Slide>
           <SlideHeader
-            label="Requirements Fit"
             title="Job Requirements & Work Evidence"
             subtitle={deckData.fit.intro}
           />
@@ -303,7 +294,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 4 — SKILLS & WORKFLOW ==================== */}
         <Slide>
           <SlideHeader
-            label="Skills"
             title="Tech Stack & Development Workflow"
             subtitle="Daily technology stack used from building user interfaces to production server deployment."
           />
@@ -367,7 +357,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 5 — FEATURED PROJECT: SIMAS ==================== */}
         <Slide>
           <SlideHeader
-            label="Featured Project"
             title={`${simas.name} — Multi-Agency Government Correspondence`}
             subtitle={simas.kicker}
           />
@@ -432,7 +421,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 6 — OTHER PROJECTS ==================== */}
         <Slide>
           <SlideHeader
-            label="Other Projects"
             title="Public Service Portal & Campus System"
             subtitle="Two additional systems developed across frontend interfaces and data integration."
           />
@@ -499,7 +487,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 7 — EXPERIENCE & CERTIFICATIONS ==================== */}
         <Slide>
           <SlideHeader
-            label="Background"
             title="Work Experience & Certifications"
             subtitle="Hands-on system development experience backed by software engineering credentials."
           />
@@ -572,12 +559,6 @@ export default function DeckJp() {
         {/* ==================== SLIDE 8 — CLOSING ==================== */}
         <Slide>
           <div className="flex-1 flex flex-col justify-center my-auto max-w-4xl mx-auto w-full text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-lighter border border-accent/20 mb-3 mx-auto">
-              <span className="text-accent text-[11px] font-bold uppercase tracking-wider print:text-[9.5px]">
-                Ready to Contribute
-              </span>
-            </div>
-
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-text mb-2 print:text-[26px]">
               {deckData.closingTitle}
             </h2>

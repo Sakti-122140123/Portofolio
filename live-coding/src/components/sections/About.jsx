@@ -43,15 +43,12 @@ export default function About() {
 
               <div className="pt-2 flex flex-wrap gap-4 text-xs font-medium text-text-muted">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   {t("Full SDLC Involvement")}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   {t("Black-Box & UAT Methodologies")}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   {t("REST API & SQL Architecture")}
                 </span>
               </div>
