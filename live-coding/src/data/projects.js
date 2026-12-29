@@ -95,6 +95,7 @@ const projects = [
   },
   {
     id: "simamang",
+    fromScratch: true, // tanpa ini, proyek dianggap sistem yang sudah ada
     name: "SIMAMANG",
     category: "Government Information System",
     image: "/projects/simamang.png",
@@ -125,6 +126,7 @@ const projects = [
   },
   {
     id: "simas",
+    fromScratch: true,
     name: "SIMAS",
     category: "Government Workflow & Archiving",
     image: "/projects/simas.png",
@@ -155,6 +157,7 @@ const projects = [
   },
   {
     id: "casheye",
+    fromScratch: true,
     name: "CashEye",
     category: "AI & Accessibility App",
     image: "/projects/casheye.png",
@@ -180,6 +183,7 @@ const projects = [
   },
   {
     id: "afenter-pcd",
+    fromScratch: true,
     name: "AFEnter - Smart Parking Detection",
     category: "Computer Vision & Web App",
     image: "/projects/afenter.png",
@@ -211,6 +215,7 @@ const projects = [
   },
   {
     id: "bike-sharing-dashboard",
+    fromScratch: true,
     name: "Bike Sharing Analytics Dashboard",
     category: "Data Analytics & Dashboard",
     image: "/projects/sepeda.png",
@@ -242,6 +247,7 @@ const projects = [
   },
   {
     id: "kyuubi-mml",
+    fromScratch: true,
     name: "Kyuubi — Multimodal Music Emotion",
     category: "Machine Learning & Research",
     image: null,

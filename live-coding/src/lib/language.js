@@ -25,8 +25,8 @@ const indonesian = {
   "Git & GitHub Version Control": "Version Control Git & GitHub",
   "Vercel Deployment": "Rilis di Vercel",
   "I build web systems people rely on": "Saya membangun sistem web yang diandalkan banyak orang",
-  "Web developer at Human Initiative. I take features from database to interface, test them, and ship them to production, including a campus system with 11,000+ users.":
-    "Web developer di Human Initiative. Saya mengerjakan fitur dari basis data sampai antarmuka, mengujinya, lalu merilisnya ke produksi, termasuk sistem kampus dengan 11.000+ pengguna.",
+  "Web developer at Human Initiative. I build systems from scratch, improve the ones already in use, and test them before release, including a campus system with 11,000+ users.":
+    "Web developer di Human Initiative. Saya membangun sistem dari nol, memperbaiki yang sudah berjalan, dan mengujinya sebelum rilis, termasuk sistem kampus dengan 11.000+ pengguna.",
   "See my projects": "Lihat proyek saya",
   "View project": "Lihat proyek",
   "All projects": "Semua proyek",
@@ -36,15 +36,18 @@ const indonesian = {
   "Role": "Peran",
   "Type": "Jenis",
   "Built with": "Teknologi",
+  "Starting point": "Titik awal",
+  "Built from scratch": "Dibangun dari nol",
+  "Existing system": "Sistem yang sudah ada",
   "The project": "Tentang proyek",
   "What I did": "Yang saya kerjakan",
   "phone": "HP",
   "Documentation": "Dokumentasi",
   "photo": "foto",
   "screenshot": "tangkapan layar",
-  "Shipped, online, and built for phones": "Sudah rilis, online, dan nyaman di HP",
-  "Learning platforms, online payment, government correspondence, and public websites. These are real products I helped build, running in production.":
-    "Platform belajar, pembayaran online, persuratan pemerintah, dan website publik. Semua produk nyata yang ikut saya bangun dan berjalan di produksi.",
+  "Shipped, online, and responsive": "Sudah rilis, online, dan responsif",
+  "Learning platforms, online payment, government correspondence, and public websites, all running in production. I am used to building responsive pages that stay comfortable on phones, tablets, and desktops.":
+    "Platform belajar, pembayaran online, persuratan pemerintah, dan website publik, semuanya berjalan di produksi. Saya terbiasa membuat tampilan responsif yang nyaman di HP, tablet, dan desktop.",
   "View": "Lihat",
   "3D model": "Model 3D",
   "screen replaced": "layar diganti",

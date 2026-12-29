@@ -104,7 +104,7 @@ function Neighbor({ className, label, project }) {
 
 function Detail({ project }) {
   const { t, lang } = useLanguage();
-  const { id, name, category, role, shortDescription, description, techStack, image, link, github } =
+  const { id, name, category, role, shortDescription, description, techStack, fromScratch, image, link, github } =
     inLanguage(project, lang);
   const gallery = photos.filter(([path]) => path.includes(`/project-photos/${id}/`));
   const beside = (step) => projects[(projects.indexOf(project) + step + projects.length) % projects.length];
@@ -129,7 +129,7 @@ function Detail({ project }) {
           <p>{description}</p>
         </div>
         <dl className="project-facts">
-          {[[t("Role"), role], [t("Type"), category], [t("Built with"), techStack.join(", ")]].map(([label, value]) => (
+          {[[t("Role"), role], [t("Type"), category], [t("Starting point"), t(fromScratch ? "Built from scratch" : "Existing system")], [t("Built with"), techStack.join(", ")]].map(([label, value]) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>

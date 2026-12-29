@@ -5,21 +5,21 @@ const deckWebdevData = {
     {
       layout: "cover",
       role: "Web Developer",
-      lead: "I build and maintain web platforms at Human Initiative: new ones from scratch, and older ones that are already in use.",
+      lead: "I maintain and extend web platforms at Human Initiative. For the city of Bandar Lampung, I built two systems from scratch.",
       photo: "arms",
     },
     {
       layout: "table",
       title: "Web projects I worked on",
-      intro: "Some were built from scratch. Others were already running when I joined, and I maintain and extend them.",
-      head: ["Project", "What it is", "My part", "Built with"],
+      intro: "Two were built from scratch. The other four were already running when I joined.",
+      head: ["Project", "What it is", "Starting point", "My part", "Built with"],
       rows: [
-        ["hi-institute", "Online class platform", "Class structure, certificate scores, releases", "Yii2, PostgreSQL, GitHub Actions"],
-        ["aqiqah-berbagi", "Online ordering and payment", "Payment, order tracking, upload checks", "React, Express, TypeScript, MySQL"],
-        ["human-initiative", "Main website and microsites", "Three microsites, maintenance, updates", "WordPress, PHP"],
-        ["harmony", "Letter approval for a faculty", "Correspondence features, database, API", "Laravel, React, MySQL"],
-        ["simamang", "Internship portal of a city office", "Registration and admin features", "Laravel, React, MySQL"],
-        ["simas", "Letters between city agencies", "Letter routing and archive features", "Laravel, React, MySQL"],
+        ["hi-institute", "Online class platform", "Existing system", "Class structure, certificate scores, releases", "Yii2, PostgreSQL, GitHub Actions"],
+        ["aqiqah-berbagi", "Online ordering and payment", "Existing system", "Payment, order tracking, upload checks", "React, Express, TypeScript, MySQL"],
+        ["human-initiative", "Main website and microsites", "Existing system", "Three microsites, maintenance, updates", "WordPress, PHP"],
+        ["harmony", "Letter approval for a faculty", "Existing system", "Correspondence features, database, API", "Laravel, React, MySQL"],
+        ["simamang", "Internship portal of a city office", "Built from scratch", "Registration and admin features", "Laravel, React, MySQL"],
+        ["simas", "Letters between city agencies", "Built from scratch", "Letter routing and archive features", "Laravel, React, MySQL"],
       ],
     },
     {
@@ -88,7 +88,7 @@ const deckWebdevData = {
     {
       layout: "columns",
       title: "Two systems for the city of Bandar Lampung",
-      intro: "Laravel and React, built during my internship at Dinas Kominfo in 2025.",
+      intro: "Built from scratch with Laravel and React during my internship at Dinas Kominfo in 2025.",
       items: [
         {
           id: "simamang",

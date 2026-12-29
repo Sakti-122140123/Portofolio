@@ -182,7 +182,7 @@ export default function FallingNotes() {
     <section className="notes-stage" ref={stageRef}>
       <div className="wrap notes-intro">
         <h1>{t("I build web systems people rely on")}</h1>
-        <p className="cover-lead">{t("Web developer at Human Initiative. I take features from database to interface, test them, and ship them to production, including a campus system with 11,000+ users.")}</p>
+        <p className="cover-lead">{t("Web developer at Human Initiative. I build systems from scratch, improve the ones already in use, and test them before release, including a campus system with 11,000+ users.")}</p>
         <a className="button" href="#projects">{t("See my projects")}</a>
       </div>
       <ul className="notes" data-waiting={!still && !ready} aria-label={t("Skills")}>

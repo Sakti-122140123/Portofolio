@@ -171,9 +171,9 @@ export default function PhoneModel() {
     <section className="phone-section">
       <div className="wrap phone-layout">
         <div className="phone-copy">
-          <h2>{t("Shipped, online, and built for phones")}</h2>
+          <h2>{t("Shipped, online, and responsive")}</h2>
           <p className="cover-lead">
-            {t("Learning platforms, online payment, government correspondence, and public websites. These are real products I helped build, running in production.")}
+            {t("Learning platforms, online payment, government correspondence, and public websites, all running in production. I am used to building responsive pages that stay comfortable on phones, tablets, and desktops.")}
           </p>
           <a className="button" href={`/projects/${shown.id}`}>{t("View")} {shown.name}</a>
           <p className="phone-credit">
