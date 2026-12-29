@@ -1,13 +1,11 @@
 // daftar proyek — mau nambah/kurang proyek, edit di sini
-// colors: warna yang dipakai situsnya, yang pertama jadi warna halaman detail
-// gambar halaman detail: public/projects/detail/<id>-a.webp (16:9) dan <id>-b.webp (4:3), layar HP: public/projects/phone/<id>.webp
+// halaman detail: ceritanya di projectStories.js, foto latar di public/projects/hero/<id>.webp (16:9), layar HP di public/projects/phone/<id>.webp
 const projects = [
   {
     id: "hi-institute",
     name: "HI Institute",
     category: "E-Learning Platform",
     image: "/projects/hi-institute.webp",
-    colors: ["#1D42A9", "#111827", "#2A6AED", "#3B82F6", "#EFF6FF"],
     shortDescription:
       "Online class platform for HI Institute, covering enrollment, learning progress, scoring, and certificates, with an admin back office to run the programs.",
     role: "Developer, team project",
@@ -30,7 +28,6 @@ const projects = [
     name: "Aqiqah Berbagi",
     category: "Online Ordering Platform",
     image: "/projects/aqiqah-berbagi.webp",
-    colors: ["#2D5346", "#2E1F0F", "#F9BB1F", "#F5F3EF", "#FCFBF8"],
     shortDescription:
       "Aqiqah ordering platform by Human Initiative. Families place an order, pay online, and follow it from their phone.",
     role: "Developer, team project",
@@ -38,10 +35,10 @@ const projects = [
     description:
       "Aqiqah Berbagi is Human Initiative's service for ordering aqiqah and sharing it with communities in need. The platform has a public React site, an admin area, and an Express API connected to the Xendit payment gateway. I work on it with the web team, on payment, order tracking, security, and page speed.",
     keyContribution: [
-      "Made every unpaid order payable from its status page, reusing or renewing the Xendit invoice as needed",
-      "Made orders easy to find again with a copyable order number, WhatsApp sharing, and orders remembered on the device",
-      "Hardened the production app with security headers, strict CORS, and upload validation",
-      "Cut landing page photos from 12 MB to 1.9 MB and added compression and caching",
+      "Built a way to pay every unpaid order from its status page, reusing or renewing the Xendit invoice as needed",
+      "Built easy ways to find an order again with a copyable order number, WhatsApp sharing, and orders remembered on the device",
+      "Added validation for uploaded files",
+      "Prepared lighter landing page photos, compression, and caching",
     ],
     devRelevance:
       "Full-stack TypeScript work across a React front end, an Express API, and a payment gateway integration.",
@@ -52,7 +49,6 @@ const projects = [
     name: "Human Initiative",
     category: "Organization Website",
     image: "/projects/human-initiative.webp",
-    colors: ["#278DCD", "#36A9E0", "#F7F7F7", "#FFFFFF"],
     shortDescription:
       "Main website of Human Initiative, a humanitarian organization founded in 1999, with news, campaigns, events, and publications in three languages.",
     role: "Web Developer, team project",
@@ -60,7 +56,7 @@ const projects = [
     description:
       "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. I am a web developer there, building microsites and maintaining and updating the WordPress site.",
     keyContribution: [
-      "Build microsites for the organization",
+      "Build microsites: Mother's Day 2026, the 2026 donor recap, and the HFI national seminar",
       "Maintain the WordPress website and keep it running",
       "Update pages and features on the main website",
     ],
@@ -72,8 +68,6 @@ const projects = [
     name: "Harmony FTI ITERA",
     category: "Academic Information System",
     image: "/projects/harmony.jpg",
-    colors: ["#18181B", "#DAA520", "#FEF3C7", "#F3F4F6"],
-    accent: "#9A7209", // dipakai di tautan antarproyek karena warna utamanya hampir hitam
     shortDescription:
       "Integrated academic correspondence system for Fakultas Teknologi Industri, Institut Teknologi Sumatera — handling multi-tier document approval workflows across faculties, departments, and student bodies campus-wide.",
     role: "Quality Assurance & Developer",
@@ -104,7 +98,6 @@ const projects = [
     name: "SIMAMANG",
     category: "Government Information System",
     image: "/projects/simamang.png",
-    colors: ["#30328D", "#155DFC", "#9727FB", "#FF6800", "#F5F8FC"],
     shortDescription:
       "Official internship management portal for Dinas Kominfo Kota Bandar Lampung — managing public registration, document verification, intern scoring, and administrative reporting for municipal internship programs.",
     role: "Quality Assurance & Developer",
@@ -135,7 +128,6 @@ const projects = [
     name: "SIMAS",
     category: "Government Workflow & Archiving",
     image: "/projects/simas.png",
-    colors: ["#0063AF", "#1447E6", "#09B6ED", "#1E2939", "#F9FAFB"],
     shortDescription:
       "Inter-agency digital correspondence system for Dinas Kominfo Kota Bandar Lampung — supporting official document disposition, hierarchical approval chains, and institutional e-archiving across 30+ municipal government agencies (OPD).",
     role: "Quality Assurance & Developer",
@@ -166,7 +158,6 @@ const projects = [
     name: "CashEye",
     category: "AI & Accessibility App",
     image: "/projects/casheye.png",
-    colors: ["#1E3B8B", "#38BDF8", "#56BFBA", "#7BC26C", "#F0F2F5"],
     shortDescription:
       "AI app that helps people with visual impairments recognize Rupiah banknotes: point the phone camera at the money and it says the value out loud.",
     role: "Machine Learning, team project",
@@ -192,7 +183,6 @@ const projects = [
     name: "AFEnter - Smart Parking Detection",
     category: "Computer Vision & Web App",
     image: "/projects/afenter.png",
-    colors: ["#715AB7", "#B570D0", "#F6CFD3", "#CBE9D2", "#2F2D2B"],
     shortDescription:
       "Automated motorcycle parking detection system for Institut Teknologi Sumatera (ITERA) campus — analyzing slot availability across 243 images using an 11-stage digital image processing pipeline deployed on Streamlit.",
     role: "Project Manager & Developer",
@@ -224,7 +214,6 @@ const projects = [
     name: "Bike Sharing Analytics Dashboard",
     category: "Data Analytics & Dashboard",
     image: "/projects/sepeda.png",
-    colors: ["#2D223A", "#A16F8D", "#E9D4D0", "#8EBAD9", "#31333F"],
     shortDescription:
       "Interactive data analytics dashboard exploring Washington D.C. bike-sharing rental patterns across 2011–2012 — analyzing weather conditions, seasonal trends, and user behavior metrics built with Pandas, Seaborn, and Streamlit.",
     role: "Data Analyst & Developer",
@@ -257,16 +246,16 @@ const projects = [
     category: "Machine Learning & Research",
     image: null,
     shortDescription:
-      "Academic research project exploring emotion classification in music by fusing three data modalities — audio spectral features (Librosa), lyrics semantics (NLP), and MIDI note patterns — through a late fusion machine learning architecture.",
+      "Academic research project exploring emotion classification in music by fusing three data modalities — audio, lyrics, and MIDI — through a late fusion deep learning architecture.",
     role: "Team Member, Research & Documentation",
-    techStack: ["Python", "Scikit-learn", "Librosa", "Pandas", "NumPy"],
+    techStack: ["Python", "PyTorch", "Transformers", "Scikit-learn", "Librosa"],
     metrics: [
-      { label: "Architecture", value: "Late Fusion ML" },
+      { label: "Architecture", value: "Late Fusion" },
       { label: "Data Modalities", value: "Audio · Lyrics · MIDI" },
-      { label: "Pipeline", value: "Scikit-learn & Librosa" },
+      { label: "Pipeline", value: "PyTorch & Transformers" },
     ],
     description:
-      "Kyuubi explores whether combining multiple data modalities improves emotion classification accuracy over single-modality approaches. The pipeline extracts MFCCs and spectral features from audio (Librosa), TF-IDF vectors from lyrics text, and note density/velocity features from MIDI files, then trains independent classifiers per modality before combining predictions through a late fusion layer. I focused on experiment documentation, performance visualization, and coordinating parallel research tracks among team members.",
+      "Kyuubi explores whether combining multiple data modalities improves emotion classification accuracy over single-modality approaches. The team sorted 903 songs from the MIREX dataset into five emotion groups. Audio is read from log-mel spectrograms by a pretrained PANN (Cnn14) model, lyrics by DeBERTa-v3, and MIDI notes by a BiGRU whose features go to an SVM. Each model gives its own prediction, and late fusion combines them. The first versions, CRNN, BERT, and BiGRU with attention, served as the baseline. I focused on experiment documentation, performance visualization, and coordinating parallel research tracks among team members.",
     keyContribution: [
       "Documented experiment procedures, hyperparameter configurations, and per-modality accuracy metrics",
       "Created performance comparison visualizations across single-modality vs fused model results",
@@ -274,12 +263,12 @@ const projects = [
       "Contributed to structured academic writing and presentation materials for final submission",
     ],
     devRelevance:
-      "Built Python data processing pipelines with Scikit-learn and Librosa for multi-source feature extraction and late fusion classification.",
+      "Worked in a Python deep learning project with PyTorch and Transformers, combining audio, lyrics, and MIDI models through late fusion.",
     qaRelevance:
       "Systematically documented experiment procedures, tracked model performance metrics, and validated reproducibility of results across multiple runs.",
     relevance:
       "Practiced structured documentation, experiment tracking, and research coordination in a team-based academic ML project.",
-    link: "https://github.com/Sakti-122140123",
+    github: "https://github.com/Sakti-122140123/Kyuubi-MML",
   },
 ];
 

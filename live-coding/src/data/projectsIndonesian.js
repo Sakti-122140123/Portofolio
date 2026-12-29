@@ -24,10 +24,10 @@ const projectsIndonesian = {
     description:
       "Aqiqah Berbagi adalah layanan Human Initiative untuk menunaikan aqiqah dan membagikannya ke wilayah yang membutuhkan. Platformnya terdiri dari situs publik React, area admin, dan API Express yang terhubung ke payment gateway Xendit. Saya mengerjakannya bersama tim web, pada bagian pembayaran, pelacakan pesanan, keamanan, dan kecepatan halaman.",
     keyContribution: [
-      "Membuat setiap pesanan yang belum lunas bisa dibayar dari halaman statusnya, dengan tagihan Xendit yang dipakai ulang atau diperbarui",
-      "Membuat pesanan mudah ditemukan lagi: nomor yang bisa disalin, kirim ke WhatsApp, dan pesanan yang tersimpan di perangkat",
-      "Memperkuat aplikasi produksi dengan header keamanan, CORS ketat, dan validasi unggahan",
-      "Memangkas foto halaman utama dari 12 MB menjadi 1,9 MB serta menambah kompresi dan cache",
+      "Membangun cara membayar setiap pesanan yang belum lunas dari halaman statusnya, dengan tagihan Xendit yang dipakai ulang atau diperbarui",
+      "Membangun cara mudah menemukan pesanan lagi: nomor yang bisa disalin, kirim ke WhatsApp, dan pesanan yang tersimpan di perangkat",
+      "Menambah validasi untuk file yang diunggah",
+      "Menyiapkan foto halaman utama yang lebih ringan, kompresi, dan cache",
     ],
   },
   "human-initiative": {
@@ -38,7 +38,7 @@ const projectsIndonesian = {
     description:
       "Lewat website ini Human Initiative menerbitkan program, kampanye, laporan publik, dan berita dalam bahasa Indonesia, Inggris, dan Arab. Saya menjadi web developer di sana: membuat microsite serta merawat dan memperbarui situs WordPress-nya.",
     keyContribution: [
-      "Membuat microsite untuk organisasi",
+      "Membuat microsite: Hari Ibu 2026, recap donasi 2026, dan seminar nasional HFI",
       "Merawat website WordPress supaya tetap berjalan baik",
       "Memperbarui halaman dan fitur di website utama",
     ],
@@ -198,11 +198,11 @@ const projectsIndonesian = {
   "kyuubi-mml": {
     category: "Machine Learning & Riset",
     role: "Anggota Tim, Riset & Dokumentasi",
-    shortDescription: "Proyek riset akademik tentang klasifikasi emosi dalam musik dengan menggabungkan tiga modalitas data — fitur spektral audio (Librosa), semantik lirik (NLP), dan pola nada MIDI — melalui arsitektur machine learning late fusion.",
+    shortDescription: "Proyek riset akademik tentang klasifikasi emosi dalam musik dengan menggabungkan tiga modalitas data — audio, lirik, dan MIDI — melalui arsitektur deep learning late fusion.",
     metrics: [
       {
         label: "Arsitektur",
-        value: "ML Late Fusion"
+        value: "Late Fusion"
       },
       {
         label: "Modalitas Data",
@@ -210,7 +210,7 @@ const projectsIndonesian = {
       },
       {}
     ],
-    description: "Kyuubi meneliti apakah penggabungan beberapa modalitas data meningkatkan akurasi klasifikasi emosi dibandingkan pendekatan satu modalitas. Pipeline ini mengekstrak MFCC dan fitur spektral dari audio (Librosa), vektor TF-IDF dari teks lirik, serta fitur kepadatan dan velocity nada dari file MIDI, lalu melatih pengklasifikasi terpisah untuk tiap modalitas sebelum menggabungkan prediksinya melalui lapisan late fusion. Saya berfokus pada dokumentasi eksperimen, visualisasi performa, dan koordinasi jalur riset paralel antaranggota tim.",
+    description: "Kyuubi meneliti apakah penggabungan beberapa modalitas data meningkatkan akurasi klasifikasi emosi dibandingkan pendekatan satu modalitas. Tim mengelompokkan 903 lagu dari dataset MIREX ke dalam lima kelompok emosi. Audio dibaca dari log-mel spectrogram oleh model terlatih PANN (Cnn14), lirik oleh DeBERTa-v3, dan nada MIDI oleh BiGRU yang fiturnya diteruskan ke SVM. Setiap model memberi prediksinya sendiri, lalu late fusion menggabungkannya. Versi awalnya, yaitu CRNN, BERT, dan BiGRU dengan attention, menjadi pembanding. Saya berfokus pada dokumentasi eksperimen, visualisasi performa, dan koordinasi jalur riset paralel antaranggota tim.",
     keyContribution: [
       "Mendokumentasikan prosedur eksperimen, konfigurasi hyperparameter, dan metrik akurasi tiap modalitas",
       "Membuat visualisasi perbandingan performa antara model satu modalitas dan model gabungan",

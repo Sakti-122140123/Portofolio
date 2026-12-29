@@ -125,8 +125,8 @@ const homeIndonesian = {
     "Membuat aplikasi data interaktif dengan Python, memakai Pandas untuk analisis dan Streamlit untuk dashboard.",
   "Validated data integrity during aggregation steps, verified filter boundary edge cases, and checked metric calculation consistency.":
     "Memeriksa keutuhan data saat agregasi, menguji kasus batas pada filter, dan memastikan perhitungan metrik konsisten.",
-  "Built Python data processing pipelines with Scikit-learn and Librosa for multi-source feature extraction and late fusion classification.":
-    "Membangun pipeline pengolahan data Python dengan Scikit-learn dan Librosa untuk ekstraksi fitur dari banyak sumber dan klasifikasi late fusion.",
+  "Worked in a Python deep learning project with PyTorch and Transformers, combining audio, lyrics, and MIDI models through late fusion.":
+    "Mengerjakan proyek deep learning Python dengan PyTorch dan Transformers yang menggabungkan model audio, lirik, dan MIDI lewat late fusion.",
   "Systematically documented experiment procedures, tracked model performance metrics, and validated reproducibility of results across multiple runs.":
     "Mendokumentasikan prosedur eksperimen, mencatat performa model, dan memastikan hasilnya bisa diulang di beberapa percobaan.",
 

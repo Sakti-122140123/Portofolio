@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
 import ThemeToggle from "../common/ThemeToggle";
 import profile from "../../data/profile";
 
+// deck jp tidak ditampilkan di tombol mana pun, hanya bisa dibuka lewat /deck-jp
 const decks = [
   { id: "qa", label: "QA Deck", short: "QA", file: "Quality Assurance Portfolio" },
   { id: "webdev", label: "Web Dev Deck", short: "Web", file: "Web Developer Portfolio" },
@@ -45,7 +46,7 @@ export function DeckToolbar({ deck }) {
             <ArrowLeft size={13} />
             <span className="hidden md:inline">Home</span>
           </a>
-          {decks.filter((item) => item !== current).map((item) => (
+          {decks.filter((item) => item !== current && item.id !== "jp").map((item) => (
             <a key={item.id} href={`/deck-${item.id}`} className={toolbarLink} aria-label={item.label}>
               <span className="hidden md:inline">{item.label}</span>
               <span className="md:hidden">{item.short}</span>

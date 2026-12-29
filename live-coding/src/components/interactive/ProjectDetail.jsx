@@ -1,5 +1,4 @@
-// Halaman /projects/<id>: pembuka satu layar, cerita proyek, kontribusi, tampilan situsnya, dan foto dokumentasi.
-// Gambar bertumpuk bergerak dengan kecepatan berbeda, dan layar HP ikut bergulir bersama halaman.
+// Halaman /projects/<id>: foto pembuka satu layar, tentang proyek, tampilan di laptop dan HP, cerita STAR, dan foto dokumentasi.
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -8,6 +7,7 @@ import Contact from "./Contact";
 import { useLanguage } from "../../lib/language";
 import { inLanguage } from "../../data/projectsIndonesian";
 import projects from "../../data/projects";
+import projectStories from "../../data/projectStories";
 
 // foto yang ditaruh di src/assets/project-photos/<id>/ langsung ikut tampil
 const photos = Object.entries(
@@ -48,36 +48,54 @@ function PhoneShot({ src, alt }) {
   );
 }
 
-function GiantName({ name }) {
-  const [ref, x] = usePassing(["4%", "-18%"]);
-  return <motion.span ref={ref} className="project-giant" style={{ x }} aria-hidden="true">{name}</motion.span>;
+// proyek tanpa foto latar tetap tampil dengan latar hitam
+function Backdrop({ id, ...props }) {
+  const [missing, setMissing] = useState(false);
+  return missing ? null : <motion.img src={`/projects/hero/${id}.webp`} alt="" onError={() => setMissing(true)} {...props} />;
 }
 
-function Hero({ project, facts, lead }) {
+function Hero({ project, lead, children }) {
   const ref = useRef(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : ["0%", "22%"]);
+  const y = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : ["0%", "18%"]);
   return (
     <header ref={ref} className="project-hero">
-      {project.image && <motion.img src={project.image} alt="" style={{ y }} />}
+      <Backdrop id={project.id} style={{ y }} />
       <div className="wrap project-title">
         <h1><span>{project.name}</span></h1>
         <p>{lead}</p>
+        {children}
       </div>
-      <dl className="wrap project-facts">
-        {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
     </header>
   );
 }
 
-// saat diarahkan kursor, warna dan gambar proyek tujuan menyapu masuk dari sisi panahnya
-function Neighbor({ className, label, project }) {
-  const { id, name, colors, accent, image } = project;
+function Story({ story }) {
+  const { t, lang } = useLanguage();
+  const [figure, title, ...parts] = story[lang] ?? story.en;
   return (
-    <a className={className} href={`/projects/${id}`} style={{ "--to": accent ?? colors?.[0] }}>
-      <span className="neighbor-sweep" aria-hidden="true">{image && <img src={image} alt="" loading="lazy" />}</span>
+    <li>
+      <div className="story-head">
+        <h3>{title}</h3>
+        <strong>{figure}</strong>
+        {story.link && <a className="link" href={story.link} target="_blank" rel="noopener noreferrer">{t("Visit site")}</a>}
+      </div>
+      <dl className="story-parts">
+        {["Situation", "Task", "Action", "Result"].map((label, i) => (
+          <div key={label}><dt>{t(label)}</dt><dd>{parts[i]}</dd></div>
+        ))}
+      </dl>
+    </li>
+  );
+}
+
+// saat diarahkan kursor, foto proyek tujuan menyapu masuk dari sisi panahnya
+function Neighbor({ className, label, project }) {
+  const { id, name } = project;
+  return (
+    <a className={className} href={`/projects/${id}`}>
+      <span className="neighbor-sweep" aria-hidden="true"><Backdrop id={id} loading="lazy" /></span>
       <span>{label}</span>
       <strong>{name}</strong>
       <svg viewBox="0 0 150 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M0 12h147M136 2l11 10-11 10" /></svg>
@@ -87,7 +105,7 @@ function Neighbor({ className, label, project }) {
 
 function Detail({ project }) {
   const { t, lang } = useLanguage();
-  const { id, name, category, role, shortDescription, description, keyContribution, metrics, techStack, image, colors, link, github } =
+  const { id, name, category, role, shortDescription, description, techStack, image, link, github } =
     inLanguage(project, lang);
   const gallery = photos.filter(([path]) => path.includes(`/project-photos/${id}/`));
   const beside = (step) => projects[(projects.indexOf(project) + step + projects.length) % projects.length];
@@ -98,63 +116,39 @@ function Detail({ project }) {
   }, [name]);
 
   return (
-    <div className="project" style={{ "--tint": colors?.[0] }}>
-      <Hero
-        project={project}
-        lead={shortDescription}
-        facts={[[t("Role"), role], [t("Type"), category], [t("Built with"), techStack.join(", ")]]}
-      />
+    <div className="project">
+      <Hero project={project} lead={shortDescription}>
+        <div className="project-links">
+          {link && <a className="project-visit" href={link} target="_blank" rel="noopener noreferrer">{t("Visit site")} <ArrowRight size={20} aria-hidden="true" /></a>}
+          {github && <a className="project-visit" href={github} target="_blank" rel="noopener noreferrer">GitHub <ArrowRight size={20} aria-hidden="true" /></a>}
+        </div>
+      </Hero>
 
-      <section className="project-about">
-        <div className="wrap">
+      <section className="section wrap project-about">
+        <div>
           <h2>{t("The project")}</h2>
           <p>{description}</p>
-          <div className="project-links">
-            {link && <a className="project-visit" href={link} target="_blank" rel="noopener noreferrer">{t("Visit site")} <ArrowRight size={20} aria-hidden="true" /></a>}
-            {github && <a className="project-visit" href={github} target="_blank" rel="noopener noreferrer">GitHub <ArrowRight size={20} aria-hidden="true" /></a>}
-          </div>
         </div>
-        <GiantName name={name} />
+        <dl className="project-facts">
+          {[[t("Role"), role], [t("Type"), category], [t("Built with"), techStack.join(", ")]].map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </section>
 
-      {(keyContribution.length > 0 || image) && (
-        <section className="section wrap project-split">
-          {keyContribution.length > 0 && (
-            <div>
-              <h2>{t("What I did")}</h2>
-              <ul className="project-work">
-                {keyContribution.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          )}
-          {image && (
-            <div className="project-shots">
-              <Shot className="shot-screen" src={image} alt={shotAlt} drift={24} />
-              <PhoneShot src={`/projects/phone/${id}.webp`} alt={`${shotAlt} (${t("phone")})`} />
-            </div>
-          )}
-          {metrics && (
-            <dl className="project-metrics">
-              {metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
-          )}
-        </section>
+      {image && (
+        <div className="wrap project-shots">
+          <Shot className="shot-screen" src={image} alt={shotAlt} drift={24} />
+          <PhoneShot src={`/projects/phone/${id}.webp`} alt={`${shotAlt} (${t("phone")})`} />
+        </div>
       )}
 
-      {colors && (
-        <section className="section project-look">
-          <div className="wrap">
-            <h2>{t("The interface")}</h2>
-            <ul className="project-colors" aria-label={t("Colors")}>
-              {colors.map((color) => <li key={color}><i style={{ background: color }} /> {color}</li>)}
-            </ul>
-            <div className="project-layers">
-              <Shot className="layer-back" src={`/projects/detail/${id}-a.webp`} alt={shotAlt} drift={20} />
-              <Shot className="layer-front" src={`/projects/detail/${id}-b.webp`} alt={shotAlt} drift={70} />
-            </div>
-          </div>
-        </section>
-      )}
+      <section className="section wrap">
+        <h2>{t("What I did")}</h2>
+        <ol className="project-work">
+          {projectStories[id].map((story) => <Story key={story.en[1]} story={story} />)}
+        </ol>
+      </section>
 
       {gallery.length > 0 && (
         <section className="section wrap">

@@ -16,7 +16,7 @@ const deckWebdevData = {
     { value: "11,000+", label: "Campus Users", context: "Harmony FTI ITERA", detail: "Academic correspondence system" },
     { value: "30+", label: "Agencies Connected", context: "SIMAS, Bandar Lampung", detail: "Government correspondence and archiving" },
     { value: "88.57%", label: "UAT Score", context: "Harmony FTI ITERA", detail: "Measured with faculty stakeholders" },
-    { value: "12 to 1.9 MB", label: "Landing Page Photos", context: "Aqiqah Berbagi", detail: "Plus compression and caching" },
+    { value: "3", label: "Microsites in 2026", context: "Human Initiative", detail: "Mother's Day, donor recap, and HFI seminar" },
   ],
   summary:
     "I build and maintain web platforms at Human Initiative: an online class platform, an ordering site with online payment, and the organization's WordPress website and microsites. Before that I worked on two government systems at Dinas Kominfo Kota Bandar Lampung and an academic system at ITERA. I am looking for a Web Developer or Full-Stack Engineer role.",
@@ -56,7 +56,7 @@ const deckWebdevData = {
         icon: "ShieldCheck",
         requirement: "Security & Speed",
         experience:
-          "Hardened a production app with security headers, strict CORS, and upload validation, and made its landing page much lighter.",
+          "Added upload validation to an ordering site that takes online payments, and prepared lighter photos, compression, and caching for its landing page.",
         proof: "Aqiqah Berbagi",
       },
       {

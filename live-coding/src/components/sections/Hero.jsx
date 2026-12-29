@@ -164,7 +164,7 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-2 text-xs text-text-muted"
             >
               <span className="font-medium text-text-secondary">{t("Specialized Decks:")}</span>
-              {[["/deck-qa", "QA Pitch Deck"], ["/deck-webdev", "Web Dev Deck"], ["/deck-jp", "Junior Programmer Deck"]].map(([href, label]) => (
+              {[["/deck-qa", "QA Pitch Deck"], ["/deck-webdev", "Web Dev Deck"]].map(([href, label]) => (
                 <a
                   key={href}
                   href={href}

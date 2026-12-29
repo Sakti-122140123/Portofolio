@@ -126,71 +126,56 @@
   .showcase-number { position: absolute; top: clamp(-3rem, -4vw, -1.5rem); right: clamp(-3.5rem, -4vw, -0.75rem); color: var(--theme-accent); font-size: clamp(4.5rem, 12vw, 11rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.05em; pointer-events: none; }
   .showcase:nth-child(even) .showcase-number { right: auto; left: clamp(-3.5rem, -4vw, -0.75rem); }
 
-  .project { --ink: color-mix(in oklab, var(--tint, #1E3A8A) 24%, #070A12); }
+  /* halaman detail memakai hitam netral supaya warna foto tampil apa adanya */
+  .project { --ink: #0C0C0E; }
   .project-missing { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance; }
-  .project-hero h1, .project-about h2 { color: inherit; }
-  .project-hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: max(34rem, 100svh - 4rem); overflow: hidden; background: var(--ink); color: #FFFFFF; }
-  .project-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; scale: 1.1; filter: grayscale(1) blur(9px); }
-  /* gambar situs diwarnai dengan warna proyeknya, lalu digelapkan supaya tulisan terbaca */
-  .project-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--tint, transparent); mix-blend-mode: multiply; }
-  .project-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--ink) 4%, transparent 45%), color-mix(in srgb, var(--ink) 45%, transparent); }
-  .project-hero > .wrap { position: relative; z-index: 2; }
-  .project-title { align-self: center; display: grid; justify-items: center; padding-block: 3rem; text-align: center; }
-  .project-title h1 { overflow: hidden; padding-block: 0.08em 0.16em; font-size: clamp(2.75rem, 7.6vw, 6.5rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: anywhere; text-wrap: balance; }
+  .project-hero { position: relative; display: grid; align-items: end; min-height: max(34rem, 100svh - 4rem); overflow: hidden; background: var(--ink); color: #FFFFFF; }
+  .project-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.06; }
+  .project-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 12 14 / 0.9), rgb(12 12 14 / 0.55) 42%, transparent 80%), rgb(12 12 14 / 0.34); }
+  .project-title { position: relative; z-index: 1; padding-block: 5rem clamp(3rem, 6vw, 5rem); }
+  .project-title h1 { overflow: hidden; max-width: 15ch; padding-block: 0.08em 0.16em; color: inherit; font-size: clamp(2.75rem, 7vw, 6rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: anywhere; text-wrap: balance; }
   .project-title h1 span { display: block; animation: title-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  .project-title p { max-width: 46rem; margin-top: 1rem; font: 500 clamp(1.0625rem, 1.5vw, 1.3125rem)/1.5 var(--font-sans); text-wrap: balance; animation: lead-in 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .project-title p { max-width: 44rem; margin-top: 0.75rem; font: 500 clamp(1.0625rem, 1.4vw, 1.25rem)/1.55 var(--font-sans); text-wrap: pretty; }
+  .project-title :is(p, div) { animation: lead-in 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   /* judul menunggu layar pembuka selesai */
   .is-loading & .project-title * { animation-play-state: paused; }
-  .project-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem 3rem; padding-block: 1.75rem 2.5rem; }
-  .project-facts dt { color: color-mix(in oklab, var(--tint, #2563EB) 35%, #FFFFFF); }
-  .project-facts dd { max-width: 22rem; font-weight: 700; line-height: 1.4; }
-
-  .project-about { position: relative; overflow: hidden; padding-block: var(--section) clamp(9rem, 20vw, 18rem); background: var(--ink); color: #FFFFFF; }
-  .project-about .wrap { position: relative; z-index: 1; display: grid; justify-items: center; }
-  .project-about h2 { text-align: center; }
-  .project-about p { max-width: 46rem; margin-top: 1.75rem; font-size: 1.125rem; line-height: 1.75; text-align: justify; hyphens: auto; }
-  .project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
   .project-visit { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding-inline: 1.75rem; border: 2px solid #FFFFFF; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
   .project-visit svg { transition: translate 0.3s; }
   .project-visit:hover { background: #FFFFFF; color: var(--ink); }
   .project-visit:hover svg { translate: 0.35rem 0; }
-  .project-about :focus-visible { outline-color: #FFFFFF; }
-  .project-giant { position: absolute; left: 0; bottom: -0.2em; font-size: clamp(8rem, 21vw, 20rem); font-weight: 900; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; color: color-mix(in oklab, var(--tint, #2563EB) 45%, var(--ink)); opacity: 0.55; pointer-events: none; }
+  .project-hero :focus-visible { outline-color: #FFFFFF; }
 
-  .project-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(2.5rem, 6vw, 5.5rem); }
-  .project-split:not(:has(.project-shots)) > div { grid-column: 1 / -1; }
-  .project-work { margin-top: 1.5rem; }
-  .project-work li { padding-block: 1rem; border-bottom: 1px solid var(--theme-line); text-align: justify; hyphens: auto; }
-  .project-shots { position: relative; padding-bottom: 5rem; }
-  .project-shots:first-child { grid-column: 1 / -1; width: min(100%, 60rem); margin-inline: auto; }
-  .shot-screen, .project-layers > div { box-shadow: 0 1.5rem 3rem -1rem rgb(7 10 18 / 0.35); }
+  .project-about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; gap: clamp(2.5rem, 7vw, 7rem); }
+  .project-about p { max-width: 44rem; margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.75; text-align: justify; hyphens: auto; }
+  .project-facts div { padding-block: 1rem; border-top: 1px solid var(--theme-line); }
+  .project-facts dt { color: var(--theme-muted); }
+  .project-facts dd { font-weight: 700; line-height: 1.45; }
+
+  .project-shots { position: relative; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .project-shots > div:first-child { width: 88%; }
+  .shot-screen { box-shadow: 0 1.5rem 3rem -1rem rgb(7 10 18 / 0.35); }
   .shot-screen img { width: 100%; aspect-ratio: 1440 / 756; object-fit: cover; object-position: left top; }
-  .shot-phone { position: absolute; right: -1rem; bottom: 0; width: 27%; aspect-ratio: 393 / 793; overflow: hidden; border: clamp(4px, 0.5vw, 7px) solid #11131A; border-radius: clamp(1rem, 2vw, 1.75rem); background: #11131A; box-shadow: 0 1.5rem 2.5rem -0.75rem rgb(7 10 18 / 0.5); }
+  .shot-phone { position: absolute; right: var(--gutter); bottom: 0; width: min(20%, 16rem); aspect-ratio: 393 / 793; overflow: hidden; border: clamp(4px, 0.5vw, 7px) solid #11131A; border-radius: clamp(1rem, 2vw, 1.75rem); background: #11131A; box-shadow: 0 1.5rem 2.5rem -0.75rem rgb(7 10 18 / 0.5); }
   .shot-phone img { width: 100%; height: 100%; object-fit: cover; }
-  .project-metrics { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
-  .project-metrics div { display: flex; flex-direction: column-reverse; }
-  .project-metrics dt { color: var(--theme-muted); }
-  .project-metrics dd { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
 
-  .project-look { overflow: hidden; background: color-mix(in oklab, var(--tint) 9%, var(--theme-bg)); }
-  .project-look h2 { text-align: center; }
-  .project-colors { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem clamp(1.5rem, 5vw, 4.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .project-colors li { display: grid; justify-items: center; gap: 0.9rem; font-size: 0.9375rem; font-weight: 500; }
-  .project-colors i { width: clamp(4.5rem, 10vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(7 10 18 / 0.35), inset 0 0 0 1px rgb(128 128 128 / 0.18); }
-  .project-layers { position: relative; margin-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(3rem, 9vw, 8rem); }
-  .project-layers img { width: 100%; }
-  .layer-back { width: 84%; margin-left: auto; }
-  .layer-back img { aspect-ratio: 16 / 9; }
-  .layer-front { position: absolute; left: 0; bottom: 0; width: 40%; }
-  .layer-front img { aspect-ratio: 4 / 3; }
+  /* cerita STAR: hasil dan judulnya ikut bergulir di kiri selama rinciannya dibaca */
+  .project-work { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .project-work > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2rem, 4vw, 3.5rem); border-top: 2px solid var(--theme-text); }
+  .story-head { position: sticky; top: 6rem; }
+  .story-head strong { display: block; margin-top: 0.75rem; color: var(--theme-accent); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+  .story-head .link { display: inline-block; margin-top: 0.75rem; padding-block: 0.5rem; }
+  .story-parts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-bottom: 1.25rem; }
+  .story-parts dt { color: var(--theme-muted); }
+  .story-parts > div:last-child { padding: 1.25rem 0 0; border-top: 1px solid var(--theme-line); }
+  .story-parts > div:last-child :is(dt, dd) { color: var(--theme-text); font-weight: 700; }
 
   .project-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 2rem; }
   .project-photos a { display: block; }
   .project-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  /* latar gelap berwarna proyek tujuan, supaya terpisah jelas dari bagian ajakan merekrut */
   .project-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #FFFFFF; }
   .dark & .project-nav { background: var(--theme-bg); }
-  .project-nav a { --sweep: color-mix(in oklab, var(--to, #2563EB) 88%, #070A12); position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: 0.5rem; min-height: clamp(15rem, 26vw, 23rem); padding: 2.5rem var(--gutter); background: color-mix(in oklab, var(--to, #2563EB) 26%, #070A12); color: #FFFFFF; }
+  .project-nav a { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: 0.5rem; min-height: clamp(15rem, 26vw, 23rem); padding: 2.5rem var(--gutter); background: var(--ink); color: #FFFFFF; }
   .project-nav a:focus-visible { outline-color: #FFFFFF; outline-offset: -6px; }
   .project-next { justify-items: end; text-align: right; }
   .project-nav strong { max-width: 14ch; font-size: clamp(1.25rem, 3.2vw, 2.75rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
@@ -198,10 +183,10 @@
   .project-prev svg { transform: scaleX(-1); }
   .project-prev:is(:hover, :focus-visible) svg { translate: -0.75rem 0; }
   .project-next:is(:hover, :focus-visible) svg { translate: 0.75rem 0; }
-  .neighbor-sweep { position: absolute; inset: 0; z-index: -1; background: var(--sweep); clip-path: inset(0 100% 0 0); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+  .neighbor-sweep { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 100% 0 0); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
   .project-next .neighbor-sweep { clip-path: inset(0 0 0 100%); }
   .project-nav a:is(:hover, :focus-visible) .neighbor-sweep { clip-path: inset(0); }
-  .neighbor-sweep img { width: 100%; height: 100%; object-fit: cover; object-position: left top; scale: 1.04; filter: grayscale(1) blur(4px); mix-blend-mode: multiply; opacity: 0.28; }
+  .neighbor-sweep img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.42); }
 
   .phone-section { overflow: hidden; background: var(--theme-cover); }
   .phone-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem clamp(2rem, 4vw, 4rem); }
@@ -240,13 +225,12 @@
     .contact-photo { position: relative; width: 78%; margin: 0.25rem calc(var(--gutter) * -1) 0 auto; }
     .contact-intro { max-width: none; margin-inline: calc(var(--gutter) * -1); padding: 1.75rem var(--gutter) 2.5rem; background: var(--theme-bg); }
     .showcase-card { width: 96%; height: 24rem; }
-    .project-facts { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-    .project-split { grid-template-columns: minmax(0, 1fr); }
-    .shot-phone { right: 0; width: 34%; }
-    .project-shots { padding-bottom: 6rem; }
-    .layer-back { width: 94%; }
-    .layer-front { width: 56%; }
-    .project-layers { padding-bottom: 30%; }
+    .project-about, .project-work > li, .story-parts > div { grid-template-columns: minmax(0, 1fr); }
+    .project-hero > img { object-position: 80% 50%; }
+    .story-head { position: static; }
+    .project-shots > div:first-child { width: 100%; }
+    .shot-phone { width: 30%; }
+    .project-shots { padding-bottom: 5rem; }
     .phone-layout { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; }
     .phone-stage { height: 34rem; }
   }

@@ -33,6 +33,22 @@ const experience = [
     ],
   },
   {
+    id: "kominfo-internship",
+    title: "Quality Assurance & Developer Intern",
+    organization: "Dinas Kominfo Kota Bandar Lampung",
+    location: "Bandar Lampung, Indonesia",
+    period: "2025",
+    type: "Internship",
+    description:
+      "Conducted functional testing and development on administrative information systems (SIMAMANG & SIMAS) to support government administrative workflows. Collaborated with supervisors and internal teams to ensure digital solutions met institutional requirements.",
+    highlights: [
+      "Conducted Black Box Testing and UAT on SIMAMANG and SIMAS systems",
+      "Designed test cases using EP and BVA techniques",
+      "Executed regression testing to verify feature stability",
+      "Validated API endpoints using Postman",
+    ],
+  },
+  {
     id: "coding-camp-dbs",
     title: "Cohort",
     organization: "Coding Camp powered by DBS Foundation",
@@ -61,22 +77,6 @@ const experience = [
       "2024: Coordinated professional development training for students",
       "2025: Managed member development programs and activities",
       "Collaborated with peers across different committees and divisions",
-    ],
-  },
-  {
-    id: "kominfo-internship",
-    title: "Quality Assurance & Developer Intern",
-    organization: "Dinas Kominfo Kota Bandar Lampung",
-    location: "Bandar Lampung, Indonesia",
-    period: "2024",
-    type: "Internship",
-    description:
-      "Conducted functional testing and development on administrative information systems (SIMAMANG & SIMAS) to support government administrative workflows. Collaborated with supervisors and internal teams to ensure digital solutions met institutional requirements.",
-    highlights: [
-      "Conducted Black Box Testing and UAT on SIMAMANG and SIMAS systems",
-      "Designed test cases using EP and BVA techniques",
-      "Executed regression testing to verify feature stability",
-      "Validated API endpoints using Postman",
     ],
   },
   {
