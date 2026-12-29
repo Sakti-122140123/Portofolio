@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Award, BookOpen } from "lucide-react";
 import experience from "../../data/experience";
+import { useLanguage } from "../../lib/language";
 
 const typeIcon = {
   Internship: Briefcase,
@@ -9,6 +10,7 @@ const typeIcon = {
 };
 
 export default function Experience() {
+  const { t } = useLanguage();
   return (
     <section id="experience" className="section-padding bg-surface/40 border-t border-border">
       <div className="section-container">
@@ -21,13 +23,13 @@ export default function Experience() {
         >
           {/* Section Header */}
           <p className="text-accent font-semibold text-xs tracking-wider uppercase mb-2">
-            Track Record
+            {t("Track Record")}
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-3">
-            Professional & Academic Experience
+            {t("Professional & Academic Experience")}
           </h2>
           <p className="text-sm sm:text-base text-text-secondary max-w-2xl leading-relaxed mb-10 text-justify">
-            Internships, institutional software development, and campus leadership roles that built my engineering foundation.
+            {t("Internships, institutional software development, and campus leadership roles that built my engineering foundation.")}
           </p>
 
           {/* Timeline */}
@@ -60,24 +62,24 @@ export default function Experience() {
                             <Icon size={15} strokeWidth={2} />
                           </div>
                           <h3 className="text-base font-bold text-text">
-                            {item.title}
+                            {t(item.title)}
                           </h3>
                         </div>
                         <span className="text-xs text-text-muted font-medium">
-                          {item.period}
+                          {t(item.period)}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 mb-3 text-xs">
                         <span className="font-semibold text-accent">
-                          {item.organization}
+                          {t(item.organization)}
                         </span>
                         <span className="text-text-muted">·</span>
                         <span className="text-text-muted">{item.location}</span>
                       </div>
 
                       <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4 text-justify">
-                        {item.description}
+                        {t(item.description)}
                       </p>
 
                       {/* Highlights */}
@@ -88,7 +90,7 @@ export default function Experience() {
                             className="text-xs text-text-muted flex items-start gap-2 text-justify"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                            <span>{h}</span>
+                            <span>{t(h)}</span>
                           </li>
                         ))}
                       </ul>

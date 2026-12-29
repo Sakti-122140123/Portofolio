@@ -1,7 +1,9 @@
-// Bahasa halaman interaktif: Inggris (bawaan) atau Indonesia
+// Bahasa halaman utama dan interaktif: Inggris (bawaan) atau Indonesia
 import { createContext, useContext } from "react";
+import homeIndonesian from "../data/homeIndonesian";
 
 const indonesian = {
+  ...homeIndonesian,
   "Main": "Utama",
   "Projects": "Proyek",
   "Skills": "Keahlian",
@@ -19,8 +21,6 @@ const indonesian = {
   "Photos of": "Foto",
   "Inspired by": "Terinspirasi dari",
   "Certificates": "Sertifikat",
-  "This site records visits (IP address, approximate location, device, and pages opened) for 90 days.":
-    "Situs ini mencatat kunjungan (alamat IP, perkiraan lokasi, perangkat, dan halaman yang dibuka) selama 90 hari.",
   "Postman (API Testing)": "Postman (Pengujian API)",
   "Git & GitHub Version Control": "Version Control Git & GitHub",
   "Vercel Deployment": "Rilis di Vercel",
@@ -31,12 +31,16 @@ const indonesian = {
   "View project": "Lihat proyek",
   "All projects": "Semua proyek",
   "Next project": "Proyek berikutnya",
+  "Previous project": "Proyek sebelumnya",
   "This project page does not exist": "Halaman proyek ini tidak ada",
   "Role": "Peran",
   "Type": "Jenis",
   "Built with": "Teknologi",
   "The project": "Tentang proyek",
   "What I did": "Yang saya kerjakan",
+  "The interface": "Tampilannya",
+  "Colors": "Warna",
+  "phone": "HP",
   "Documentation": "Dokumentasi",
   "photo": "foto",
   "screenshot": "tangkapan layar",
@@ -60,5 +64,5 @@ const indonesian = {
 
 export const translate = (lang, text) => (lang === "id" ? indonesian[text] ?? text : text);
 
-export const LanguageContext = createContext({ lang: "en", t: (text) => text });
+export const LanguageContext = createContext({ lang: "en", setLang: () => {}, t: (text) => text });
 export const useLanguage = () => useContext(LanguageContext);

@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin, Award } from "lucide-react";
 import profile from "../../data/profile";
+import { useLanguage } from "../../lib/language";
 
 export default function Education() {
+  const { t } = useLanguage();
   return (
     <section id="education" className="section-padding bg-bg border-t border-border">
       <div className="section-container">
@@ -15,13 +17,13 @@ export default function Education() {
         >
           {/* Section Header */}
           <p className="text-accent font-semibold text-xs tracking-wider uppercase mb-2">
-            Education
+            {t("Education")}
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-3">
-            Academic Background
+            {t("Academic Background")}
           </h2>
           <p className="text-sm sm:text-base text-text-secondary max-w-2xl leading-relaxed mb-8 text-justify">
-            Formal computer science education focusing on software engineering principles, algorithms, and system design.
+            {t("Formal computer science education focusing on software engineering principles, algorithms, and system design.")}
           </p>
 
           {/* Education Card */}
@@ -44,12 +46,12 @@ export default function Education() {
                   Institut Teknologi Sumatera
                 </h3>
                 <p className="text-sm font-semibold text-accent mb-2">
-                  Computer Science (Teknik Informatika)
+                  {t("Computer Science (Teknik Informatika)")}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-text-muted">
                   <span className="flex items-center gap-1.5 font-medium text-text-secondary">
                     <Award size={14} className="text-accent" />
-                    {profile.semester}
+                    {t(profile.semester)}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <MapPin size={14} className="text-text-muted" />

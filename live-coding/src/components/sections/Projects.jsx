@@ -8,6 +8,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import projects from "../../data/projects";
+import { useLanguage } from "../../lib/language";
+import { inLanguage } from "../../data/projectsIndonesian";
 import { GithubIcon } from "../icons/SocialIcons";
 
 // Tampilan arsitektural untuk proyek tanpa screenshot — tanpa fake browser chrome
@@ -45,7 +47,9 @@ function ProjectArchitectureCard({ project }) {
   );
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project: original, index }) {
+  const { t, lang } = useLanguage();
+  const project = inLanguage(original, lang);
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -85,7 +89,7 @@ function ProjectCard({ project, index }) {
         <a
           href={`/projects/${project.id}`}
           className="block relative aspect-[16/9] w-full overflow-hidden bg-bg"
-          aria-label={`${project.name} project details`}
+          aria-label={`${project.name} ${t("project details")}`}
         >
           {project.image ? (
             <img
@@ -168,7 +172,7 @@ function ProjectCard({ project, index }) {
             onClick={() => setExpanded(!expanded)}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-accent transition-colors cursor-pointer"
           >
-            <span>{expanded ? "Hide Details" : "View Details"}</span>
+            <span>{t(expanded ? "Hide Details" : "View Details")}</span>
             {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
 
@@ -182,7 +186,7 @@ function ProjectCard({ project, index }) {
                 aria-label={`GitHub repository for ${project.name}`}
               >
                 <GithubIcon size={13} />
-                <span>Repository</span>
+                <span>{t("Repository")}</span>
               </a>
             )}
             {project.link && (
@@ -192,7 +196,7 @@ function ProjectCard({ project, index }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
               >
-                <span>Live Site</span>
+                <span>{t("Live Site")}</span>
                 <ExternalLink size={12} />
               </a>
             )}
@@ -214,7 +218,7 @@ function ProjectCard({ project, index }) {
               {/* Scope & Context */}
               <div>
                 <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
-                  Scope & Context
+                  {t("Scope & Context")}
                 </h4>
                 <p className="text-xs sm:text-sm text-text-secondary leading-relaxed text-justify">
                   {project.description}
@@ -225,7 +229,7 @@ function ProjectCard({ project, index }) {
               {project.keyContribution.length > 0 && (
                 <div>
                   <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1.5">
-                    Key Actions & Deliverables
+                    {t("Key Actions & Deliverables")}
                   </h4>
                   <ul className="space-y-1.5">
                     {project.keyContribution.map((item, i) => (
@@ -248,19 +252,19 @@ function ProjectCard({ project, index }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="p-3 rounded-lg bg-surface border border-border">
                   <p className="text-[11px] font-bold text-accent mb-1">
-                    Technical Implementation & Architecture
+                    {t("Technical Implementation & Architecture")}
                   </p>
                   <p className="text-xs text-text-secondary leading-relaxed text-justify">
-                    {project.devRelevance}
+                    {t(project.devRelevance)}
                   </p>
                 </div>
                 {project.qaRelevance && (
                   <div className="p-3 rounded-lg bg-surface border border-border">
                     <p className="text-[11px] font-bold text-accent mb-1">
-                      Verification, Quality & Impact
+                      {t("Verification, Quality & Impact")}
                     </p>
                     <p className="text-xs text-text-secondary leading-relaxed text-justify">
-                      {project.qaRelevance}
+                      {t(project.qaRelevance)}
                     </p>
                   </div>
                 )}
@@ -274,11 +278,12 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState("all");
 
   const filterGroups = {
     web: ["hi-institute", "aqiqah-berbagi", "human-initiative", "harmony", "simamang", "simas", "casheye"],
-    ai: ["afenter-pcd", "kyuubi-mml"],
+    ai: ["casheye", "afenter-pcd", "kyuubi-mml"],
     data: ["bike-sharing-dashboard", "kyuubi-mml"],
   };
 
@@ -290,10 +295,10 @@ export default function Projects() {
   });
 
   const filterTabs = [
-    { id: "all", label: `All Projects (${projects.length})` },
-    { id: "web", label: `Web & Systems (${filterGroups.web.length})` },
+    { id: "all", label: `${t("All Projects")} (${projects.length})` },
+    { id: "web", label: `${t("Web & Systems")} (${filterGroups.web.length})` },
     { id: "ai", label: `Computer Vision & AI (${filterGroups.ai.length})` },
-    { id: "data", label: `Data Analytics (${filterGroups.data.length})` },
+    { id: "data", label: `${t("Data Analytics")} (${filterGroups.data.length})` },
   ];
 
   return (
@@ -309,16 +314,15 @@ export default function Projects() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-lighter text-accent text-xs font-semibold uppercase tracking-wider mb-3">
             <Layers size={13} />
-            <span>Portfolio</span>
+            <span>{t("Portfolio")}</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-3">
-            Featured Projects & Systems
+            {t("Featured Projects & Systems")}
           </h2>
 
           <p className="text-sm sm:text-base text-text-secondary max-w-2xl leading-relaxed mb-6 text-justify">
-            A comprehensive portfolio spanning enterprise web applications, government digital workflows,
-            computer vision, and data analytics across institutional, academic, and team initiatives.
+            {t("A comprehensive portfolio spanning enterprise web applications, government digital workflows, computer vision, and data analytics across institutional, academic, and team initiatives.")}
           </p>
 
           {/* Filter Tabs */}

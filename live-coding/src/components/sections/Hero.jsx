@@ -1,11 +1,13 @@
 // HERO — bagian pertama yang dilihat user (full screen, minimalis & elegan)
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, Mail, FileText, ExternalLink, RefreshCw } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, FileText, RefreshCw } from "lucide-react";
 import profile from "../../data/profile";
+import { useLanguage } from "../../lib/language";
 import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
 
 export default function Hero() {
+  const { t } = useLanguage();
   const [photoVariant, setPhotoVariant] = useState("default"); // "default" (/foto/profile.jpg) | "transparent" (/foto/profile-transparent.png)
   return (
     <section
@@ -36,7 +38,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-text-secondary mb-5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>Jakarta, Indonesia · Open to Opportunities</span>
+              <span>{t("Jakarta, Indonesia · Open to Opportunities")}</span>
             </motion.div>
 
             {/* Sub-label Institusi */}
@@ -46,7 +48,7 @@ export default function Hero() {
               transition={{ duration: 0.4, delay: 0.08 }}
               className="text-xs uppercase tracking-widest font-semibold text-accent mb-2"
             >
-              Institut Teknologi Sumatera · Computer Science (GPA 3.56)
+              {t("Institut Teknologi Sumatera · Computer Science (GPA 3.56)")}
             </motion.p>
 
             {/* Nama Utama */}
@@ -66,7 +68,7 @@ export default function Hero() {
               transition={{ duration: 0.4, delay: 0.2 }}
               className="text-lg sm:text-xl lg:text-2xl font-semibold text-text-secondary tracking-tight mb-4"
             >
-              {profile.headline}
+              {t(profile.headline)}
             </motion.p>
 
             {/* Subheadline / Bio Naratif */}
@@ -76,7 +78,7 @@ export default function Hero() {
               transition={{ duration: 0.4, delay: 0.26 }}
               className="text-sm sm:text-base text-text-muted leading-relaxed max-w-xl mb-6 text-justify"
             >
-              {profile.subheadline}
+              {t(profile.subheadline)}
             </motion.p>
 
             {/* Proof Points / Credibility Strip — tanpa ikon centang berlebihan */}
@@ -88,13 +90,13 @@ export default function Hero() {
             >
               <div className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-accent" />
-                <span className="text-xs font-semibold text-text">11,000+ Users</span>
+                <span className="text-xs font-semibold text-text">{t("11,000+ Users")}</span>
                 <span className="text-[11px] text-text-muted font-mono">ITERA</span>
               </div>
               <div className="hidden sm:block h-3.5 w-px bg-border" />
               <div className="flex items-center gap-1.5">
                 <span className="w-1 h-1 rounded-full bg-accent" />
-                <span className="text-xs font-semibold text-text">2 Government Systems</span>
+                <span className="text-xs font-semibold text-text">{t("2 Government Systems")}</span>
                 <span className="text-[11px] text-text-muted font-mono">Diskominfo</span>
               </div>
               <div className="hidden sm:block h-3.5 w-px bg-border" />
@@ -115,15 +117,22 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-accent-hover transition-all shadow-xs"
               >
-                <span>Explore All Projects</span>
+                <span>{t("Explore All Projects")}</span>
                 <ArrowDown size={15} />
+              </a>
+              <a
+                href="/interactive"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-text text-bg text-xs sm:text-sm font-semibold rounded-lg hover:bg-accent hover:text-white transition-colors shadow-xs"
+              >
+                <span>{t("Interactive Version")}</span>
+                <ArrowRight size={15} />
               </a>
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface text-text text-xs sm:text-sm font-medium rounded-lg border border-border hover:border-accent hover:text-accent transition-colors"
               >
                 <Mail size={15} />
-                <span>Contact Me</span>
+                <span>{t("Contact Me")}</span>
               </a>
               <div className="flex items-center gap-2 ml-1">
                 <a
@@ -131,7 +140,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-surface border border-border text-text-muted hover:text-text hover:border-text-secondary transition-colors"
-                  aria-label="GitHub Profile"
+                  aria-label={t("GitHub Profile")}
                 >
                   <GithubIcon size={16} />
                 </a>
@@ -140,7 +149,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-lg bg-surface border border-border text-text-muted hover:text-accent hover:border-accent transition-colors"
-                  aria-label="LinkedIn Profile"
+                  aria-label={t("LinkedIn Profile")}
                 >
                   <LinkedinIcon size={16} />
                 </a>
@@ -154,21 +163,17 @@ export default function Hero() {
               transition={{ duration: 0.4, delay: 0.44 }}
               className="flex flex-wrap items-center gap-2 text-xs text-text-muted"
             >
-              <span className="font-medium text-text-secondary">Specialized Decks:</span>
-              <a
-                href="/deck-qa"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-accent-lighter text-accent font-semibold hover:bg-accent hover:text-white transition-colors border border-accent/25"
-              >
-                <FileText size={12} />
-                <span>QA Pitch Deck (PDF Ready)</span>
-              </a>
-              <a
-                href="/deck-webdev"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface text-text-secondary font-medium hover:text-accent border border-border transition-colors"
-              >
-                <span>Web Dev Deck</span>
-                <ExternalLink size={11} />
-              </a>
+              <span className="font-medium text-text-secondary">{t("Specialized Decks:")}</span>
+              {[["/deck-qa", "QA Pitch Deck"], ["/deck-webdev", "Web Dev Deck"], ["/deck-jp", "Junior Programmer Deck"]].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface text-text-secondary font-medium hover:text-accent hover:border-accent border border-border transition-colors"
+                >
+                  <FileText size={12} />
+                  <span>{label}</span>
+                </a>
+              ))}
             </motion.div>
           </div>
 
@@ -187,10 +192,8 @@ export default function Hero() {
                 )
               }
               className="relative group text-left cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent rounded-2xl block select-none"
-              title="Klik untuk beralih foto profil"
-              aria-label={`Foto profil saat ini: ${
-                photoVariant === "transparent" ? "Transparan Kasual" : "Transparan Jas Formal"
-              }. Klik untuk beralih.`}
+              title={t("Change photo")}
+              aria-label={t("Change photo")}
             >
               {/* Kontainer foto tanpa border dan tanpa background — menyatu langsung ke halaman */}
               <div className="w-56 sm:w-64 lg:w-72 aspect-[3/4] relative flex items-end justify-center">
@@ -227,7 +230,7 @@ export default function Hero() {
                 {/* Indikator hover halus di sudut atas foto */}
                 <div className="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-surface/85 backdrop-blur-xs text-[10px] font-mono text-text-muted opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none flex items-center gap-1 border border-border shadow-xs">
                   <RefreshCw size={10} className="text-accent" />
-                  <span>Ganti Foto</span>
+                  <span>{t("Change photo")}</span>
                 </div>
               </div>
 

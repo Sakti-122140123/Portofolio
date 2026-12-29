@@ -1,8 +1,10 @@
-// Navbar responsif — mendukung navigasi halaman utama & tautan langsung ke QA Deck
+// Navbar responsif — navigasi halaman utama, pilihan bahasa, dan tema
 import { useState, useEffect } from "react";
-import { Menu, X, FileText, ExternalLink, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import LanguageToggle from "../common/LanguageToggle";
 import ThemeToggle from "../common/ThemeToggle";
+import { useLanguage } from "../../lib/language";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -13,7 +15,11 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+const languageToggle =
+  "h-8 sm:h-8.5 px-2.5 rounded-lg bg-surface hover:bg-bg border border-border hover:border-accent/40 shadow-2xs inline-flex items-center gap-1.5 text-xs font-medium text-text-muted transition-colors cursor-pointer shrink-0 [&_[data-active=true]]:font-bold [&_[data-active=true]]:text-accent";
+
 export default function Navbar() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -53,20 +59,13 @@ export default function Navbar() {
                   href={link.href}
                   className="text-xs lg:text-sm text-text-secondary hover:text-accent transition-colors font-medium py-1"
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               ))}
             </div>
 
             <div className="flex items-center gap-2 pl-2 border-l border-border">
-              {/* Quick CTA to Deck QA */}
-              <a
-                href="/deck-qa"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-lighter text-accent hover:bg-accent hover:text-white transition-all text-xs font-semibold border border-accent/20 shadow-2xs shrink-0"
-              >
-                <FileText size={13} />
-                <span>QA Deck</span>
-              </a>
+              <LanguageToggle className={languageToggle} />
 
               {/* Theme Toggle (Sejajar sempurna dalam flexbox) */}
               <ThemeToggle />
@@ -75,11 +74,12 @@ export default function Navbar() {
 
           {/* Mobile Action Area: Hamburger Button & Theme Toggle */}
           <div className="flex md:hidden items-center gap-2">
+            <LanguageToggle className={languageToggle} />
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg bg-surface/80 border border-border text-text-secondary hover:text-accent hover:bg-bg transition-colors cursor-pointer"
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={t(isOpen ? "Close navigation menu" : "Open navigation menu")}
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -107,40 +107,19 @@ export default function Navbar() {
                     onClick={handleLinkClick}
                     className="text-xs sm:text-sm text-text-secondary hover:text-accent hover:bg-bg font-medium py-2 px-3 rounded-lg transition-colors flex items-center justify-between"
                   >
-                    <span>{link.label}</span>
+                    <span>{t(link.label)}</span>
                     <span className="text-[10px] text-text-muted opacity-60">#</span>
                   </a>
                 ))}
               </div>
 
-              {/* Special CTA Cards for Portfolio Decks */}
-              <div className="pt-2 border-t border-border-light flex flex-col gap-2">
-                <a
-                  href="/deck-qa"
-                  className="p-3 rounded-xl bg-accent-lighter border border-accent/25 flex items-center justify-between text-accent hover:bg-accent hover:text-white transition-colors group"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-surface flex items-center justify-center text-accent group-hover:text-accent">
-                      <FileText size={14} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold leading-tight">QA Creative Portfolio</p>
-                      <p className="text-[10px] text-accent/80 group-hover:text-white/80">
-                        View 8-Slide Pitch Deck & PDF
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                </a>
-
-                <a
-                  href="/deck-webdev"
-                  className="px-3 py-2 rounded-lg bg-bg border border-border flex items-center justify-between text-text-secondary hover:text-accent transition-colors text-xs font-medium"
-                >
-                  <span>Web Developer Deck</span>
-                  <ExternalLink size={12} className="text-text-muted" />
-                </a>
-              </div>
+              <a
+                href="/interactive"
+                className="p-3 rounded-xl bg-accent-lighter border border-accent/25 flex items-center justify-between text-xs font-bold text-accent hover:bg-accent hover:text-white transition-colors"
+              >
+                {t("Interactive Version")}
+                <ArrowRight size={14} />
+              </a>
             </div>
           </motion.div>
         )}

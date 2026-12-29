@@ -1,5 +1,4 @@
 import {
-  FileDown,
   Mail,
   ExternalLink,
   ShieldCheck,
@@ -14,59 +13,24 @@ import {
   GraduationCap,
   Award,
   Layers,
-  ArrowLeft,
-  ArrowRight,
 } from "lucide-react";
 import { LinkedinIcon } from "../icons/SocialIcons";
-import ThemeToggle from "../common/ThemeToggle";
-import { ContactCards, SlideHeader } from "./DeckParts";
+import { ContactCards, ContactLinks, DeckToolbar, Slide, SlideFooter, SlideHeader } from "./DeckParts";
+import { toViewLink } from "../../lib/certificates";
 import profile from "../../data/profile";
 import projects from "../../data/projects";
 import { certificates } from "../../data/certificates";
 import experience from "../../data/experience";
 import deckData from "../../data/deckQaData";
 
-function Slide({ children, className = "" }) {
-  return (
-    <div
-      className={`deck-slide bg-surface px-6 py-5 sm:px-10 sm:py-7 lg:px-12 lg:py-6.5 print:px-0 print:py-0 flex flex-col justify-between ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function SlideFooter({ slideNumber, totalSlides = 8 }) {
-  return (
-    <div className="mt-auto pt-2.5 sm:pt-3 print:pt-2 border-t border-border flex items-center justify-between text-[10px] sm:text-[11px] text-text-muted print:text-[8.5px] shrink-0">
-      <span className="font-medium text-text-secondary">
-        {profile.name} — Quality Assurance & Software Testing Portfolio
-      </span>
-      <span className="font-semibold text-accent">
-        {slideNumber} / {totalSlides}
-      </span>
-    </div>
-  );
-}
-
 const qaCertIds = [
-  "Dasar Rekayasa Perangkat Lunak - Semester Genap, Teknik Informatika ITERA (2024/2025)",
+  "Asisten Praktikum Dasar Rekayasa Perangkat Lunak, ITERA (Semester Genap 2024/2025)",
   "Belajar Prinsip Pemrograman SOLID",
   "Belajar Dasar Manajemen Proyek",
   "Belajar Dasar Git dengan GitHub",
   "Belajar Dasar Structured Query Language (SQL)",
-  "Tim Pengembang Website Harmony FTI ITERA",
+  "Anggota Tim Pengembang Website Harmony FTI (Tahun Ajaran 2025/2026)",
 ];
-
-function toViewLink(path) {
-  if (path.includes("drive.google.com")) {
-    const fileId = path.match(/id=([^&]+)/)?.[1];
-    if (fileId) {
-      return `https://drive.google.com/file/d/${fileId}/view`;
-    }
-  }
-  return path;
-}
 
 const roleFitIcons = {
   ShieldCheck,
@@ -136,7 +100,6 @@ const qaExperienceIds = [
 ];
 
 export default function DeckQa() {
-  const handlePrint = () => window.print();
   const filteredCerts = certificates.filter((c) => qaCertIds.includes(c.name));
   const filteredExperience = experience.filter((e) =>
     qaExperienceIds.includes(e.id)
@@ -144,68 +107,7 @@ export default function DeckQa() {
 
   return (
     <>
-      {/* Top Navigation Toolbar */}
-      <div className="print-hide fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md border-b border-border shadow-xs">
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-          {/* Sisi Kiri: Branding & Label Deck */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <a
-              href="/"
-              className="text-base sm:text-lg font-black text-text tracking-tight hover:text-accent transition-colors shrink-0"
-              title="Return to Main Site"
-            >
-              SMI<span className="text-accent">.</span>
-            </a>
-            <span className="h-4 w-px bg-border shrink-0" />
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="px-2 py-0.5 text-[11px] font-bold bg-accent-lighter text-accent rounded-md shrink-0">
-                QA Deck
-              </span>
-              <span className="text-xs text-text-muted truncate hidden lg:inline">
-                Landscape A4 Portfolio
-              </span>
-            </div>
-          </div>
-
-          {/* Sisi Kanan: Action Buttons, Switch Deck, Export, & Theme Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Tombol Back ke Home */}
-            <a
-              href="/"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-text-secondary hover:text-accent hover:bg-bg rounded-lg border border-border transition-colors font-medium shrink-0"
-              title="Back to Home"
-            >
-              <ArrowLeft size={13} />
-              <span className="hidden sm:inline">Home</span>
-            </a>
-
-            {/* Tombol ke Web Dev Deck (SELALU MUNCUL) */}
-            <a
-              href="/deck-webdev"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-text-secondary hover:text-accent hover:bg-bg rounded-lg border border-border transition-colors font-medium shrink-0"
-              title="Switch to Web Developer Deck"
-            >
-              <span className="hidden sm:inline">Web Dev Deck</span>
-              <span className="sm:hidden">Web Dev</span>
-              <ArrowRight size={13} />
-            </a>
-
-            {/* Tombol Export PDF */}
-            <button
-              onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg hover:bg-accent-hover transition-colors cursor-pointer shadow-xs active:scale-95 shrink-0"
-              title="Export as Landscape A4 PDF"
-            >
-              <FileDown size={14} />
-              <span className="hidden sm:inline">Export PDF</span>
-              <span className="sm:hidden">PDF</span>
-            </button>
-
-            {/* Tombol Dark Mode / Theme Toggle (SEJAJAR SEMPURNA DALAM NAVBAR) */}
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
+      <DeckToolbar deck="qa" />
 
       <div className="deck-container pt-16 print-pt-0">
         {/* ========================================================================= */}
@@ -290,21 +192,11 @@ export default function DeckQa() {
                 </div>
 
                 {/* Contact Links */}
-                <div className="flex flex-wrap justify-center lg:justify-start print:justify-start gap-x-5 gap-y-1.5 text-xs text-text-muted print:text-[10px]">
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <Mail size={13} className="text-accent shrink-0" /> {profile.links.email}
-                  </span>
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <LinkedinIcon size={13} className="text-accent shrink-0" /> linkedin.com/in/saktimujahid
-                  </span>
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <ExternalLink size={13} className="text-accent shrink-0" /> sakti-mujahid.vercel.app
-                  </span>
-                </div>
+                <ContactLinks />
               </div>
             </div>
           </div>
-          <SlideFooter slideNumber={1} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={1} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -406,7 +298,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={2} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={2} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -452,7 +344,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={3} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={3} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -530,7 +422,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={4} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={4} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -639,7 +531,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={5} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={5} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -730,7 +622,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={6} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={6} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -811,7 +703,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={7} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={7} totalSlides={8} />
         </Slide>
 
         {/* ========================================================================= */}
@@ -842,7 +734,7 @@ export default function DeckQa() {
             </div>
           </div>
 
-          <SlideFooter slideNumber={8} />
+          <SlideFooter title="Quality Assurance & Software Testing Portfolio" slideNumber={8} totalSlides={8} />
         </Slide>
       </div>
     </>

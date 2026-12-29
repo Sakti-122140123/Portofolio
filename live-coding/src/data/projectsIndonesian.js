@@ -32,11 +32,16 @@ const projectsIndonesian = {
   },
   "human-initiative": {
     category: "Website Organisasi",
-    role: "Developer, proyek tim",
+    role: "Web Developer, proyek tim",
     shortDescription:
       "Website utama Human Initiative, organisasi kemanusiaan yang berdiri sejak 1999, berisi berita, kampanye, acara, dan publikasi dalam tiga bahasa.",
     description:
-      "Lewat website ini Human Initiative menerbitkan program, kampanye, laporan publik, dan berita dalam bahasa Indonesia, Inggris, dan Arab. Saya mengerjakannya sebagai bagian dari tim web.",
+      "Lewat website ini Human Initiative menerbitkan program, kampanye, laporan publik, dan berita dalam bahasa Indonesia, Inggris, dan Arab. Saya menjadi web developer di sana: membuat microsite serta merawat dan memperbarui situs WordPress-nya.",
+    keyContribution: [
+      "Membuat microsite untuk organisasi",
+      "Merawat website WordPress supaya tetap berjalan baik",
+      "Memperbarui halaman dan fitur di website utama",
+    ],
   },
   harmony: {
     category: "Sistem Informasi Akademik",
@@ -115,28 +120,22 @@ const projectsIndonesian = {
     ]
   },
   casheye: {
-    category: "Aplikasi Web Frontend",
-    role: "Developer & Penanggung Jawab Dokumentasi",
-    shortDescription: "Pencatat keuangan pribadi buatan tim dengan React — dilengkapi kategori transaksi, analisis pemasukan dan pengeluaran, serta dasbor responsif untuk memantau arus kas secara real-time.",
+    category: "Aplikasi AI & Aksesibilitas",
+    role: "Machine Learning, proyek tim",
+    shortDescription:
+      "Aplikasi AI yang membantu tunanetra mengenali uang Rupiah: arahkan kamera HP ke uang, lalu nominalnya disebutkan dengan suara.",
     metrics: [
-      {
-        label: "Jenis Aplikasi"
-      },
-      {
-        label: "Fitur Utama",
-        value: "Analisis Arus Kas"
-      },
-      {
-        label: "Rilis"
-      }
+      { label: "Uang yang Dikenali", value: "7 Nominal" },
+      { label: "Data Latih", value: "1.200 Gambar" },
+      { label: "Model Deteksi" },
     ],
-    description: "CashEye adalah proyek tim yang berfokus pada pengelolaan keuangan pribadi yang praktis. Aplikasi ini menangani pencatatan transaksi dengan label kategori, menghitung saldo berjalan dengan pembaruan state dinamis, dan menampilkan ringkasan visual pemasukan dan pengeluaran. Saya memimpin dokumentasi proyek dan mengoordinasikan pembagian tugas antaranggota tim, sehingga setiap modul fitur selesai sesuai jadwal dan terintegrasi rapi ke dalam arsitektur single-page application.",
+    description:
+      "CashEye adalah proyek capstone tim beranggotakan enam orang di Coding Camp 2025. Tunanetra dan orang dengan gangguan penglihatan sering bergantung pada orang lain untuk membedakan uang, sehingga berisiko salah nominal dan tertipu. CashEye membaca gambar kamera di browser, mendeteksi uang dengan model YOLOv5s yang dijalankan lewat FastAPI, lalu menyebutkan nominalnya dalam bahasa Indonesia. Saya berada di bagian machine learning.",
     keyContribution: [
-      "Merancang arsitektur komponen untuk pencatatan transaksi, pengelolaan kategori, dan perhitungan saldo",
-      "Mengoordinasikan pembagian tugas tim dan memantau pencapaian penyelesaian fitur",
-      "Menyusun dokumentasi proyek, termasuk panduan pengguna dan catatan arsitektur teknis",
-      "Merilis dan mengonfigurasi aplikasi di GitHub Pages dengan routing yang tepat"
-    ]
+      "Mengerjakan bagian machine learning: model YOLOv5s yang mendeteksi tujuh nominal Rupiah, dari 1.000 sampai 100.000",
+      "Model dilatih dengan PyTorch memakai 1.200 foto milik tim, dilabeli di Label Studio dan dibagi 80/20 untuk pelatihan dan validasi",
+      "Deteksi berjalan sebagai layanan FastAPI yang mengirim nominal dan skor keyakinan ke aplikasi Laravel",
+    ],
   },
   "afenter-pcd": {
     category: "Computer Vision & Aplikasi Web",
@@ -221,5 +220,9 @@ const projectsIndonesian = {
   }
 };
 
-// proyek dengan teks dalam bahasa yang dipilih
-export const inLanguage = (project, lang) => (lang === "id" ? { ...project, ...projectsIndonesian[project.id] } : project);
+// proyek dengan teks dalam bahasa yang dipilih; metrik hanya memuat bagian yang diterjemahkan
+export const inLanguage = (project, lang) => {
+  if (lang !== "id") return project;
+  const text = projectsIndonesian[project.id];
+  return { ...project, ...text, metrics: project.metrics?.map((metric, i) => ({ ...metric, ...text?.metrics?.[i] })) };
+};

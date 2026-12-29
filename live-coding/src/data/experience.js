@@ -12,6 +12,7 @@ const experience = [
     highlights: [
       "Develop class, scoring, and certificate features for HI Institute with Yii2 and PostgreSQL",
       "Work on payment, order tracking, and security for Aqiqah Berbagi with React, Express, and MySQL",
+      "Build microsites, and maintain and update the organization's WordPress website",
       "Set up automated deployment to staging and production with GitHub Actions",
     ],
   },

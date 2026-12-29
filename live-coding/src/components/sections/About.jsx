@@ -2,8 +2,10 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Landmark, Sparkles } from "lucide-react";
 import profile from "../../data/profile";
+import { useLanguage } from "../../lib/language";
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section id="about" className="section-padding bg-bg border-t border-border">
       <div className="section-container">
@@ -16,10 +18,10 @@ export default function About() {
         >
           {/* Eyebrow & Header */}
           <p className="text-accent font-semibold text-xs tracking-wider uppercase mb-2">
-            Background & Focus
+            {t("Background & Focus")}
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-8">
-            Engineering Systems with Precision & Purpose
+            {t("Engineering Systems with Precision & Purpose")}
           </h2>
 
           {/* 2-Column Editorial Layout */}
@@ -35,22 +37,22 @@ export default function About() {
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                   className="text-sm sm:text-base text-text-secondary leading-relaxed text-justify"
                 >
-                  {paragraph}
+                  {t(paragraph)}
                 </motion.p>
               ))}
 
               <div className="pt-2 flex flex-wrap gap-4 text-xs font-medium text-text-muted">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  Full SDLC Involvement
+                  {t("Full SDLC Involvement")}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  Black-Box & UAT Methodologies
+                  {t("Black-Box & UAT Methodologies")}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  REST API & SQL Architecture
+                  {t("REST API & SQL Architecture")}
                 </span>
               </div>
             </div>
@@ -65,16 +67,16 @@ export default function About() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
-                      Academic Distinction
+                      {t("Academic Distinction")}
                     </span>
                     <h3 className="text-sm font-bold text-text mt-0.5">
                       Institut Teknologi Sumatera
                     </h3>
                     <p className="text-xs text-text-secondary mt-1">
-                      Informatics Engineering · GPA 3.56/4.00
+                      {t("Informatics Engineering · GPA 3.56/4.00")}
                     </p>
                     <p className="text-[11px] text-text-muted mt-0.5">
-                      Practicum Teaching Assistant & HMIF Staff
+                      {t("Practicum Teaching Assistant & HMIF Staff")}
                     </p>
                   </div>
                 </div>
@@ -88,16 +90,16 @@ export default function About() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
-                      Institutional Experience
+                      {t("Institutional Experience")}
                     </span>
                     <h3 className="text-sm font-bold text-text mt-0.5">
                       Dinas Kominfo Kota Bandar Lampung
                     </h3>
                     <p className="text-xs text-text-secondary mt-1 text-justify">
-                      Engineered & tested SIMAMANG & SIMAS production systems.
+                      {t("Engineered & tested SIMAMANG & SIMAS production systems.")}
                     </p>
                     <p className="text-[11px] text-text-muted mt-0.5 text-justify">
-                      Bridging developer code with municipal administrative needs.
+                      {t("Bridging developer code with municipal administrative needs.")}
                     </p>
                   </div>
                 </div>
@@ -111,16 +113,16 @@ export default function About() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
-                      Engineering Principles
+                      {t("Engineering Principles")}
                     </span>
                     <h3 className="text-sm font-bold text-text mt-0.5">
-                      Reliability Through Rigorous Testing
+                      {t("Reliability Through Rigorous Testing")}
                     </h3>
                     <p className="text-xs text-text-secondary mt-1 text-justify">
-                      Equivalence Partitioning, boundary validation, and clear documentation.
+                      {t("Equivalence Partitioning, boundary validation, and clear documentation.")}
                     </p>
                     <p className="text-[11px] text-text-muted mt-0.5 text-justify">
-                      Zero tolerance for unverified production deployments.
+                      {t("Zero tolerance for unverified production deployments.")}
                     </p>
                   </div>
                 </div>

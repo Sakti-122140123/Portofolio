@@ -54,7 +54,7 @@ src/
 | What | Where |
 |---|---|
 | Profile and links | `src/data/profile.js` |
-| Projects | `src/data/projects.js`, Indonesian text in `projectsIndonesian.js` |
+| Projects | `src/data/projects.js`, Indonesian text in `projectsIndonesian.js`, page images in `public/projects/` |
 | Experience | `src/data/experience.js` |
 | Skills | `src/data/skills.js` |
 | Certificates | `src/data/certificates.js` |
@@ -69,8 +69,7 @@ Nothing is recorded until these steps are done in the Vercel project:
 2. **Settings, Environment Variables**: add `PANTAU_PASSWORD` with a long password.
 3. Redeploy, then open `/pantau`.
 
-Visits are kept for 90 days, and the footer tells visitors about it. To know who opened a
-link, add a marker to it: `https://sakti-mujahid.vercel.app/?ref=company-name`.
+Visits are kept for 90 days. To know who opened a link, add a marker to it: `https://sakti-mujahid.vercel.app/?ref=company-name`.
 
 ## Credits
 

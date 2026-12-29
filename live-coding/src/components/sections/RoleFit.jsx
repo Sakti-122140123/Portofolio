@@ -8,6 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import profile from "../../data/profile";
+import { useLanguage } from "../../lib/language";
 
 // Mapping icon tematik untuk masing-masing kelebihan
 const strengthIcons = [
@@ -19,6 +20,7 @@ const strengthIcons = [
 ];
 
 export default function RoleFit() {
+  const { t } = useLanguage();
   const { roleFit } = profile;
 
   return (
@@ -33,14 +35,14 @@ export default function RoleFit() {
         >
           {/* HEADER SECTION */}
           <p className="text-accent font-semibold text-xs tracking-wider uppercase mb-2">
-            Core Competencies
+            {t("Core Competencies")}
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-3">
-            What I Bring to an Engineering Team
+            {t("What I Bring to an Engineering Team")}
           </h2>
 
           <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mb-10 text-justify">
-            {roleFit.intro}
+            {t(roleFit.intro)}
           </p>
 
           {/* BENTO-STYLE GRID */}
@@ -66,17 +68,17 @@ export default function RoleFit() {
                     </div>
 
                     <h3 className="text-base font-bold text-text mb-2 tracking-tight">
-                      {point.requirement}
+                      {t(point.requirement)}
                     </h3>
 
                     <p className="text-xs sm:text-sm text-text-secondary leading-relaxed text-justify">
-                      {point.experience}
+                      {t(point.experience)}
                     </p>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-[11px] text-text-muted">
                     <span className="font-mono text-accent">0{i + 1}</span>
-                    <span className="capitalize">{i < 2 ? "Primary Domain" : "Practiced Skill"}</span>
+                    <span className="capitalize">{t(i < 2 ? "Primary Domain" : "Practiced Skill")}</span>
                   </div>
                 </motion.div>
               );

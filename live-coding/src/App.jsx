@@ -2,6 +2,7 @@
 import { lazy, Suspense, useState, useEffect } from "react";
 
 // import semua bagian halaman
+import LanguageProvider from "./components/common/LanguageProvider";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
@@ -33,7 +34,7 @@ function PageReady() {
 // halaman utama — semua section berurutan dari atas ke bawah
 function MainSite() {
   return (
-    <>
+    <LanguageProvider>
       <Navbar />
       <main>
         <Hero />
@@ -47,7 +48,7 @@ function MainSite() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </LanguageProvider>
   );
 }
 

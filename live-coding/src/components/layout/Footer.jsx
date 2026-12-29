@@ -1,6 +1,5 @@
-// footer paling bawah halaman — copyright, pemberitahuan pencatatan, dan tautan sosial
+// footer paling bawah halaman — copyright dan tautan sosial
 import profile from "../../data/profile";
-import { useLanguage } from "../../lib/language";
 import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
 
 const links = [
@@ -9,14 +8,10 @@ const links = [
 ];
 
 export default function Footer() {
-  const { t } = useLanguage();
   return (
     <footer className="py-8 bg-bg border-t border-border">
       <div className="section-container flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-xs text-text-muted text-center sm:text-left">
-          <p>&copy; {new Date().getFullYear()} {profile.name}</p>
-          <p>{t("This site records visits (IP address, approximate location, device, and pages opened) for 90 days.")}</p>
-        </div>
+        <p className="text-xs text-text-muted">&copy; {new Date().getFullYear()} {profile.name}</p>
         <div className="flex items-center gap-6 shrink-0">
           {links.map((link) => (
             <a

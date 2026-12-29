@@ -1,10 +1,13 @@
 // daftar proyek — mau nambah/kurang proyek, edit di sini
+// colors: warna yang dipakai situsnya, yang pertama jadi warna halaman detail
+// gambar halaman detail: public/projects/detail/<id>-a.webp (16:9) dan <id>-b.webp (4:3), layar HP: public/projects/phone/<id>.webp
 const projects = [
   {
     id: "hi-institute",
     name: "HI Institute",
     category: "E-Learning Platform",
     image: "/projects/hi-institute.webp",
+    colors: ["#1D42A9", "#111827", "#2A6AED", "#3B82F6", "#EFF6FF"],
     shortDescription:
       "Online class platform for HI Institute, covering enrollment, learning progress, scoring, and certificates, with an admin back office to run the programs.",
     role: "Developer, team project",
@@ -27,6 +30,7 @@ const projects = [
     name: "Aqiqah Berbagi",
     category: "Online Ordering Platform",
     image: "/projects/aqiqah-berbagi.webp",
+    colors: ["#2D5346", "#2E1F0F", "#F9BB1F", "#F5F3EF", "#FCFBF8"],
     shortDescription:
       "Aqiqah ordering platform by Human Initiative. Families place an order, pay online, and follow it from their phone.",
     role: "Developer, team project",
@@ -48,15 +52,19 @@ const projects = [
     name: "Human Initiative",
     category: "Organization Website",
     image: "/projects/human-initiative.webp",
+    colors: ["#278DCD", "#36A9E0", "#F7F7F7", "#FFFFFF"],
     shortDescription:
       "Main website of Human Initiative, a humanitarian organization founded in 1999, with news, campaigns, events, and publications in three languages.",
-    role: "Developer, team project",
+    role: "Web Developer, team project",
     techStack: ["WordPress", "PHP"],
     description:
-      "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. I work on it as part of the web team.",
-    // isi kontribusi Anda di sini; bagian ini tersembunyi selama kosong
-    keyContribution: [],
-    devRelevance: "Development on a multilingual WordPress site with a custom PHP theme.",
+      "The Human Initiative website is where the organization publishes its programs, campaigns, public reports, and news in Indonesian, English, and Arabic. I am a web developer there, building microsites and maintaining and updating the WordPress site.",
+    keyContribution: [
+      "Build microsites for the organization",
+      "Maintain the WordPress website and keep it running",
+      "Update pages and features on the main website",
+    ],
+    devRelevance: "Microsites, maintenance, and updates on a multilingual WordPress site with a custom PHP theme.",
     link: "https://human-initiative.org/",
   },
   {
@@ -64,6 +72,8 @@ const projects = [
     name: "Harmony FTI ITERA",
     category: "Academic Information System",
     image: "/projects/harmony.jpg",
+    colors: ["#18181B", "#DAA520", "#FEF3C7", "#F3F4F6"],
+    accent: "#9A7209", // dipakai di tautan antarproyek karena warna utamanya hampir hitam
     shortDescription:
       "Integrated academic correspondence system for Fakultas Teknologi Industri, Institut Teknologi Sumatera — handling multi-tier document approval workflows across faculties, departments, and student bodies campus-wide.",
     role: "Quality Assurance & Developer",
@@ -88,13 +98,13 @@ const projects = [
     relevance:
       "Quality assurance and full-stack development for a production academic system serving 11,000+ campus users.",
     link: "https://harmony.fti.itera.ac.id/",
-    featured: true,
   },
   {
     id: "simamang",
     name: "SIMAMANG",
     category: "Government Information System",
     image: "/projects/simamang.png",
+    colors: ["#30328D", "#155DFC", "#9727FB", "#FF6800", "#F5F8FC"],
     shortDescription:
       "Official internship management portal for Dinas Kominfo Kota Bandar Lampung — managing public registration, document verification, intern scoring, and administrative reporting for municipal internship programs.",
     role: "Quality Assurance & Developer",
@@ -119,13 +129,13 @@ const projects = [
     relevance:
       "Quality assurance and development for a government digital transformation project at Dinas Kominfo Kota Bandar Lampung.",
     link: "https://simamang.bandarlampungkota.go.id/",
-    featured: true,
   },
   {
     id: "simas",
     name: "SIMAS",
     category: "Government Workflow & Archiving",
     image: "/projects/simas.png",
+    colors: ["#0063AF", "#1447E6", "#09B6ED", "#1E2939", "#F9FAFB"],
     shortDescription:
       "Inter-agency digital correspondence system for Dinas Kominfo Kota Bandar Lampung — supporting official document disposition, hierarchical approval chains, and institutional e-archiving across 30+ municipal government agencies (OPD).",
     role: "Quality Assurance & Developer",
@@ -150,44 +160,39 @@ const projects = [
     relevance:
       "Quality assurance for a multi-agency government digital correspondence system in production across Kota Bandar Lampung.",
     link: "https://simas.bandarlampungkota.go.id/",
-    featured: true,
   },
   {
     id: "casheye",
     name: "CashEye",
-    category: "Frontend Web Application",
+    category: "AI & Accessibility App",
     image: "/projects/casheye.png",
+    colors: ["#1E3B8B", "#38BDF8", "#56BFBA", "#7BC26C", "#F0F2F5"],
     shortDescription:
-      "Team-built personal finance tracker built with React — featuring transaction categorization, income vs expense analytics, and a responsive dashboard for real-time cashflow monitoring.",
-    role: "Developer & Documentation Lead",
-    techStack: ["React", "JavaScript", "CSS", "GitHub Pages"],
+      "AI app that helps people with visual impairments recognize Rupiah banknotes: point the phone camera at the money and it says the value out loud.",
+    role: "Machine Learning, team project",
+    techStack: ["Python", "YOLOv5", "PyTorch", "FastAPI", "Laravel", "JavaScript"],
     metrics: [
-      { label: "Application Type", value: "React SPA" },
-      { label: "Core Feature", value: "Cashflow Analytics" },
-      { label: "Deployment", value: "GitHub Pages" },
+      { label: "Banknotes Recognized", value: "7 Denominations" },
+      { label: "Training Data", value: "1,200 Images" },
+      { label: "Detection Model", value: "YOLOv5s" },
     ],
     description:
-      "CashEye is a team project focused on practical personal finance management. The app handles transaction entry with category tagging, calculates running balances with dynamic state updates, and renders visual summaries of income vs expenses. I led the project documentation effort and coordinated task distribution among team members, ensuring each feature module was delivered on schedule and integrated cleanly into the single-page application architecture.",
+      "CashEye is a capstone project by a six-person team at Coding Camp 2025. People who are blind or have low vision often depend on others to tell banknotes apart, which risks wrong amounts and fraud. CashEye reads the camera image in the browser, detects the banknote with a YOLOv5s model served through FastAPI, and speaks the value in Indonesian. I was on the machine learning side of the team.",
     keyContribution: [
-      "Designed component architecture for transaction entry, category management, and balance calculation",
-      "Coordinated team task distribution and tracked feature completion milestones",
-      "Created project documentation including user guides and technical architecture notes",
-      "Deployed and configured the application on GitHub Pages with proper routing",
+      "Worked on the machine learning side: a YOLOv5s model that detects seven Rupiah denominations, from 1,000 to 100,000",
+      "The model was trained in PyTorch on 1,200 of the team's own photos, labeled in Label Studio and split 80/20 for training and validation",
+      "Detection runs as a FastAPI service that returns the denomination and a confidence score to the Laravel app",
     ],
     devRelevance:
-      "Developed a React SPA with component-based architecture, dynamic state management for financial calculations, and deployment automation on GitHub Pages.",
-    qaRelevance:
-      "Validated transaction entry flows, balance calculation accuracy, and responsive layout across viewport sizes.",
-    relevance:
-      "Led a team project from design through deployment, managing documentation and ensuring the final product met functional requirements.",
+      "A web app that connects a browser camera, a Laravel back end, and a Python model service.",
     link: "https://wahyuapriansyah1.github.io/protofolio-casheye/",
-    featured: true,
   },
   {
     id: "afenter-pcd",
     name: "AFEnter - Smart Parking Detection",
     category: "Computer Vision & Web App",
     image: "/projects/afenter.png",
+    colors: ["#715AB7", "#B570D0", "#F6CFD3", "#CBE9D2", "#2F2D2B"],
     shortDescription:
       "Automated motorcycle parking detection system for Institut Teknologi Sumatera (ITERA) campus — analyzing slot availability across 243 images using an 11-stage digital image processing pipeline deployed on Streamlit.",
     role: "Project Manager & Developer",
@@ -213,13 +218,13 @@ const projects = [
       "Demonstrated technical leadership and end-to-end delivery of an applied computer vision project from campus dataset collection to cloud deployment.",
     link: "https://afenter.streamlit.app/",
     github: "https://github.com/Sakti-122140123/Afenter_PCD",
-    featured: true,
   },
   {
     id: "bike-sharing-dashboard",
     name: "Bike Sharing Analytics Dashboard",
     category: "Data Analytics & Dashboard",
     image: "/projects/sepeda.png",
+    colors: ["#2D223A", "#A16F8D", "#E9D4D0", "#8EBAD9", "#31333F"],
     shortDescription:
       "Interactive data analytics dashboard exploring Washington D.C. bike-sharing rental patterns across 2011–2012 — analyzing weather conditions, seasonal trends, and user behavior metrics built with Pandas, Seaborn, and Streamlit.",
     role: "Data Analyst & Developer",
@@ -245,7 +250,6 @@ const projects = [
       "Demonstrates strong data wrangling, exploratory analysis, and clear visual communication of insights through interactive web dashboards.",
     link: "https://submission-sakti-codingcamp2025.streamlit.app/",
     github: "https://github.com/Sakti-122140123/Analisis_Data_Dengan_Python",
-    featured: true,
   },
   {
     id: "kyuubi-mml",
@@ -276,7 +280,6 @@ const projects = [
     relevance:
       "Practiced structured documentation, experiment tracking, and research coordination in a team-based academic ML project.",
     link: "https://github.com/Sakti-122140123",
-    featured: true,
   },
 ];
 

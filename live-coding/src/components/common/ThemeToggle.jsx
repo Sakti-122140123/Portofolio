@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useLanguage } from "../../lib/language";
 
 export default function ThemeToggle({ className = "" }) {
+  const { t } = useLanguage();
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("theme");
@@ -48,8 +50,8 @@ export default function ThemeToggle({ className = "" }) {
       onClick={toggleTheme}
       type="button"
       className={`h-8 w-8 sm:h-8.5 sm:w-8.5 rounded-lg bg-surface hover:bg-bg border border-border hover:border-accent/40 shadow-2xs flex items-center justify-center text-text-secondary hover:text-accent transition-all cursor-pointer print-hide shrink-0 active:scale-95 group ${className}`}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
+      title={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
     >
       {theme === "dark" ? (
         <Sun

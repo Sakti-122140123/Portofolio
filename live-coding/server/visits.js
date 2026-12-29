@@ -1,7 +1,7 @@
 // Aturan pencatatan kunjungan dan masuk admin; dipakai api/track.js dan api/pantau.js.
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-export const KEEP = 90 * 24 * 60 * 60; // detik; sebutkan juga di footer kalau diubah
+export const KEEP = 90 * 24 * 60 * 60; // detik; sebutkan juga di README kalau diubah
 const SESSION = 7 * 24 * 60 * 60;
 
 export const ipOf = (request) => (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "tidak diketahui";

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, FileText } from "lucide-react";
 import { certificates } from "../../data/certificates";
 import { toViewLink } from "../../lib/certificates";
+import { useLanguage } from "../../lib/language";
 
 // warna tab untuk tiap kategori
 const categoryColors = {
@@ -21,6 +22,7 @@ const categoryColors = {
 const categories = ["Dicoding", "Teaching Assistant", "Organization", "Seminars & Workshops", "Others"];
 
 function CertificateCard({ cert, index }) {
+  const { t } = useLanguage();
   const fileUrl = toViewLink(cert.path);
   const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(cert.path);
   const isGoogleDrive = cert.path.includes("drive.google.com");
@@ -47,7 +49,7 @@ function CertificateCard({ cert, index }) {
             className="inline-flex items-center gap-1 text-xs text-accent hover:text-accent-hover transition-colors font-medium"
           >
             <ExternalLink size={11} />
-            {isImage ? "View Image" : isGoogleDrive ? "View" : "Open PDF"}
+            {t(isImage ? "View Image" : isGoogleDrive ? "View" : "Open PDF")}
           </a>
         </div>
       </div>
@@ -56,6 +58,7 @@ function CertificateCard({ cert, index }) {
 }
 
 export default function Certificates() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("Dicoding");
 
   if (!certificates || certificates.length === 0) return null;
@@ -72,14 +75,13 @@ export default function Certificates() {
           transition={{ duration: 0.5 }}
         >
           <p className="text-accent font-medium text-sm tracking-wide uppercase mb-2">
-            Certifications
+            {t("Certifications")}
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-text mb-3">
-            Certificates & Programs
+            {t("Certificates & Programs")}
           </h2>
           <p className="text-sm text-text-muted mb-8 max-w-2xl text-justify">
-            Professional certificates from Dicoding, academic assistantships,
-            organizational roles, seminars, and other programs.
+            {t("Professional certificates from Dicoding, academic assistantships, organizational roles, seminars, and other programs.")}
           </p>
 
           {/* tab kategori */}
@@ -97,7 +99,7 @@ export default function Certificates() {
                       : "bg-surface text-text-secondary border-border hover:border-accent/30"
                   }`}
                 >
-                  {cat}
+                  {t(cat)}
                   <span className="ml-1.5 opacity-70">({count})</span>
                 </button>
               );

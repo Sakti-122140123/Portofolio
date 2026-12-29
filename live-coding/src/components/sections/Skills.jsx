@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Code2, ShieldCheck, Wrench } from "lucide-react";
 import { skills } from "../../data/skills";
+import { useLanguage } from "../../lib/language";
 
 const iconMap = {
   Code2,
@@ -9,6 +10,7 @@ const iconMap = {
 };
 
 export default function Skills() {
+  const { t } = useLanguage();
   return (
     <section id="skills" className="section-padding bg-bg border-t border-border">
       <div className="section-container">
@@ -21,14 +23,13 @@ export default function Skills() {
         >
           {/* Section Header */}
           <p className="text-accent font-semibold text-xs tracking-wider uppercase mb-2">
-            Technical Stack & Toolkit
+            {t("Technical Stack & Toolkit")}
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-3">
-            Core Competencies & Technologies
+            {t("Core Competencies & Technologies")}
           </h2>
           <p className="text-sm sm:text-base text-text-secondary max-w-2xl leading-relaxed mb-10 text-justify">
-            Disciplines, frameworks, and tooling practiced across production systems,
-            academic instruction, and structured testing lifecycles.
+            {t("Disciplines, frameworks, and tooling practiced across production systems, academic instruction, and structured testing lifecycles.")}
           </p>
 
           {/* Skill Categories (3-column layout) */}
@@ -53,10 +54,10 @@ export default function Skills() {
                         </div>
                         <div>
                           <h3 className="text-base font-bold text-text">
-                            {group.category}
+                            {t(group.category)}
                           </h3>
                           <span className="text-[11px] text-text-muted">
-                            {group.items.length} key competencies
+                            {group.items.length} {t("key competencies")}
                           </span>
                         </div>
                       </div>
@@ -69,14 +70,14 @@ export default function Skills() {
                           key={skill}
                           className="px-3 py-1.5 text-xs font-medium text-text-secondary bg-bg rounded-lg border border-border hover:border-accent/30 transition-colors"
                         >
-                          {skill}
+                          {t(skill)}
                         </span>
                       ))}
                     </div>
                   </div>
 
                   <div className="mt-6 pt-3 border-t border-border/50 text-[10px] font-mono text-accent">
-                    Category // 0{i + 1}
+                    {t("Category")} {"//"} 0{i + 1}
                   </div>
                 </motion.div>
               );

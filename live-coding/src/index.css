@@ -225,6 +225,17 @@ p {
     justify-content: space-between !important;
   }
 
+  /* PDF selalu terang, juga saat diekspor dari mode gelap */
+  .deck-slide {
+    --color-border: #E2E8F0;
+    --color-border-light: #EEF2F7;
+  }
+
+  /* isi dirancang untuk layar; di A4 diperbesar supaya terbaca dan memenuhi halaman */
+  .deck-slide > * {
+    zoom: 1.3;
+  }
+
   .deck-slide:last-child {
     page-break-after: avoid !important;
     break-after: avoid !important;

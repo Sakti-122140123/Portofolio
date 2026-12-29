@@ -50,29 +50,36 @@
       #loader { display: none; }
       .is-loading { overflow: hidden; }
       .is-loading #loader, #loader.is-leaving {
-        position: fixed; inset: 0; z-index: 100; display: grid; align-content: end; padding: clamp(1.25rem, 5vw, 4rem);
-        background: #2563EB; font: 700 clamp(3.5rem, 17vw, 15rem)/0.88 Inter, system-ui, sans-serif; letter-spacing: -0.045em;
-        animation: loader-give-up 0s 10s forwards;
+        position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1.25rem;
+        background: #FAFAFA; color: #1A1A2E; font: 700 clamp(2.5rem, 6vw, 4rem)/1 Inter, system-ui, sans-serif;
+        font-variant-numeric: tabular-nums; letter-spacing: -0.03em; animation: loader-give-up 0s 10s forwards;
       }
-      #loader.is-leaving { clip-path: inset(0 0 100% 0); transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.2, 1); }
-      #loader span {
-        display: block; width: fit-content; padding: 0 0.06em 0.2em 0; margin-bottom: -0.2em; color: transparent;
-        background: linear-gradient(90deg, #FFFFFF 50%, rgb(255 255 255 / 0.2) 50%) 100% 0 / 200% 100%;
-        -webkit-background-clip: text; background-clip: text; animation: loader-fill 0.75s cubic-bezier(0.6, 0, 0.2, 1) both;
-      }
-      #loader span:nth-child(2) { animation-delay: 0.3s; }
-      #loader span:nth-child(3) { animation-delay: 0.6s; }
-      @keyframes loader-fill { to { background-position: 0 0; } }
+      .dark #loader { background: #0B0F19; color: #F8FAFC; }
+      #loader.is-leaving { opacity: 0; transition: opacity 0.4s; }
+      #loader i { width: 12rem; height: 3px; background: rgb(128 128 128 / 0.25); }
+      #loader i::after { content: ""; display: block; height: 100%; background: #2563EB; transform: scaleX(var(--done, 0)); transform-origin: left; }
       /* kalau JavaScript gagal dimuat, layar pembuka tetap menyingkir */
       @keyframes loader-give-up { to { visibility: hidden; } }
-      @media (prefers-reduced-motion: reduce) {
-        #loader span { animation: none; background-position: 0 0; }
-        #loader.is-leaving { transition: none; }
-      }
     </style>
   </head>
   <body>
-    <div id="loader" aria-hidden="true"><span>Sakti</span><span>Mujahid</span><span>Imani</span></div>
+    <div id="loader" aria-hidden="true"><span>0%</span><i></i></div>
+    <script>
+      // naik sampai 90% selama memuat; src/lib/loader.js menandai halaman siap, lalu lanjut ke 100%
+      (function () {
+        var loader = document.getElementById('loader'), done = 0, last = performance.now();
+        if (!document.documentElement.classList.contains('is-loading')) return;
+        requestAnimationFrame(function step(now) {
+          var passed = Math.min(Math.max(now - last, 0), 50);
+          last = now;
+          done = loader.dataset.ready ? Math.min(done + passed * 0.2, 100) : done + (90 - done) * passed / 450;
+          loader.firstChild.textContent = Math.floor(done) + '%';
+          loader.style.setProperty('--done', done / 100);
+          if (done < 100) requestAnimationFrame(step);
+          else loader.dispatchEvent(new Event('full'));
+        });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
