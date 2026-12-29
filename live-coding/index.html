@@ -37,8 +37,42 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Layar pembuka: sekali per kunjungan; tidak untuk deck (dicetak jadi PDF) dan /pantau -->
+    <script>
+      try {
+        if (!/^\/(deck|pantau)/.test(location.pathname) && !sessionStorage.getItem('loaded')) {
+          sessionStorage.setItem('loaded', '1');
+          document.documentElement.classList.add('is-loading');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      #loader { display: none; }
+      .is-loading { overflow: hidden; }
+      .is-loading #loader, #loader.is-leaving {
+        position: fixed; inset: 0; z-index: 100; display: grid; align-content: end; padding: clamp(1.25rem, 5vw, 4rem);
+        background: #2563EB; font: 700 clamp(3.5rem, 17vw, 15rem)/0.88 Inter, system-ui, sans-serif; letter-spacing: -0.045em;
+        animation: loader-give-up 0s 10s forwards;
+      }
+      #loader.is-leaving { clip-path: inset(0 0 100% 0); transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.2, 1); }
+      #loader span {
+        display: block; width: fit-content; padding: 0 0.06em 0.2em 0; margin-bottom: -0.2em; color: transparent;
+        background: linear-gradient(90deg, #FFFFFF 50%, rgb(255 255 255 / 0.2) 50%) 100% 0 / 200% 100%;
+        -webkit-background-clip: text; background-clip: text; animation: loader-fill 0.75s cubic-bezier(0.6, 0, 0.2, 1) both;
+      }
+      #loader span:nth-child(2) { animation-delay: 0.3s; }
+      #loader span:nth-child(3) { animation-delay: 0.6s; }
+      @keyframes loader-fill { to { background-position: 0 0; } }
+      /* kalau JavaScript gagal dimuat, layar pembuka tetap menyingkir */
+      @keyframes loader-give-up { to { visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        #loader span { animation: none; background-position: 0 0; }
+        #loader.is-leaving { transition: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="loader" aria-hidden="true"><span>Sakti</span><span>Mujahid</span><span>Imani</span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

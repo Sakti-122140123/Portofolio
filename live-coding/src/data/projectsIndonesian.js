@@ -221,4 +221,5 @@ const projectsIndonesian = {
   }
 };
 
-export default projectsIndonesian;
+// proyek dengan teks dalam bahasa yang dipilih
+export const inLanguage = (project, lang) => (lang === "id" ? { ...project, ...projectsIndonesian[project.id] } : project);

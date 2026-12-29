@@ -3,7 +3,8 @@ import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
 import ThemeToggle from "../common/ThemeToggle";
 import profile from "../../data/profile";
 import projects from "../../data/projects";
-import { skills, certificates } from "../../data/skills";
+import { skills } from "../../data/skills";
+import { certificates } from "../../data/certificates";
 import experience from "../../data/experience";
 import deckData from "../../data/deckWebdevData";
 

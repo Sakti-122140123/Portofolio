@@ -1,17 +1,21 @@
-// HP 3D (three.js) yang menggulir situs-situs yang saya kerjakan. Diam: mengayun pelan dan berputar
-// penuh tiap 5 detik. Bisa diputar sendiri dengan seretan atau tombol panah.
+// HP 3D (three.js) yang menggulir situs-situs yang saya kerjakan. Setiap ganti proyek badannya
+// berputar sambil memuntir: ujung bawah berangkat dulu, ujung atas menyusul seperti pegas.
+// Bisa diputar sendiri dengan seretan atau tombol panah.
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
-import { useLanguage } from "./language";
-import { createPhoneScreen } from "./phoneScreen";
-import projects from "../../data/projects";
+import { useLanguage } from "../../../lib/language";
+import projects from "../../../data/projects";
 
 // tangkapan panjangnya ada di public/projects/phone/<id>.webp
 const ON_SCREEN = ["hi-institute", "aqiqah-berbagi", "human-initiative", "harmony", "simamang", "simas", "casheye"];
 const START = { x: 6, y: -24 };
 const TILT = 14;
-const EVERY = 5000;
-const clampTilt = (value) => Math.min(Math.max(value, -50), 50);
+const REST = 1500; // jeda setelah disentuh sebelum HP boleh berputar sendiri lagi
+const STIFFNESS = 34; // pegas ujung atas: makin kecil makin lentur
+const DAMPING = 7;
+const MAX_BEND = 150; // selisih sudut ujung atas dan bawah
+const clamp = (value, limit) => Math.min(Math.max(value, -limit), limit);
+const clampTilt = (value) => clamp(value, 50);
 
 export default function PhoneModel() {
   const { t } = useLanguage();
@@ -19,56 +23,90 @@ export default function PhoneModel() {
   const phoneRef = useRef(null);
   const canvasRef = useRef(null);
   const held = useRef(false);
-  const lastTouch = useRef(0);
+  const lastTouch = useRef(-REST);
   const [ready, setReady] = useState(false);
   const [shownId, setShownId] = useState(ON_SCREEN[0]);
   const shown = projects.find((project) => project.id === shownId);
   const rotateX = useMotionValue(START.x);
-  const rotateY = useMotionValue(START.y);
+  const rotateY = useMotionValue(START.y); // ujung bawah; ujung atas menyusul di tick
 
   useEffect(() => {
     const stage = phoneRef.current;
     let view;
     let cancelled = false;
     let frame = 0;
+    let last = 0;
     let visible = false;
-    let lastSpin = performance.now();
+    let top = START.y;
+    let speed = 0;
+    let swapAt = null; // sudut saat layar membelakangi pengunjung: di situ proyek diganti
+
+    const spin = () => {
+      const target = START.y + 360 * (Math.round((rotateY.get() - START.y) / 360) + 1);
+      swapAt = target - 180;
+      animate(rotateY, target, { duration: 1.5, ease: [0.5, 0, 0.2, 1] });
+      animate(rotateX, START.x, { duration: 1.5 });
+    };
+    const swap = () => {
+      swapAt = null;
+      setShownId(view.screen.next());
+    };
 
     const tick = (now) => {
-      if (!still && !held.current && now - Math.max(lastSpin, lastTouch.current) > EVERY) {
-        lastSpin = now;
-        // putaran penuh berikutnya yang berakhir di posisi awal
-        const target = START.y + 360 * (Math.round((rotateY.get() - START.y) / 360) + 1);
-        animate(rotateY, target, { duration: 1.3, ease: [0.65, 0, 0.35, 1] });
-        animate(rotateX, START.x, { duration: 1.3 });
+      // jeda panjang (tab tidak aktif, HP di luar layar) tidak melompatkan gerak
+      const elapsed = Math.min(now - last, 50);
+      last = now;
+      const bottom = rotateY.get();
+      if (still) top = bottom;
+      else {
+        const step = elapsed / 2000;
+        for (let i = 0; i < 2; i++) {
+          speed += ((bottom - top) * STIFFNESS - speed * DAMPING) * step;
+          top += speed * step;
+        }
+        top = bottom + clamp(top - bottom, MAX_BEND);
+        if (swapAt !== null) {
+          if (held.current || (top + bottom) / 2 >= swapAt) swap();
+        } else if (view.screen.advance(elapsed) && !held.current && now - lastTouch.current > REST) spin();
       }
       const sway = still ? 0 : Math.sin(now / 1100);
-      view.render(now, rotateX.get() + sway * 2, rotateY.get() + sway * 7, TILT + sway * 1.5);
+      view.render({
+        x: rotateX.get() + sway * 2,
+        top: top + sway * 7,
+        bottom: bottom + sway * 7,
+        z: TILT + sway * 1.5,
+      });
       frame = requestAnimationFrame(tick);
     };
     const run = () => {
       cancelAnimationFrame(frame);
       if (view && visible) frame = requestAnimationFrame(tick);
     };
-    // three.js baru dimuat saat bagian ini hampir terlihat, dan berhenti saat tidak terlihat
+    const load = () =>
+      import("./phoneScene")
+        .then(({ createPhoneScene }) => createPhoneScene(canvasRef.current, ON_SCREEN))
+        .then((scene) => {
+          if (cancelled) return scene.dispose();
+          view = scene;
+          view.resize(stage.clientWidth, stage.clientHeight);
+          view.render({ x: START.x, top, bottom: top, z: TILT });
+          setReady(true);
+          run();
+        })
+        .catch(() => {}); // tanpa WebGL: gambar diam tetap tampil
+
+    // dimuat jauh sebelum terlihat supaya sudah siap saat pengunjung sampai
+    const approach = new IntersectionObserver((entries) => {
+      if (!entries.at(-1).isIntersecting) return;
+      approach.disconnect();
+      load();
+    }, { rootMargin: "3000px" });
+    approach.observe(stage);
+    // digambar hanya saat terlihat
     const visibility = new IntersectionObserver((entries) => {
       visible = entries.at(-1).isIntersecting;
-      if (visible && view === undefined) {
-        view = null;
-        Promise.all([import("./phoneScene"), createPhoneScreen(ON_SCREEN, { still, onChange: setShownId })])
-          .then(([{ createPhoneScene }, screen]) => createPhoneScene(canvasRef.current, screen))
-          .then((scene) => {
-            if (cancelled) return scene.dispose();
-            view = scene;
-            view.resize(stage.clientWidth, stage.clientHeight);
-            lastSpin = performance.now();
-            setReady(true);
-            run();
-          })
-          .catch(() => {}); // tanpa WebGL: gambar diam tetap tampil
-      }
       run();
-    }, { rootMargin: "300px" });
+    });
     visibility.observe(stage);
     const size = new ResizeObserver(() => view?.resize(stage.clientWidth, stage.clientHeight));
     size.observe(stage);
@@ -76,6 +114,7 @@ export default function PhoneModel() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
+      approach.disconnect();
       visibility.disconnect();
       size.disconnect();
       view?.dispose();
@@ -94,7 +133,7 @@ export default function PhoneModel() {
     announce(y);
   };
 
-  // begitu disentuh, HP berhenti berputar sendiri; jeda 5 detik dihitung sejak dilepas
+  // begitu disentuh, HP berhenti berputar sendiri sampai dilepas
   const onPointerDown = () => {
     held.current = true;
     rotateX.stop();

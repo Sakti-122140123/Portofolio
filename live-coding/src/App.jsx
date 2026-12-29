@@ -17,9 +17,18 @@ import DeckWebdev from "./components/deck/DeckWebdev";
 import DeckQa from "./components/deck/DeckQa";
 import DeckJp from "./components/deck/DeckJp";
 
-// dimuat hanya saat /interactive atau /projects/<id> dibuka
+import { hideLoader } from "./lib/loader";
+
+// dimuat hanya saat halamannya dibuka
 const Interactive = lazy(() => import("./components/interactive/Interactive"));
 const ProjectDetail = lazy(() => import("./components/interactive/ProjectDetail"));
+const Pantau = lazy(() => import("./components/pantau/Pantau"));
+
+// ikut tampil bersama halamannya, jadi layar pembuka baru dilepas setelah halaman benar-benar siap
+function PageReady() {
+  useEffect(() => { hideLoader(); }, []);
+  return null;
+}
 
 // halaman utama — semua section berurutan dari atas ke bawah
 function MainSite() {
@@ -72,19 +81,28 @@ function App() {
       return <DeckJp />;
     }
     if (route === "/interactive") {
-      return <Suspense fallback={null}><Interactive /></Suspense>;
+      return <Interactive />;
+    }
+
+    if (route === "/pantau") {
+      return <Pantau />;
     }
 
     const projectId = route.match(/^\/projects\/([^/]+)\/?$/)?.[1];
     if (projectId) {
-      return <Suspense fallback={null}><ProjectDetail id={projectId} /></Suspense>;
+      return <ProjectDetail id={projectId} />;
     }
 
     // selain itu, tampilkan halaman utama
     return <MainSite />;
   };
 
-  return renderContent();
+  return (
+    <Suspense fallback={null}>
+      {renderContent()}
+      <PageReady />
+    </Suspense>
+  );
 }
 
 export default App;

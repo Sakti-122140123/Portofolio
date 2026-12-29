@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, FileText } from "lucide-react";
-import { certificates } from "../../data/skills";
+import { certificates } from "../../data/certificates";
+import { toViewLink } from "../../lib/certificates";
 
 // warna tab untuk tiap kategori
 const categoryColors = {
@@ -19,25 +20,8 @@ const categoryColors = {
 
 const categories = ["Dicoding", "Teaching Assistant", "Organization", "Seminars & Workshops", "Others"];
 
-// encode biar file dengan spasi tetap bisa diakses
-function encodePath(path) {
-  // Google Drive links - convert to view mode
-  if (path.includes("drive.google.com")) {
-    const fileId = path.match(/id=([^&]+)/)?.[1];
-    if (fileId) {
-      return `https://drive.google.com/file/d/${fileId}/view`;
-    }
-  }
-  // Local files - encode path
-  return path
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/")
-    .replace(/%2F/g, "/");
-}
-
 function CertificateCard({ cert, index }) {
-  const fileUrl = encodePath(cert.path);
+  const fileUrl = toViewLink(cert.path);
   const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(cert.path);
   const isGoogleDrive = cert.path.includes("drive.google.com");
 

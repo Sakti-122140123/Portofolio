@@ -17,11 +17,12 @@ import {
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
+import { LinkedinIcon } from "../icons/SocialIcons";
 import ThemeToggle from "../common/ThemeToggle";
+import { ContactCards, SlideHeader } from "./DeckParts";
 import profile from "../../data/profile";
 import projects from "../../data/projects";
-import { certificates } from "../../data/skills";
+import { certificates } from "../../data/certificates";
 import experience from "../../data/experience";
 import deckData from "../../data/deckQaData";
 
@@ -31,27 +32,6 @@ function Slide({ children, className = "" }) {
       className={`deck-slide bg-surface px-6 py-5 sm:px-10 sm:py-7 lg:px-12 lg:py-6.5 print:px-0 print:py-0 flex flex-col justify-between ${className}`}
     >
       {children}
-    </div>
-  );
-}
-
-function SlideHeader({ label, title, subtitle }) {
-  return (
-    <div className="mb-2 sm:mb-3 print:mb-2 shrink-0">
-      <div className="flex items-center gap-2 mb-1 print:mb-0.5">
-        <span className="h-2 w-2 rounded-full bg-accent inline-block" />
-        <p className="text-accent text-[11px] sm:text-xs font-bold uppercase tracking-widest print:text-[9.5px]">
-          {label}
-        </p>
-      </div>
-      <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-text leading-tight print:text-[21px]">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="text-xs sm:text-sm text-text-muted mt-1 print:text-[10px] print:mt-0.5 max-w-3xl">
-          {subtitle}
-        </p>
-      )}
     </div>
   );
 }
@@ -675,20 +655,22 @@ export default function DeckQa() {
           <div className="flex-1 flex flex-col justify-center my-auto">
             {/* 2 Big Cards Grid Filling Canvas */}
             <div className="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-4 sm:gap-5 print:gap-3">
-              {/* Kartu SIMAMANG */}
-              {(() => {
-                const project = projects.find((p) => p.id === "simamang");
-                const angle = deckData.projectAngles.simamang;
+              {[
+                { id: "simamang", label: "Public & Administrative Service", system: "Internship Management System" },
+                { id: "simas", label: "Regional Inter-Agency Workflow", system: "Administrative & Correspondence System" },
+              ].map(({ id, label, system }) => {
+                const project = projects.find((p) => p.id === id);
+                const angle = deckData.projectAngles[id];
                 return (
-                  <div className="p-4 sm:p-5 bg-bg rounded-xl border border-border flex flex-col justify-between print:p-3.5">
+                  <div key={id} className="p-4 sm:p-5 bg-bg rounded-xl border border-border flex flex-col justify-between print:p-3.5">
                     <div>
                       <div className="flex items-start justify-between mb-2">
                         <div>
                           <span className="text-[10.5px] font-bold text-accent uppercase tracking-wider print:text-[9px]">
-                            Public & Administrative Service
+                            {label}
                           </span>
                           <h3 className="text-base sm:text-lg font-bold text-text print:text-sm">
-                            {project.name} — Internship Management System
+                            {project.name} — {system}
                           </h3>
                         </div>
                         {project.link && (
@@ -744,78 +726,7 @@ export default function DeckQa() {
                     </div>
                   </div>
                 );
-              })()}
-
-              {/* Kartu SIMAS */}
-              {(() => {
-                const project = projects.find((p) => p.id === "simas");
-                const angle = deckData.projectAngles.simas;
-                return (
-                  <div className="p-4 sm:p-5 bg-bg rounded-xl border border-border flex flex-col justify-between print:p-3.5">
-                    <div>
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <span className="text-[10.5px] font-bold text-accent uppercase tracking-wider print:text-[9px]">
-                            Regional Inter-Agency Workflow
-                          </span>
-                          <h3 className="text-base sm:text-lg font-bold text-text print:text-sm">
-                            {project.name} — Administrative & Correspondence System
-                          </h3>
-                        </div>
-                        {project.link && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-text-muted hover:text-accent shrink-0 p-1 rounded-md bg-surface border border-border"
-                          >
-                            <ExternalLink size={13} />
-                          </a>
-                        )}
-                      </div>
-
-                      <div className="inline-block px-2.5 py-1 rounded bg-accent-lighter text-accent font-semibold text-xs mb-3 print:text-[9.5px] print:mb-2">
-                        {angle.highlight}
-                      </div>
-
-                      <p className="text-xs text-text-secondary leading-relaxed mb-3.5 text-justify print:text-[10px] print:leading-relaxed">
-                        {angle.summary}
-                      </p>
-
-                      <p className="text-[11px] font-bold text-text uppercase tracking-wider mb-1.5 print:text-[9px]">
-                        Key QA Activities:
-                      </p>
-                      <ul className="space-y-1.5 print:space-y-1 mb-4">
-                        {angle.keyPoints.map((point, i) => (
-                          <li
-                            key={i}
-                            className="text-xs text-text-secondary flex items-start gap-2 print:text-[9.5px] print:leading-tight"
-                          >
-                            <CheckCircle2 size={13} className="text-accent mt-0.5 shrink-0" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-2.5 border-t border-border-light flex flex-wrap items-center justify-between gap-1">
-                      <span className="text-[10px] text-text-muted uppercase font-semibold print:text-[8px]">
-                        Stack:
-                      </span>
-                      <div className="flex flex-wrap gap-1">
-                        {project.techStack.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 text-[10px] font-medium text-accent bg-accent-lighter rounded print:text-[8px]"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })()}
+              })}
             </div>
           </div>
 
@@ -923,57 +834,7 @@ export default function DeckQa() {
             </p>
 
             {/* 4 Contact Grid Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-3 print:gap-2.5 mb-5 print:mb-3.5 text-left">
-              <a
-                href={`mailto:${profile.links.email}`}
-                className="p-3 bg-bg rounded-xl border border-border hover:border-accent transition-colors block print:p-2.5"
-              >
-                <div className="w-7 h-7 rounded-lg bg-accent-lighter flex items-center justify-center mb-1.5">
-                  <Mail size={14} className="text-accent" />
-                </div>
-                <p className="text-[10px] text-text-muted uppercase font-medium">Email</p>
-                <p className="text-xs font-bold text-text truncate mt-0.5">{profile.links.email}</p>
-              </a>
-
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-bg rounded-xl border border-border hover:border-accent transition-colors block print:p-2.5"
-              >
-                <div className="w-7 h-7 rounded-lg bg-accent-lighter flex items-center justify-center mb-1.5">
-                  <LinkedinIcon size={14} className="text-accent" />
-                </div>
-                <p className="text-[10px] text-text-muted uppercase font-medium">LinkedIn</p>
-                <p className="text-xs font-bold text-text truncate mt-0.5">/in/saktimujahid</p>
-              </a>
-
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-bg rounded-xl border border-border hover:border-accent transition-colors block print:p-2.5"
-              >
-                <div className="w-7 h-7 rounded-lg bg-accent-lighter flex items-center justify-center mb-1.5">
-                  <GithubIcon size={14} className="text-accent" />
-                </div>
-                <p className="text-[10px] text-text-muted uppercase font-medium">GitHub</p>
-                <p className="text-xs font-bold text-text truncate mt-0.5">Sakti-122140123</p>
-              </a>
-
-              <a
-                href={profile.links.portfolio}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-bg rounded-xl border border-border hover:border-accent transition-colors block print:p-2.5"
-              >
-                <div className="w-7 h-7 rounded-lg bg-accent-lighter flex items-center justify-center mb-1.5">
-                  <ExternalLink size={14} className="text-accent" />
-                </div>
-                <p className="text-[10px] text-text-muted uppercase font-medium">Portfolio</p>
-                <p className="text-xs font-bold text-text truncate mt-0.5">sakti-mujahid.vercel.app</p>
-              </a>
-            </div>
+            <ContactCards />
 
             {/* Recruiter Summary Pill */}
             <div className="p-3 bg-bg rounded-xl border border-border text-xs text-text-secondary max-w-2xl mx-auto print:p-2.5 print:text-[10px] leading-relaxed">

@@ -49,33 +49,58 @@
   .filters button:hover { color: var(--theme-text); }
   .filters button[aria-pressed="true"] { color: var(--theme-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--theme-accent); }
   .filters span { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--theme-muted); }
-  .contact { border-top: 1px solid var(--theme-line); }
-  .contact .section { padding-block: clamp(3.5rem, 6vw, 5rem); }
-  .contact p { margin-top: 1rem; max-width: 60ch; color: var(--theme-muted); }
-  .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.75rem; }
+  .cover-lead, .project-body > section > p:first-of-type, .project-work li, .contact-intro p { text-align: justify; hyphens: auto; }
+
+  .contact { position: relative; overflow: hidden; background: var(--theme-cover); }
+  .contact-inner { position: relative; display: grid; align-content: space-between; min-height: min(56rem, 100svh, 72vw); padding-top: clamp(3rem, 6vw, 5rem); }
+  .contact-name { width: fit-content; font-size: clamp(5rem, min(15.1vw, 24svh), 14rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.045em; }
+  .contact-name span { display: block; width: fit-content; }
+  .contact-photo { position: absolute; right: 0; bottom: 0; width: min(48vw, 77svh, 43rem); }
+  .portraits { display: grid; touch-action: pan-y; user-select: none; }
+  /* foto lama dan baru berbagi satu garis sapuan, jadi wajah tidak pernah menumpuk */
+  .portraits img { grid-area: 1 / 1; width: 100%; height: auto; clip-path: inset(0 0 0 100%); transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .portraits img[data-place="before"] { clip-path: inset(0 100% 0 0); }
+  .portraits img[data-place="active"] { clip-path: inset(0); }
+  .contact-intro { position: relative; max-width: min(35rem, 44vw); padding-block: 1.5rem clamp(2rem, 4vw, 3.5rem); }
+  .contact-intro h2 { font-size: clamp(1.75rem, 2.6vw, 2.5rem); }
+  .contact-intro p { margin-top: 0.75rem; }
+  .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
   .contact-actions .link { padding-block: 0.6rem; overflow-wrap: anywhere; }
+  .button.is-plain { background: var(--theme-text); color: var(--theme-bg); }
+  .button.is-plain:hover { background: var(--theme-accent); color: var(--theme-bg); }
+
+  .inspired { padding-block: 2rem; border-top: 1px solid var(--theme-line); color: var(--theme-muted); font-size: 0.9375rem; }
+  .inspired .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; }
+  .inspired h2 { color: var(--theme-text); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0; line-height: 1.6; }
+  .inspired ul { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+  .inspired a { display: inline-block; padding-block: 0.5rem; text-decoration: underline; }
+  .inspired a:hover { color: var(--theme-accent); }
+
   .deck-toolbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; padding-inline: var(--gutter); background: var(--theme-bg); border-bottom: 1px solid var(--theme-line); font: 500 1rem/1.2 var(--font-sans); }
   .deck-home { display: inline-flex; align-items: center; gap: 0.4rem; padding-block: 0.7rem; font-weight: 700; }
   .deck-toolbar-actions { display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 1.5rem); }
   .deck-toolbar-actions a { padding-block: 0.7rem; }
   .deck-toolbar a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   .deck-toolbar .button { min-height: 2.75rem; padding-inline: 1rem; font-size: 1rem; }
-  .notes-stage { position: relative; overflow: hidden; min-height: min(calc(100svh - 4rem), 52rem); background: var(--theme-cover); }
+  .notes-stage { position: relative; overflow: hidden; min-height: clamp(50rem, 100svh, 62rem); background: var(--theme-cover); }
   .notes-intro { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
   .notes-intro h1 { max-width: 15ch; font-size: clamp(2.75rem, 7vw, 6.5rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
+  .notes-intro h1:lang(id) { max-width: 21ch; }
+  .notes-intro .button { position: relative; z-index: 2; }
   .notes-intro p { max-width: 40rem; margin-block: 1.25rem 1.5rem; }
   .notes { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0 var(--gutter) 2.5rem; }
   .note {
-    display: flex; align-items: flex-end; width: clamp(7.5rem, 11.5vw, 10rem); aspect-ratio: 1; padding: 0.8rem;
+    width: max-content; padding: 0.55rem 0.85rem; white-space: nowrap;
     background: var(--theme-surface); color: var(--theme-text); border: 1px solid var(--theme-line);
-    font-size: clamp(0.875rem, 1.25vw, 1.0625rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere;
+    font-size: clamp(0.875rem, 1.25vw, 1.0625rem); font-weight: 700; line-height: 1.2;
   }
   .note:nth-child(3n + 1) { background: var(--theme-button); color: var(--theme-on-button); border-color: transparent; }
   .note:nth-child(3n + 2) { background: var(--theme-text); color: var(--theme-bg); border-color: transparent; }
   .notes[data-waiting="true"] { visibility: hidden; }
   .is-live .note { position: absolute; top: 0; left: 0; cursor: grab; touch-action: none; user-select: none; will-change: transform; }
   .is-live .note.is-held { cursor: grabbing; z-index: 1; }
-  .is-live .notes { padding: 0; }
+  /* ruang tumpukan di bawah teks pembuka; makin sempit layarnya makin tinggi tumpukannya */
+  .is-live .notes, .notes[data-waiting="true"] { height: max(24rem, 50rem - 40vw); padding: 0; }
 
   .showcase-list { display: grid; gap: clamp(4rem, 8vw, 7rem); margin-top: clamp(3rem, 6vw, 5rem); }
   .showcase-card { position: relative; display: block; width: 84%; height: clamp(19rem, 38vw, 32rem); color: #FFFFFF; }
@@ -131,9 +156,9 @@
   .phone-stage { position: relative; height: clamp(32rem, 56vw, 46rem); cursor: grab; touch-action: pan-y; user-select: none; }
   .phone-stage:focus-visible { outline-offset: -4px; }
   .phone-stage:active { cursor: grabbing; }
-  .phone-stage canvas, .phone-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  .phone-stage canvas, .phone-stage[data-ready="true"] img { visibility: hidden; }
-  .phone-stage[data-ready="true"] canvas { visibility: visible; }
+  .phone-stage canvas, .phone-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s; }
+  .phone-stage canvas, .phone-stage[data-ready="true"] img { opacity: 0; }
+  .phone-stage[data-ready="true"] canvas { opacity: 1; }
 
   .cert-section { overflow: hidden; }
   .cert-stage { --card: clamp(17.5rem, 36vw, 32rem); --radius: calc(var(--card) * 8); position: relative; height: calc(var(--card) * 0.72 + 5rem); margin-top: 1.5rem; cursor: grab; touch-action: pan-y; user-select: none; }
@@ -145,14 +170,20 @@
   .cert-card img { width: 100%; height: 100%; object-fit: contain; }
   .cert-card strong { padding: 1.5rem; font-size: 1.25rem; font-weight: 900; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
   .cert-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .cert-controls p { flex: 0 1 34rem; min-height: 3.5rem; color: var(--theme-muted); text-align: center; }
+  .cert-caption { display: grid; flex: 0 1 34rem; text-align: center; }
+  .cert-caption > * { grid-area: 1 / 1; }
+  .cert-spacer { visibility: hidden; }
+  .cert-caption p { color: var(--theme-muted); }
   .cert-controls strong { display: block; color: var(--theme-text); }
-  .cert-controls button:disabled { opacity: 0.35; cursor: default; }
 
   @media (max-width: 47.99rem) {
-    /* ruang ekstra supaya tumpukan catatan tidak menutupi judul */
-    .notes-stage { min-height: 58rem; }
-    .note { width: 6.5rem; padding: 0.7rem; font-size: 0.8125rem; }
+    .is-live .notes, .notes[data-waiting="true"] { height: 43rem; }
+    .note { padding: 0.5rem 0.7rem; font-size: 0.8125rem; }
+    .note:nth-child(n + 25) { display: none; }
+    .contact-inner { min-height: 0; }
+    .contact-name { font-size: 20.5vw; }
+    .contact-photo { position: relative; width: 78%; margin: 0.25rem calc(var(--gutter) * -1) 0 auto; }
+    .contact-intro { max-width: none; margin-inline: calc(var(--gutter) * -1); padding: 1.75rem var(--gutter) 2.5rem; background: var(--theme-bg); }
     .showcase-card { width: 96%; height: 24rem; }
     .phone-layout { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; }
     .phone-stage { height: 34rem; }

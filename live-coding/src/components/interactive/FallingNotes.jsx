@@ -2,10 +2,15 @@
 // Tanpa animasi (reduced motion) catatan tetap tampil sebagai daftar biasa.
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { useLanguage } from "./language";
+import { useLanguage } from "../../lib/language";
 import { skills } from "../../data/skills";
+import projects from "../../data/projects";
+import { loaderGone } from "../../lib/loader";
 
-const notes = skills.flatMap((group) => group.items.slice(0, 3));
+// semua keahlian, ditambah teknologi dari proyek yang belum tersebut di dalamnya
+const listed = skills.flatMap((group) => group.items);
+const used = [...new Set(projects.flatMap((project) => project.techStack))];
+const notes = [...listed, ...used.filter((tech) => !listed.some((item) => item.toLowerCase().includes(tech.toLowerCase())))];
 const WALL = 400;
 const STEP = 1000 / 60;
 
@@ -15,7 +20,7 @@ function startPhysics(Matter, stage) {
   stage.classList.add("is-live");
   const width = stage.clientWidth;
   const height = stage.clientHeight;
-  const engine = Engine.create({ enableSleeping: true });
+  const engine = Engine.create({ enableSleeping: true, positionIterations: 20, velocityIterations: 12 });
 
   const wall = (x, y, w, h) => Bodies.rectangle(x, y, w, h, { isStatic: true });
   Composite.add(engine.world, [
@@ -24,7 +29,8 @@ function startPhysics(Matter, stage) {
     wall(width + WALL / 2, 0, WALL, height * 8),
   ]);
 
-  const items = [...stage.querySelectorAll(".note")].map((element, i) => {
+  // di layar kecil sebagian catatan disembunyikan CSS
+  const items = [...stage.querySelectorAll(".note")].filter((element) => element.offsetWidth).map((element, i) => {
     const w = element.offsetWidth;
     const h = element.offsetHeight;
     const x = w / 2 + Math.random() * (width - w);
@@ -158,7 +164,8 @@ export default function FallingNotes() {
     let stop;
     let cancelled = false;
     // matter-js dimuat hanya di halaman ini; kalau gagal, catatan tetap jadi daftar biasa
-    Promise.all([import("matter-js"), document.fonts.ready])
+    // jatuhnya menunggu layar pembuka selesai supaya terlihat
+    Promise.all([import("matter-js"), document.fonts.ready, loaderGone])
       .then(([module]) => {
         if (cancelled) return;
         stop = startPhysics(module.default, stageRef.current);

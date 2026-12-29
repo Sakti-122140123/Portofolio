@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { inLanguage, useLanguage } from "./language";
+import { useLanguage } from "../../lib/language";
+import { inLanguage } from "../../data/projectsIndonesian";
 import projects from "../../data/projects";
 
 // proyek tanpa tangkapan layar tetap ada di beranda

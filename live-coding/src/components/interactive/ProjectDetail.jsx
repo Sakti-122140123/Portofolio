@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import Shell from "./Shell";
 import Contact from "./Contact";
-import { inLanguage, useLanguage } from "./language";
+import { useLanguage } from "../../lib/language";
+import { inLanguage } from "../../data/projectsIndonesian";
 import projects from "../../data/projects";
 
 // foto yang ditaruh di src/assets/project-photos/<id>/ langsung ikut tampil

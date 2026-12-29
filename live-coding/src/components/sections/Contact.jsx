@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../icons/SocialIcons";
 import profile from "../../data/profile";
 
@@ -29,17 +28,10 @@ export default function Contact() {
           {/* Contact Links */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a
-              href={`mailto:${profile.links.email}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent-hover transition-all shadow-xs w-full sm:w-auto justify-center"
-            >
-              <Send size={15} />
-              <span>Send Email</span>
-            </a>
-            <a
               href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3 bg-surface text-text text-sm font-medium rounded-xl border border-border hover:border-accent hover:text-accent transition-colors w-full sm:w-auto justify-center shadow-2xs"
+              className="inline-flex items-center gap-2.5 px-6 py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent-hover transition-all shadow-xs w-full sm:w-auto justify-center"
             >
               <LinkedinIcon size={16} />
               <span>LinkedIn Profile</span>
@@ -54,17 +46,6 @@ export default function Contact() {
               <span>GitHub</span>
             </a>
           </div>
-
-          {/* Email Display */}
-          <p className="mt-8 text-xs sm:text-sm text-text-muted">
-            Direct Email:{" "}
-            <a
-              href={`mailto:${profile.links.email}`}
-              className="text-accent font-semibold hover:text-accent-hover transition-colors"
-            >
-              {profile.links.email}
-            </a>
-          </p>
         </motion.div>
       </div>
     </section>

@@ -1,101 +1,79 @@
-# Sakti Mujahid Imani — Personal Portfolio
+# Sakti Mujahid Imani, Personal Portfolio
 
-> Computer Science graduate bridging web development, documentation, and project coordination.
+Portfolio of Sakti Mujahid Imani, web developer. Live at **[sakti-mujahid.vercel.app](https://sakti-mujahid.vercel.app)**.
 
-A professional portfolio website built to showcase my background in web-based information systems, project documentation, and cross-functional coordination — targeting opportunities in project management support, IT internships, and junior developer roles.
+## Pages
 
-## ✨ Live Demo
-
-🔗 **[sakti-mujahid.vercel.app](https://portofolio-sakti-three.vercel.app)**
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
+| URL | Content |
 |---|---|
-| React 19 | UI framework |
-| Vite | Build tool & dev server |
-| Tailwind CSS 4 | Styling |
-| Framer Motion | Smooth scroll animations |
-| Lucide React | Icons |
+| `/` | Main portfolio |
+| `/interactive` | Interactive version: falling notes, 3D phone, project cards, certificate wheel |
+| `/projects/<id>` | Project detail |
+| `/deck-webdev`, `/deck-qa`, `/deck-jp` | Presentation decks |
+| `/pantau` | Visitor monitor, admin only |
 
-## 📂 Project Structure
+## Development
 
-```
-src/
-├── components/
-│   ├── icons/
-│   │   └── SocialIcons.jsx       # Shared brand icons (GitHub, LinkedIn)
-│   ├── layout/
-│   │   ├── Navbar.jsx            # Sticky navigation bar
-│   │   └── Footer.jsx            # Page footer
-│   └── sections/
-│       ├── Hero.jsx              # Hero / landing section
-│       ├── About.jsx             # About me section
-│       ├── RoleFit.jsx           # Why Me — targeted for DBS PM Intern
-│       ├── Skills.jsx            # Skills by category
-│       ├── Projects.jsx          # Featured projects with expandable cards
-│       ├── Experience.jsx        # Work & org experience timeline
-│       ├── Education.jsx         # Academic background
-│       ├── Certificates.jsx      # Certificates & programs
-│       └── Contact.jsx           # Contact CTA section
-├── data/
-│   ├── profile.js                # Personal info, headline, about, links
-│   ├── projects.js               # Featured projects data
-│   ├── experience.js             # Experience entries
-│   └── skills.js                 # Skills categories & certificates
-├── App.jsx                       # Main app component
-├── main.jsx                      # Entry point
-└── index.css                     # Design system & Tailwind config
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ installed
-- npm or yarn
-
-### Installation
+Requires Node.js 22 or newer.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Sakti-122140123/Portofolio.git
-
-# Navigate to app directory
 cd Portofolio/live-coding
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+npm run dev      # http://localhost:5173
+npm run lint
+npm test         # rules in server/
+npm run build    # output in dist/
 ```
 
-The dev server will start at `http://localhost:5173/`.
+`npm run dev` does not run the functions in `api/`, so `/pantau` works only on Vercel.
+A push to `main` deploys to production.
 
-### Build for Production
+## Structure
 
-```bash
-npm run build
+```
+api/            Vercel Functions: track.js records visits, pantau.js serves /pantau
+server/         Code shared by the functions, with its tests
+public/         Images, certificates, 3D model
+src/
+  App.jsx       Picks the page from the URL
+  assets/       Project documentation photos (see project-photos/README.md)
+  components/
+    common/  icons/  layout/     Shared parts
+    sections/                    Main page
+    interactive/                 /interactive and /projects/<id>
+      phone/                     3D phone
+    deck/                        Presentation decks
+    pantau/                      Visitor monitor
+  data/         All site content
+  lib/          Language, loading screen, visit recording, certificate links
 ```
 
-Output will be in the `dist/` directory.
+## Editing content
 
-## 📝 Customization
+| What | Where |
+|---|---|
+| Profile and links | `src/data/profile.js` |
+| Projects | `src/data/projects.js`, Indonesian text in `projectsIndonesian.js` |
+| Experience | `src/data/experience.js` |
+| Skills | `src/data/skills.js` |
+| Certificates | `src/data/certificates.js` |
+| Decks | `src/data/deck*Data.js` |
 
-All content data is stored in `src/data/` for easy editing:
+## Setting up /pantau
 
-- **Profile & About**: `src/data/profile.js`
-- **Projects**: `src/data/projects.js`
-- **Experience**: `src/data/experience.js`
-- **Skills & Certificates**: `src/data/skills.js`
+Nothing is recorded until these steps are done in the Vercel project:
 
-## 📬 Contact
+1. **Storage**: create an Upstash for Redis database and connect it to this project.
+   This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+2. **Settings, Environment Variables**: add `PANTAU_PASSWORD` with a long password.
+3. Redeploy, then open `/pantau`.
 
-- **Email**: saktimujahid.9b@gmail.com
-- **LinkedIn**: [linkedin.com/in/saktimujahid](https://www.linkedin.com/in/saktimujahid/)
-- **GitHub**: [github.com/Sakti-122140123](https://github.com/Sakti-122140123)
+Visits are kept for 90 days, and the footer tells visitors about it. To know who opened a
+link, add a marker to it: `https://sakti-mujahid.vercel.app/?ref=company-name`.
 
----
+## Credits
 
-Built with React & Tailwind CSS.
+3D model: [iPhone 18 Pro Max](https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03) by [Ranguel](https://sketchfab.com/Ranguel), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified.
+
+Inspired by [robinmastromarino.com](https://robinmastromarino.com), [cydstumpel.nl](https://cydstumpel.nl), [riccardozanutta.com](https://riccardozanutta.com), and [tamalsen.dev](https://tamalsen.dev).

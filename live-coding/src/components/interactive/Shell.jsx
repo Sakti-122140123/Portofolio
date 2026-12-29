@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import ThemeToggle from "../common/ThemeToggle";
 import Footer from "../layout/Footer";
-import { LanguageContext, translate } from "./language";
+import { LanguageContext, translate } from "../../lib/language";
 import "./interactive.css";
 
 export default function Shell({ backTo, backLabel, children }) {
