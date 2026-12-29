@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "../../lib/language";
 
-const PHOTOS = ["suit", "arms", "shirt", "badge"]; // public/foto/portrait-<nama>.webp
+const PHOTOS = ["casual", "arms", "shirt", "badge"]; // public/foto/portrait-<nama>.webp
 const INTERVAL = 5000;
 const SWIPE_DISTANCE = 40;
 

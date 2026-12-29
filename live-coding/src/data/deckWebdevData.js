@@ -5,13 +5,13 @@ const deckWebdevData = {
     {
       layout: "cover",
       role: "Web Developer",
-      lead: "I build and maintain web platforms at Human Initiative, from the database to the page people open on their phone.",
+      lead: "I build and maintain web platforms at Human Initiative: new ones from scratch, and older ones that are already in use.",
       photo: "arms",
     },
     {
       layout: "table",
-      title: "Ten projects, from database to page",
-      intro: "Three for a humanitarian organization, three for a campus and a city government, and four with Python.",
+      title: "Web projects I worked on",
+      intro: "Some were built from scratch. Others were already running when I joined, and I maintain and extend them.",
       head: ["Project", "What it is", "My part", "Built with"],
       rows: [
         ["hi-institute", "Online class platform", "Class structure, certificate scores, releases", "Yii2, PostgreSQL, GitHub Actions"],
@@ -20,10 +20,6 @@ const deckWebdevData = {
         ["harmony", "Letter approval for a faculty", "Correspondence features, database, API", "Laravel, React, MySQL"],
         ["simamang", "Internship portal of a city office", "Registration and admin features", "Laravel, React, MySQL"],
         ["simas", "Letters between city agencies", "Letter routing and archive features", "Laravel, React, MySQL"],
-        ["casheye", "Banknote reader for blind users", "Detection model, with the team", "YOLOv5, PyTorch, FastAPI, Laravel"],
-        ["afenter-pcd", "Parking slot detection", "Project manager and developer", "OpenCV, NumPy, Streamlit"],
-        ["bike-sharing-dashboard", "Rental data dashboard", "Whole project, data to dashboard", "Pandas, Seaborn, Streamlit"],
-        ["kyuubi-mml", "Music emotion research", "Documentation and result charts", "PyTorch, Transformers, Librosa"],
       ],
     },
     {
@@ -108,17 +104,6 @@ const deckWebdevData = {
             { title: "Access by role", text: "Admins, agency heads, and staff each see and do only what their role allows." },
           ],
         },
-      ],
-    },
-    {
-      layout: "list",
-      title: "Python, computer vision, and data",
-      intro: "Projects where the web page is the last step.",
-      items: [
-        { id: "casheye", text: "The browser camera sends a photo to a FastAPI service, and the app reads the amount aloud.", result: "Recognizes 7 Rupiah denominations." },
-        { id: "afenter-pcd", text: "I led a team of 6 and co-developed the image pipeline behind this Streamlit app.", result: "11 processing stages, no physical sensors." },
-        { id: "bike-sharing-dashboard", text: "I cleaned two years of rental data and published it as a dashboard with three filters.", result: "17,379 hourly records, open to anyone online." },
-        { id: "kyuubi-mml", text: "I documented the experiments of a five-person team and charted the results.", result: "Two sources together beat every single source.", bars: [["Audio", 25.3], ["MIDI", 31.8], ["Lyrics", 36.8], ["Audio and lyrics", 42.1]] },
       ],
     },
     {

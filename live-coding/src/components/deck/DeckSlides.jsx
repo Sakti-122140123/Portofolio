@@ -6,14 +6,10 @@ import projects from "../../data/projects";
 import { certificates } from "../../data/certificates";
 import experience from "../../data/experience";
 
-// nama pendek saja: "AFEnter - Smart Parking Detection" menjadi "AFEnter"
-const find = (id) => {
-  const project = projects.find((item) => item.id === id);
-  return project && { ...project, name: project.name.split(/ [-—] /)[0] };
-};
+const find = (id) => projects.find((project) => project.id === id);
 
 function SiteLink({ project }) {
-  const href = project.link ?? project.github;
+  const href = project.link;
   return <a href={href} target="_blank" rel="noopener noreferrer">{new URL(href).hostname}</a>;
 }
 
@@ -42,7 +38,7 @@ function Table({ head, rows, note }) {
             return (
               <tr key={first + cells[0]}>
                 <th scope="row">
-                  {project ? <a href={project.link ?? project.github} target="_blank" rel="noopener noreferrer">{project.name}</a> : first}
+                  {project ? <a href={project.link} target="_blank" rel="noopener noreferrer">{project.name}</a> : first}
                 </th>
                 {cells.map((cell, i) => <td key={i}>{cell}</td>)}
               </tr>
@@ -67,7 +63,7 @@ function Project({ id, points }) {
   );
 }
 
-// dua atau tiga proyek berdampingan
+// beberapa proyek berdampingan
 const Columns = ({ items }) => (
   <div className="ds-body ds-columns" style={{ "--columns": items.length }}>
     {items.map(({ id, points }) => {
@@ -78,34 +74,6 @@ const Columns = ({ items }) => (
           <h3>{project.name}</h3>
           <p className="ds-note">{project.techStack.join(", ")}. <SiteLink project={project} /></p>
           <Points items={points} />
-        </article>
-      );
-    })}
-  </div>
-);
-
-// proyek tanpa tangkapan layar menampilkan angkanya sebagai grafik batang
-const Bars = ({ items }) => (
-  <dl className="ds-bars">
-    {items.map(([name, value]) => (
-      <div key={name}><dt>{name}</dt><dd><span style={{ width: `${value * 1.6}%` }} />{value}%</dd></div>
-    ))}
-  </dl>
-);
-
-const List = ({ items }) => (
-  <div className="ds-body ds-list">
-    {items.map(({ id, text, result, bars }) => {
-      const project = find(id);
-      return (
-        <article key={id}>
-          {bars ? <Bars items={bars} /> : <Shot project={project} />}
-          <div>
-            <h3>{project.name}</h3>
-            <p>{text}</p>
-            <p><strong>{result}</strong></p>
-            <p className="ds-note">{project.techStack.slice(0, 4).join(", ")}. <SiteLink project={project} /></p>
-          </div>
         </article>
       );
     })}
@@ -177,7 +145,7 @@ const Closing = ({ heading, lead, photo }) => (
   </Person>
 );
 
-const layouts = { cover: Cover, table: Table, project: Project, columns: Columns, list: List, background: Background, closing: Closing };
+const layouts = { cover: Cover, table: Table, project: Project, columns: Columns, background: Background, closing: Closing };
 
 export default function DeckSlides({ deck, data, certificateIds }) {
   return (

@@ -318,17 +318,10 @@ p {
 
 .ds-points > div { padding-block: 0.8em; border-top: 1px solid var(--color-border); }
 .ds-points dt { color: var(--color-text); font-weight: 700; }
-.ds-columns, .ds-list, .ds-background { display: grid; gap: 1.75em; }
+.ds-columns, .ds-background { display: grid; gap: 1.75em; }
 .ds-project .ds-points { margin-top: 1em; }
 .ds-columns h3 { margin-top: 0.75em; }
 .ds-columns .ds-note { margin-block: 0.2em 0.8em; }
-.ds-list article { display: grid; align-content: start; gap: 1em; }
-.ds-list .ds-note { margin-top: 0.3em; }
-.ds-bars { display: grid; align-content: space-evenly; aspect-ratio: 16 / 8.4; padding: 0.75em 1em; border: 1px solid var(--color-border); font-size: 0.85em; }
-.ds-bars dd { display: flex; align-items: center; gap: 0.6em; color: var(--color-text); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.ds-bars dt { line-height: 1.3; }
-.ds-bars span { height: 0.6em; background: var(--color-text-secondary); }
-.ds-bars div:last-child span { background: var(--color-accent); }
 .ds-background .ds-points, .ds-certificates { margin-top: 0.75em; }
 .ds-period { white-space: nowrap; }
 .ds-certificates li { padding-block: 0.7em; border-top: 1px solid var(--color-border); }
@@ -364,8 +357,6 @@ p {
   .ds-columns { grid-template-rows: minmax(0, max-content) repeat(3, auto); row-gap: 0; }
   .ds-columns article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .ds-columns .ds-shot { max-height: 100%; }
-  .ds-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em 2.5em; align-content: space-evenly; }
-  .ds-list article { grid-template-columns: 15em minmax(0, 1fr); gap: 1.4em; }
   .ds-background { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5em; }
   .ds-person { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .ds-person > div { align-self: center; }
